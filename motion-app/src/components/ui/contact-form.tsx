@@ -109,6 +109,7 @@ export function ContactForm() {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
+          data-cursor="Send it"
           disabled={status === "sending"}
           className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black glass-hover disabled:opacity-60 sm:text-base"
         >

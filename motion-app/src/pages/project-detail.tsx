@@ -116,7 +116,7 @@ function MoreWorksCarousel({ items }: { items: WorkItem[] }) {
                   src={m.img}
                   alt={m.title}
                   loading="lazy"
-                  className={`h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105${m.title === "Metadrob" ? " object-[70%_50%]" : ""}`}
+                  className={`h-full w-full object-cover${m.title === "Metadrob" ? " object-[70%_50%]" : ""}`}
                 />
               ) : (
                 <CoverPlaceholder title={m.title} />

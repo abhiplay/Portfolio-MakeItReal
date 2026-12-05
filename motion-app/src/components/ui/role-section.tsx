@@ -202,10 +202,10 @@ export function RoleSection({ p: _p }: { p: WorkItem }) {
 
         {/* The panel and its contents. Below xl they are normal flow in one block; on xl the wrapper has no box,
             so the panel background, header, and cards position against the art box. */}
-        <div className="mt-8 rounded-[24px] bg-[#FBF7FE] p-5 shadow-[0_24px_60px_-34px_rgba(60,30,100,0.28)] md:p-8 xl:contents">
+        <div className="mt-8 rounded-[24px] bg-[#FBF7FE] p-5 shadow-[0_24px_60px_-34px_rgba(0,0,0,0.28)] md:p-8 xl:contents">
           <div
             aria-hidden
-            className="hidden xl:absolute xl:left-[40.6%] xl:top-[10.6%] xl:block xl:h-[58.4%] xl:w-[57.2%] xl:rounded-[1.7cqw] xl:bg-[#FBF7FE] xl:shadow-[0_24px_60px_-34px_rgba(60,30,100,0.28)]"
+            className="hidden xl:absolute xl:left-[40.6%] xl:top-[10.6%] xl:block xl:h-[58.4%] xl:w-[57.2%] xl:rounded-[1.7cqw] xl:bg-[#FBF7FE] xl:shadow-[0_24px_60px_-34px_rgba(0,0,0,0.28)]"
           />
 
           <div className="flex items-center gap-4 xl:absolute xl:left-[42.4%] xl:top-[12.5%] xl:gap-[1.14cqw]">
@@ -224,11 +224,11 @@ export function RoleSection({ p: _p }: { p: WorkItem }) {
             {CONTRIBUTIONS.map(({ icon: Icon, title, text, tile, color }, i) => (
               <motion.li
                 key={title}
-                className="group flex items-center gap-4 rounded-[20px] bg-white/80 p-4 shadow-[0_8px_22px_-16px_rgba(60,30,100,0.28)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 xl:gap-[1.6cqw] xl:rounded-[1.45cqw] xl:p-[1.05cqw] xl:pr-[1.3cqw] xl:items-center"
+                className="group flex items-center gap-4 rounded-[20px] bg-white/80 p-4 shadow-[0_8px_22px_-16px_rgba(0,0,0,0.28)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 xl:gap-[1.6cqw] xl:rounded-[1.45cqw] xl:p-[1.05cqw] xl:pr-[1.3cqw] xl:items-center"
                 {...inView(reduce, 0.2 + i * 0.08)}
               >
                 <span
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] transition-[rotate,scale] duration-500 motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-110 ${tile} xl:h-[5cqw] xl:w-[5cqw] xl:rounded-[1.2cqw]`}
+                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] transition-colors duration-200 ${tile} xl:h-[5cqw] xl:w-[5cqw] xl:rounded-[1.2cqw]`}
                 >
                   <Icon className={`h-7 w-7 ${color} xl:h-[2.3cqw] xl:w-[2.3cqw]`} strokeWidth={1.75} aria-hidden />
                 </span>

@@ -180,11 +180,11 @@ export function ChallengeSection({ p: _p }: { p: WorkItem }) {
           {OPTIONS.map(({ icon: Icon, title, text, pos, tile, color }, i) => (
             <motion.li
               key={title}
-              className={`group flex flex-col rounded-[22px] bg-white/85 px-5 pb-6 pt-4 shadow-[0_18px_40px_-24px_rgba(60,30,100,0.3)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 lg:absolute lg:top-[65.9%] lg:h-[26.1%] lg:w-[15.8%] lg:rounded-[1.7cqw] lg:px-[1.3cqw] lg:pt-[0.9cqw] ${pos}`}
+              className={`group flex flex-col rounded-[22px] bg-white/85 px-5 pb-6 pt-4 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.3)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 lg:absolute lg:top-[65.9%] lg:h-[26.1%] lg:w-[15.8%] lg:rounded-[1.7cqw] lg:px-[1.3cqw] lg:pt-[0.9cqw] ${pos}`}
               {...inView(reduce, 0.2 + i * 0.12)}
             >
               <span
-                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] transition-[rotate,scale] duration-500 motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-110 ${tile} lg:h-[5.2cqw] lg:w-[5.2cqw] lg:rounded-[1.1cqw]`}
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] transition-colors duration-200 ${tile} lg:h-[5.2cqw] lg:w-[5.2cqw] lg:rounded-[1.1cqw]`}
               >
                 <Icon className={`h-7 w-7 ${color} lg:h-[2.2cqw] lg:w-[2.2cqw]`} strokeWidth={1.75} aria-hidden />
               </span>

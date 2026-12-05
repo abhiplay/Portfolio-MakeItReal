@@ -72,7 +72,7 @@ export function SiteHeader() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-6 py-4 md:px-[120px] md:py-5">
+      <div className="grid grid-cols-[1fr_auto] items-center px-6 py-4 md:px-[120px] md:py-5">
         <a
           href="#top"
           onClick={(e) => {
@@ -93,7 +93,7 @@ export function SiteHeader() {
           ABHINESH B.
         </a>
 
-        <nav className="hidden items-center gap-8 justify-self-center md:flex lg:gap-12">
+        <nav className="hidden items-center gap-8 justify-self-end md:flex lg:gap-12">
           {LINKS.map((item) => (
             <a
               key={item.label}
@@ -105,29 +105,6 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-
-        <a
-          href="#contact"
-          onClick={goSection("#contact")}
-          className="inline-flex items-center gap-2 justify-self-end rounded-full border border-white/10 bg-black px-6 py-2.5 text-base font-medium text-white glass-hover"
-        >
-          <span className="relative">
-            Let&apos;s talk
-            <svg
-              aria-hidden
-              viewBox="0 0 80 8"
-              preserveAspectRatio="none"
-              className="absolute -bottom-1 left-0 h-[5px] w-full text-[#FF4B16]"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <path d="M2 6 C 25 2, 55 2, 78 5" pathLength="100" className="cta-underline" />
-            </svg>
-          </span>
-          <span aria-hidden className="h-2 w-2 rounded-full bg-[#FF4B16]" />
-        </a>
       </div>
     </header>
   );

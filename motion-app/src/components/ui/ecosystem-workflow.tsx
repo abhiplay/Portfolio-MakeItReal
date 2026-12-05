@@ -188,7 +188,7 @@ export function EcosystemWorkflow({ p: _p }: { p: WorkItem }) {
                 <div className="flex items-center gap-5 lg:contents">
                   <motion.span
                     aria-hidden
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] transition-[rotate,scale] duration-500 motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-110 ${tile} lg:absolute ${tileAt}`}
+                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] transition-colors duration-200 ${tile} lg:absolute ${tileAt}`}
                     {...inView(reduce, base)}
                   >
                     <Icon className={`h-7 w-7 ${iconColor} lg:h-[2.6cqw] lg:w-[2.6cqw]`} strokeWidth={1.75} />
@@ -255,7 +255,7 @@ export function EcosystemWorkflow({ p: _p }: { p: WorkItem }) {
               >
                 <motion.span
                   aria-hidden
-                  className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] transition-[rotate,scale] duration-500 motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-110 ${tile} lg:absolute lg:top-[69.9%] lg:h-[5.5cqw] lg:w-[5.5cqw] lg:rounded-[1.4cqw] ${tilePos}`}
+                  className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] transition-colors duration-200 ${tile} lg:absolute lg:top-[69.9%] lg:h-[5.5cqw] lg:w-[5.5cqw] lg:rounded-[1.4cqw] ${tilePos}`}
                   {...inView(reduce, base)}
                 >
                   <Icon className={`h-6 w-6 ${iconColor} lg:h-[2.2cqw] lg:w-[2.2cqw]`} strokeWidth={1.75} />

@@ -94,7 +94,7 @@ export function ConclusionSection({ p: _p }: { p: WorkItem }) {
         </motion.p>
 
         <motion.div
-          className="mt-8 flex items-center gap-5 rounded-[22px] bg-white/70 px-6 py-5 shadow-[0_12px_30px_-18px_rgba(60,30,100,0.35)] lg:absolute lg:left-[120px] lg:top-[60.2%] lg:mt-0 lg:h-[9.7%] lg:w-[32.3%] lg:gap-[1.6cqw] lg:rounded-[1.4cqw] lg:px-[2cqw]"
+          className="mt-8 flex items-center gap-5 rounded-[22px] bg-white/70 px-6 py-5 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.35)] lg:absolute lg:left-[120px] lg:top-[60.2%] lg:mt-0 lg:h-[9.7%] lg:w-[32.3%] lg:gap-[1.6cqw] lg:rounded-[1.4cqw] lg:px-[2cqw]"
           {...inView(reduce, 0.45)}
         >
           <Sprout aria-hidden className="h-7 w-7 shrink-0 text-[#6939B5] lg:h-[2.2cqw] lg:w-[2.2cqw]" strokeWidth={1.75} />

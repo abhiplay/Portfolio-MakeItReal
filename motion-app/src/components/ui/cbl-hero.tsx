@@ -130,7 +130,7 @@ export function CblHero({ p }: { p: WorkItem }) {
             {CHIPS.map(({ icon: Icon, label, value }, i) => (
               <motion.li
                 key={label}
-                className="flex items-center gap-3 rounded-[18px] bg-white px-4 py-3 shadow-[0_8px_22px_-12px_rgba(60,30,100,0.35)] transition-[translate] duration-300 motion-safe:hover:-translate-y-1 lg:gap-[0.9cqw] lg:rounded-[1.2cqw] lg:px-[1.1cqw] lg:py-[0.95cqw]"
+                className="flex items-center gap-3 rounded-[18px] bg-white px-4 py-3 shadow-[0_8px_22px_-12px_rgba(0,0,0,0.35)] transition-[translate] duration-300 motion-safe:hover:-translate-y-1 lg:gap-[0.9cqw] lg:rounded-[1.2cqw] lg:px-[1.1cqw] lg:py-[0.95cqw]"
                 {...onLoad(reduce, 0.75 + i * 0.1, 16)}
               >
                 <Icon className="h-5 w-5 shrink-0 text-[#6B3FD8] lg:h-[1.45cqw] lg:w-[1.45cqw]" strokeWidth={1.75} aria-hidden />
@@ -212,7 +212,7 @@ export function CblHero({ p }: { p: WorkItem }) {
         {CALLOUTS.map(({ icon: Icon, title, text, color, tile, pos }, i) => (
           <motion.div
             key={title}
-            className={`mt-4 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 rounded-[20px] bg-white p-4 shadow-[0_18px_40px_-18px_rgba(60,30,100,0.35)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 lg:absolute lg:mt-0 lg:gap-x-[0.9cqw] lg:gap-y-[0.8cqw] lg:rounded-[1.3cqw] lg:p-[1.1cqw] ${pos}`}
+            className={`mt-4 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 rounded-[20px] bg-white p-4 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 lg:absolute lg:mt-0 lg:gap-x-[0.9cqw] lg:gap-y-[0.8cqw] lg:rounded-[1.3cqw] lg:p-[1.1cqw] ${pos}`}
             {...inView(reduce, 0.95 + i * 0.15)}
           >
             {/* The icon and title share a row; the description runs under both. The card grows with its text. */}

@@ -58,12 +58,6 @@ export function useHeroAboutParallax() {
             { yPercent: 10 },
             { yPercent: -8, ease: "none" },
             0,
-          )
-          .fromTo(
-            q("[data-hp='about-mountains']"),
-            { yPercent: 18 },
-            { yPercent: -10, ease: "none" },
-            0,
           );
       }
     });

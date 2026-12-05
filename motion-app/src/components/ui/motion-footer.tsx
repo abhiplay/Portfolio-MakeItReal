@@ -53,7 +53,7 @@ const STYLES = `
 }
 
 .animate-footer-breathe {
-  animation: footer-breathe 8s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .animate-footer-scroll-marquee {
@@ -61,7 +61,7 @@ const STYLES = `
 }
 
 .animate-footer-heartbeat {
-  animation: footer-heartbeat 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  animation: none;
 }
 
 /* Theme-adaptive Grid Background */

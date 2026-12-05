@@ -38,7 +38,7 @@ const WorkCard = ({
           src={p.img}
           alt={p.title}
           loading="lazy"
-          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105${p.title === "Metadrob" ? " object-[70%_50%]" : ""}`}
+          className={`h-full w-full object-cover${p.title === "Metadrob" ? " object-[70%_50%]" : ""}`}
         />
       ) : (
         <CoverPlaceholder title={p.title} />
@@ -79,13 +79,13 @@ export function AllProjects() {
 
           <span
             className="closing-tag-float absolute right-[24%] top-[-4%] hidden -rotate-[3deg] whitespace-nowrap rounded-full bg-white px-[18px] py-[8px] text-[14px] font-medium text-black md:inline-block"
-            style={{ animation: "closing-tag-float 6s ease-in-out 0s infinite" }}
+            style={{ animation: "none" }}
           >
             Just a few
           </span>
           <span
             className="closing-tag-float absolute left-[30%] top-[62%] hidden rotate-[4deg] whitespace-nowrap rounded-full bg-white px-[18px] py-[8px] text-[14px] font-medium text-black md:inline-block"
-            style={{ animation: "closing-tag-float 7.5s ease-in-out -2s infinite" }}
+            style={{ animation: "none" }}
           >
             Kind of proud
           </span>
@@ -113,7 +113,7 @@ export function AllProjects() {
               <h2 className="mt-3 font-display text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
                 {tier.heading}
               </h2>
-              <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2">
+              <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
                 {items.map((p) => (
                   <WorkCard key={p.title} project={p} onOpen={openProject} />
                 ))}

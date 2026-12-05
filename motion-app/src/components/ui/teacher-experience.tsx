@@ -190,7 +190,7 @@ export function TeacherExperience({ p }: { p: WorkItem }) {
             type="button"
             onClick={prev}
             aria-label="Previous screen"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E2D8F5] bg-white shadow-[0_10px_24px_-14px_rgba(60,30,100,0.5)] transition-[scale] duration-300 motion-safe:hover:scale-105 lg:absolute lg:left-[3.4%] lg:top-[49%] lg:-translate-y-1/2 lg:h-[3.4cqw] lg:w-[3.4cqw]"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E2D8F5] bg-white shadow-[0_10px_24px_-14px_rgba(0,0,0,0.5)] transition-[scale] duration-300 motion-safe:hover:scale-105 lg:absolute lg:left-[3.4%] lg:top-[49%] lg:-translate-y-1/2 lg:h-[3.4cqw] lg:w-[3.4cqw]"
           >
             <ChevronLeft className="h-5 w-5 text-[#6939B5] lg:h-[1.4cqw] lg:w-[1.4cqw]" aria-hidden />
           </button>
@@ -214,7 +214,7 @@ export function TeacherExperience({ p }: { p: WorkItem }) {
             type="button"
             onClick={next}
             aria-label="Next screen"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E2D8F5] bg-white shadow-[0_10px_24px_-14px_rgba(60,30,100,0.5)] transition-[scale] duration-300 motion-safe:hover:scale-105 lg:absolute lg:right-[3.4%] lg:top-[49%] lg:-translate-y-1/2 lg:h-[3.4cqw] lg:w-[3.4cqw]"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E2D8F5] bg-white shadow-[0_10px_24px_-14px_rgba(0,0,0,0.5)] transition-[scale] duration-300 motion-safe:hover:scale-105 lg:absolute lg:right-[3.4%] lg:top-[49%] lg:-translate-y-1/2 lg:h-[3.4cqw] lg:w-[3.4cqw]"
           >
             <ChevronRight className="h-5 w-5 text-[#6939B5] lg:h-[1.4cqw] lg:w-[1.4cqw]" aria-hidden />
           </button>

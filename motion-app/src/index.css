@@ -251,6 +251,16 @@ body::-webkit-scrollbar,
 }
 /* Closing tags drift a little around their spot. Animates the separate
    `translate` property, so it doesn't fight the entrance `transform`. */
+/* VHS playback: one tracking sweep each time a Lab tape starts to play. */
+@keyframes vhs-track {
+  0% { transform: translateY(-120%); opacity: 0.9; }
+  100% { transform: translateY(620%); opacity: 0; }
+}
+.vhs-track { animation: vhs-track 0.7s ease-out 1 both; }
+@media (prefers-reduced-motion: reduce) {
+  .vhs-track { animation: none; opacity: 0; }
+}
+
 @keyframes closing-tag-float {
   0%, 100% { translate: 0 0; }
   33% { translate: 6px -10px; }

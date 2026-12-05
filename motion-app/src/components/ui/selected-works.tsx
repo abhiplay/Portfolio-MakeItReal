@@ -140,7 +140,7 @@ function WorkCard(props: { item: SelectedWorkItem; delay: number; brush: string 
   if (!props.item.href) return <WorkCardBody {...props} />;
   const slug = props.item.href.replace(/^\/work\//, "");
   return (
-    <Link to={props.item.href} onClick={(e) => openWithMorph(e, slug, navigate)} className="block">
+    <Link to={props.item.href} onClick={(e) => openWithMorph(e, slug, navigate)} data-cursor="View" data-cursor-img={props.item.img || undefined} className="block">
       <WorkCardBody {...props} />
     </Link>
   );
@@ -252,19 +252,16 @@ function ClosingBlock({ href }: { href: string }) {
           ))}
         </p>
 
-        {CLOSING_TAGS.map((tag, i) => (
+        {CLOSING_TAGS.map((tag) => (
           <span
             key={tag.label}
-            className="closing-tag-float absolute hidden whitespace-nowrap rounded-full bg-white px-[20px] py-[10px] text-[16px] font-medium text-black md:inline-block"
+            className="absolute hidden whitespace-nowrap rounded-full bg-white px-[20px] py-[10px] text-[16px] font-medium text-black md:inline-block"
             style={{
               left: tag.left,
               top: tag.top,
               transform: inView ? `rotate(${tag.rotate}deg) scale(1)` : `rotate(${tag.rotate}deg) scale(0.4)`,
               opacity: inView ? 1 : 0,
-              transition: `transform 550ms cubic-bezier(0.34,1.56,0.64,1) ${tag.delay * 1000}ms, opacity 550ms ease ${tag.delay * 1000}ms`,
-              // Each tag drifts on its own speed and phase so they don't move in step.
-              animation: `closing-tag-float ${6 + i * 1.5}s ease-in-out ${-i * 2}s infinite`,
-            }}
+              transition: `transform 550ms cubic-bezier(0.34,1.56,0.64,1) ${tag.delay * 1000}ms, opacity 550ms ease ${tag.delay * 1000}ms`,            }}
           >
             {tag.label}
           </span>
@@ -273,6 +270,7 @@ function ClosingBlock({ href }: { href: string }) {
 
       <a
         href={href}
+        data-cursor="Explore"
         className="mt-[56px] inline-flex items-center gap-[12px] rounded-full bg-white py-[8px] pl-[24px] pr-[8px] text-[14px] font-semibold uppercase tracking-wide text-black glass-hover"
       >
         See all projects
@@ -294,12 +292,10 @@ export function SelectedWorks({ items, href = "/allprojects" }: SelectedWorksPro
   return (
     <section
       id="work"
+      data-sticker="pick one"
       className="-mx-6 bg-background px-6 pb-[96px] pt-[96px] sm:-mx-8 sm:px-8 md:-mx-[120px] md:px-[8px]"
     >
       <div className="relative mb-[40px] text-center">
-        <p className="mb-[16px] text-[14px] font-medium uppercase tracking-[0.18em] text-foreground md:absolute md:left-[12px] md:top-0 md:mb-0 md:text-left">
-          Featured Projects
-        </p>
         <h2 className="font-condensed text-[clamp(36px,4vw,56px)] uppercase leading-[1.05] tracking-tight text-foreground">
           Selected
           <br />

@@ -87,7 +87,7 @@ export function ImageComparison({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full touch-pan-y select-none overflow-hidden rounded-[20px] shadow-[0_40px_90px_-40px_rgba(40,20,30,0.45)] ${className}`}
+      className={`relative w-full touch-pan-y select-none overflow-hidden rounded-[20px] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.45)] ${className}`}
       onMouseMove={(e: MouseEvent<HTMLDivElement>) => {
         if (isDragging) moveTo(e.clientX);
       }}

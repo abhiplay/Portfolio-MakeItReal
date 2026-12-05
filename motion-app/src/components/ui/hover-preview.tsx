@@ -49,13 +49,12 @@ const styles = `
     height: 600px;
     max-width: 100%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 107, 107, 0.08) 0%, transparent 70%);
+    background: none;
     pointer-events: none;
     z-index: 0;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    animation: hover-preview-pulse 8s ease-in-out infinite;
   }
 
   @keyframes hover-preview-pulse {
@@ -96,7 +95,7 @@ const styles = `
     left: 0;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+    background: #FF4B16;
     transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 

@@ -4,7 +4,6 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router";
 import { WordsPullUp } from "@/components/ui/prisma-hero";
-import { BRUSH_PALETTE, BrushHover } from "@/components/ui/selected-works";
 
 // The Rive runtime and the file load on demand, so they stay out of the main bundle.
 const RiveEmbed = lazy(() => import("@/components/ui/rive-embed"));
@@ -42,6 +41,72 @@ const TOPICS = [
 
 const CARD_HREF = "/allprojects#playground";
 
+/* ---------------- VHS tapes ----------------
+   Each experiment is a tape sleeve on a shelf. On hover the tape is pulled
+   out a little and plays: scanlines, one tracking sweep and a running
+   timecode. The playback is only a look; it shows the cover, not a clip. */
+
+function Timecode() {
+  // Mounted only while a tape plays, so it always starts from zero.
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const ss = String(seconds % 60).padStart(2, "0");
+  return <>{`00:${mm}:${ss}`}</>;
+}
+
+function VhsTape({ index, label, img, active }: { index: number; label: string; img: string; active: boolean }) {
+  return (
+    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#141414]">
+      <img
+        src={img}
+        alt=""
+        loading="lazy"
+        className={`absolute inset-0 h-full w-full object-cover transition-[filter] duration-300 ${
+          active ? "saturate-[1.15] contrast-110" : "saturate-50 brightness-75"
+        }`}
+      />
+
+      {/* Top band: format marks, like the printed edge of a sleeve. */}
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-black/70 px-3 py-2 font-mono text-[10px] leading-none text-neutral-300">
+        <span className="font-bold tracking-wider">VHS</span>
+        <span>T-120</span>
+      </div>
+
+      {/* Label sticker with the experiment name. */}
+      <div className="absolute inset-x-3 bottom-3 rounded-[4px] bg-[#E1E0CC] px-3 py-2 text-black">
+        <p className="font-mono text-[10px] leading-none text-black/60">No. {String(index + 1).padStart(2, "0")}</p>
+        <p className="mt-1 text-[13px] font-medium leading-tight">{label}</p>
+      </div>
+
+      {active && (
+        <>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(to_bottom,rgba(0,0,0,0.28)_0_1px,transparent_1px_3px)]"
+          />
+          <div
+            aria-hidden
+            className="vhs-track pointer-events-none absolute inset-x-0 top-0 h-[14%] bg-white/25 mix-blend-overlay"
+          />
+          <div className="absolute left-3 top-10 flex items-center gap-1.5 font-mono text-[11px] leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">
+            <svg aria-hidden viewBox="0 0 10 10" className="h-2.5 w-2.5 fill-current">
+              <path d="M2 1l7 4-7 4z" />
+            </svg>
+            PLAY
+          </div>
+          <div className="absolute right-3 top-10 font-mono text-[11px] leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">
+            <Timecode />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function Lab() {
   const navigate = useNavigate();
   // The Rive layer covers the cards and takes the pointer, so the cards track their own hover and click from its events.
@@ -67,7 +132,7 @@ export function Lab() {
     });
 
   return (
-    <section id="lab" className="py-20 md:py-28 snap-start">
+    <section id="lab" data-sticker="tinker time" className="py-20 md:py-28 snap-start">
       <div className="relative">
         {/* Full viewport width, over the heading and cards. The figure gets the real pointer, and the cards get it from the same events. */}
         {wide && (
@@ -77,8 +142,14 @@ export function Lab() {
             onPointerMove={(e) => {
               const i = cardAt(e.clientX, e.clientY);
               setHovered(i >= 0 ? i : null);
+              // Set directly, so the cursor sees it on this same pointer event.
+              if (i >= 0) e.currentTarget.setAttribute("data-cursor", "Play");
+              else e.currentTarget.removeAttribute("data-cursor");
             }}
-            onPointerLeave={() => setHovered(null)}
+            onPointerLeave={(e) => {
+              setHovered(null);
+              e.currentTarget.removeAttribute("data-cursor");
+            }}
             onClick={(e) => {
               const i = cardAt(e.clientX, e.clientY);
               if (i >= 0) navigate(CARD_HREF);
@@ -105,36 +176,33 @@ export function Lab() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
           {TOPICS.map((topic, i) => (
-            <motion.a
-              key={topic.label}
-              ref={(el) => {
-                cardRefs.current[i] = el;
-              }}
-              href={CARD_HREF}
-              initial={{ opacity: 0, y: 48 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: i * 0.12 }}
-              className={`overflow-hidden rounded-xl border bg-black/40 backdrop-blur-sm transition-colors duration-300 ${
-                hovered === i ? "border-white/25" : "border-white/10"
-              }`}
-            >
-              <p className="flex items-center gap-2 px-4 pt-3 text-[11px] font-medium text-neutral-300">
-                <span aria-hidden className="h-1.5 w-1.5 bg-[#FF4B16]" />
-                {topic.label}
-              </p>
-              <div className="overflow-hidden px-3 pb-3 pt-2">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg">
-                  <BrushHover
-                    src={topic.img}
-                    brush={BRUSH_PALETTE[i % BRUSH_PALETTE.length]}
-                    active={hovered === i}
-                  />
-                </div>
-              </div>
-            </motion.a>
+            <div key={topic.label}>
+              <motion.a
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
+                href={CARD_HREF}
+                onPointerEnter={() => {
+                  if (!wide) setHovered(i);
+                }}
+                onPointerLeave={() => {
+                  if (!wide) setHovered(null);
+                }}
+                initial={{ opacity: 0, y: 48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: i * 0.12 }}
+                className={`block rounded-lg border border-white/10 transition-[translate] duration-300 ease-out ${
+                  hovered === i ? "-translate-y-2" : ""
+                }`}
+              >
+                <VhsTape index={i} label={topic.label} img={topic.img} active={hovered === i} />
+              </motion.a>
+              {/* The shelf this tape sits on, reaching across the gap to its neighbours. */}
+              <div aria-hidden className="-mx-2 mt-0 h-2 rounded-[2px] border-t border-white/10 bg-[#1b1a19]" />
+            </div>
           ))}
         </div>
       </div>

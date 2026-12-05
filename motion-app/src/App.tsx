@@ -3,10 +3,11 @@ import { Route, Routes, useLocation } from "react-router";
 import { CinematicFooter } from "@/components/ui/motion-footer";
 import { PrismaHero } from "@/components/ui/prisma-hero";
 import { SiteHeader } from "@/components/ui/site-header";
-import { Mindset } from "@/components/ui/mindset";
+import { PlayfulCursor } from "@/components/ui/playful-cursor";
 import { About } from "@/components/ui/about";
+import { Desk } from "@/components/ui/desk";
 import { SelectedWorks } from "@/components/ui/selected-works";
-import { HowIBuild, ToolkitStrip } from "@/components/ui/how-i-build";
+import { HowIBuild } from "@/components/ui/how-i-build";
 import { ClientTestimonials } from "@/components/ui/client-testimonials";
 import { ContactForm } from "@/components/ui/contact-form";
 import { Lab } from "@/components/ui/lab";
@@ -197,7 +198,7 @@ export const WORK: WorkItem[] = [
   {
     title: "Mother's Grace",
     tier: "selected",
-    summary: "A role-based platform concept for coordinating student information, specialist support, assessments, and sessions across a Centre of Excellence.",
+    summary: "One place for teachers and specialists to keep every student's notes, assessments and sessions in sync.",
     tag: "EdTech · Special education · Admin SaaS",
     question: "Role-based platform concept for a Centre of Excellence.",
     img: "/projects/mothers-grace-plate.webp",
@@ -443,20 +444,17 @@ function Portfolio() {
         {/* ABOUT — cream editorial band, directly below the hero */}
         <About />
 
+        {/* DESK — interactive illustration, five things to find */}
+        <Desk />
+
         {/* SELECTED WORK — Boutique grid with clip-mask reveals */}
         <div className="px-6 sm:px-8 md:px-[120px]">
           {/* Only projects with a cover image; the Work page shows the rest with placeholders. */}
-          <SelectedWorks items={WORK.filter((p) => (p.img || p.showOnHome) && !p.hideFromHome).map((p) => ({ title: p.title, tag: p.tag, img: p.img, href: `/work/${slugOf(p.title)}` }))} />
-          <div className="pb-20 pt-4">
-            <ToolkitStrip />
-          </div>
+          <SelectedWorks items={WORK.filter((p) => (p.img || p.showOnHome) && !p.hideFromHome).slice(0, 3).map((p) => ({ title: p.title, tag: p.tag, img: p.img, href: `/work/${slugOf(p.title)}` }))} />
         </div>
 
         {/* Page gutters — 120px sides on desktop, hero stays full-bleed */}
         <div className="px-6 sm:px-8 md:px-[120px]">
-
-        {/* CHAPTER 03 — HOW I THINK */}
-        <Mindset />
 
         {/* CHAPTER 04 — HOW I BUILD */}
         <HowIBuild />
@@ -490,17 +488,17 @@ function Portfolio() {
           <Lab />
 
           {/* Contribution skyline, below the lab. Real GitHub data once synced. */}
-          <div className="py-20 md:py-24">
+          <div data-sticker="commits" className="py-20 md:py-24">
             <GithubContributionSkyline />
           </div>
 
           {/* Kind words from collaborators, below the lab */}
-          <div className="py-20 md:py-24">
+          <div data-sticker="kind words" className="py-20 md:py-24">
             <ClientTestimonials />
           </div>
 
           {/* CHAPTER 06 — WHAT'S NEXT */}
-          <section id="contact" className="relative -mx-6 snap-start px-6 sm:-mx-8 sm:px-8 md:-mx-[120px] md:px-[120px]">
+          <section id="contact" data-sticker="say hi" className="relative -mx-6 snap-start px-6 sm:-mx-8 sm:px-8 md:-mx-[120px] md:px-[120px]">
             <div
               aria-hidden
               className="pointer-events-none absolute -top-40 inset-x-0 bottom-0 bg-gradient-to-r from-black/60 via-black/15 to-transparent [mask-image:linear-gradient(to_bottom,transparent,black_45%)]"
@@ -514,10 +512,7 @@ function Portfolio() {
             </p>
 
             <div className="relative z-10 w-full py-16 md:py-24">
-              <p className="text-[11px] uppercase tracking-[0.3em] text-neutral-300">
-                05&nbsp;&nbsp;/&nbsp;&nbsp;What&apos;s next
-              </p>
-              <h2 className="font-display mt-4 max-w-3xl text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
+              <h2 className="font-display max-w-3xl text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
                 What should
                 <br />
                 we build next?
@@ -575,6 +570,7 @@ export default function App() {
   return (
     <div className="dark relative w-full bg-background min-h-screen font-sans selection:bg-white/20 overflow-x-clip">
       <HoverPreviewStyles />
+      <PlayfulCursor />
       <ScrollToTop />
       <SiteHeader />
       <Routes>
@@ -599,7 +595,7 @@ export default function App() {
           { label: "View résumé", href: "/resume.pdf" },
         ]}
         secondaryPills={[
-          { label: "Designer", href: "#mindset" },
+          { label: "Designer", href: "#work" },
           { label: "Thinker", href: "#build" },
           { label: "Builder", href: "#lab" },
           { label: "Email", href: "mailto:abhinesh.productdesign@gmail.com" },

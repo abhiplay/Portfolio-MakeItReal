@@ -209,11 +209,11 @@ export function OutcomeSection({ p: _p }: { p: WorkItem }) {
           {CARDS.map(({ icon: Icon, title, first, second, tile, color, pos }, i) => (
             <motion.li
               key={title}
-              className={`group relative flex flex-col rounded-[22px] bg-[#FDFAFE] p-5 pt-5 shadow-[0_18px_40px_-26px_rgba(60,30,100,0.3)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 xl:absolute xl:top-[57.2%] xl:h-[21.7%] xl:rounded-[1.4cqw] xl:px-[1.5cqw] xl:pb-[1.2cqw] xl:pt-[4.8cqw] ${pos}`}
+              className={`group relative flex flex-col rounded-[22px] bg-[#FDFAFE] p-5 pt-5 shadow-[0_18px_40px_-26px_rgba(0,0,0,0.3)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 xl:absolute xl:top-[57.2%] xl:h-[21.7%] xl:rounded-[1.4cqw] xl:px-[1.5cqw] xl:pb-[1.2cqw] xl:pt-[4.8cqw] ${pos}`}
               {...inView(reduce, 0.2 + i * 0.07)}
             >
               <span
-                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] transition-[rotate,scale] duration-500 motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-110 ${tile} xl:absolute xl:-top-[1%] xl:left-[1.5cqw] xl:h-[4.2cqw] xl:w-[4.2cqw] xl:rounded-[1.1cqw]`}
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] transition-colors duration-200 ${tile} xl:absolute xl:-top-[1%] xl:left-[1.5cqw] xl:h-[4.2cqw] xl:w-[4.2cqw] xl:rounded-[1.1cqw]`}
               >
                 <Icon className={`h-7 w-7 ${color} xl:h-[2.1cqw] xl:w-[2.1cqw]`} strokeWidth={1.75} aria-hidden />
               </span>

@@ -229,13 +229,13 @@ export function OpportunitySection({ p: _p }: { p: WorkItem }) {
           {CARDS.map(({ icon: Icon, title, text, tile, color, wide }, i) => (
             <motion.li
               key={title}
-              className={`group flex items-center gap-5 rounded-[20px] bg-white/65 p-4 shadow-[0_18px_40px_-24px_rgba(60,30,100,0.3)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 xl:gap-[0.8cqw] xl:rounded-[1.7cqw] xl:pb-[1.25cqw] xl:pl-[1.0cqw] xl:pr-[1.0cqw] xl:pt-[1.25cqw] ${
+              className={`group flex items-center gap-5 rounded-[20px] bg-white/65 p-4 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.3)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 xl:gap-[0.8cqw] xl:rounded-[1.7cqw] xl:pb-[1.25cqw] xl:pl-[1.0cqw] xl:pr-[1.0cqw] xl:pt-[1.25cqw] ${
                 wide ? "lg:col-span-2 xl:max-w-[76%]" : ""
               }`}
               {...inView(reduce, 0.2 + i * 0.1)}
             >
               <span
-                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition-[rotate,scale] duration-500 motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-110 ${tile} xl:h-[4.4cqw] xl:w-[4.4cqw]`}
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${tile} xl:h-[4.4cqw] xl:w-[4.4cqw]`}
               >
                 <Icon className={`h-7 w-7 ${color} xl:h-[2.1cqw] xl:w-[2.1cqw]`} strokeWidth={1.75} aria-hidden />
               </span>

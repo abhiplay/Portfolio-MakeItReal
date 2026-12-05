@@ -12,7 +12,7 @@ const TESTIMONIALS: Testimonial[] = [
     role: "Product Manager",
     quote:
       "Abhinesh has a strong ability to break down complex problems and turn them into intuitive product experiences. He looks beyond the visuals, understands the underlying user needs, and consistently brings clarity to the design process.",
-    avatarGradient: "linear-gradient(135deg, #5e6ad2, #8b5cf6)",
+    avatarGradient: "#3f3f46",
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const TESTIMONIALS: Testimonial[] = [
     role: "UX Lead",
     quote:
       "What I appreciate about working with Abhinesh is his thoughtful approach to UX. He takes the time to understand the problem, considers different perspectives, and creates solutions that balance user needs with business goals.",
-    avatarGradient: "linear-gradient(135deg, #10b981, #059669)",
+    avatarGradient: "#3f3f46",
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const TESTIMONIALS: Testimonial[] = [
     role: "Project Manager",
     quote:
       "Abhinesh is a collaborative designer who communicates his ideas clearly and works well across teams. He welcomes feedback, challenges assumptions constructively, and helps the team move from ambiguous requirements to well-defined solutions.",
-    avatarGradient: "linear-gradient(135deg, #f59e0b, #d97706)",
+    avatarGradient: "#3f3f46",
   },
   {
     id: 4,
@@ -39,7 +39,7 @@ const TESTIMONIALS: Testimonial[] = [
     role: "Engineering Lead",
     quote:
       "Abhinesh combines strong visual design skills with a solid understanding of usability and interaction design. His attention to detail and focus on consistency help create digital experiences that feel intuitive, polished, and purposeful.",
-    avatarGradient: "linear-gradient(135deg, #ec4899, #d946ef)",
+    avatarGradient: "#3f3f46",
   },
   {
     id: 5,
@@ -48,7 +48,7 @@ const TESTIMONIALS: Testimonial[] = [
     role: "Senior Product Manager",
     quote:
       "Abhinesh brings a strong sense of ownership to his work, from understanding the initial problem to refining the final experience. He approaches challenges with curiosity, adapts to constraints, and stays focused on delivering practical design solutions.",
-    avatarGradient: "linear-gradient(135deg, #3b82f6, #6366f1)",
+    avatarGradient: "#3f3f46",
   },
 ];
 
@@ -56,7 +56,6 @@ export function ClientTestimonials() {
   return (
     <div>
       <div className="mb-[48px] text-center">
-        <p className="mb-[16px] text-[24px] font-medium uppercase text-white">What people say</p>
         <h2 className="font-display text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
           Kind words from collaborators
         </h2>

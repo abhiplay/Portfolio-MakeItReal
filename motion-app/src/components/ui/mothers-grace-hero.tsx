@@ -85,14 +85,14 @@ export function MothersGraceHero({ p }: { p: WorkItem }) {
       <div className="relative z-10 flex flex-wrap gap-3 px-6 pt-6 sm:px-8 md:px-[120px] lg:contents">
         <span
           style={chipStyle("hero-chip-a")}
-          className="hero-rise hero-rise-4 inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#4B2A7A] shadow-[0_8px_22px_-12px_rgba(60,30,100,0.35)] lg:absolute lg:left-[4.2%] lg:top-[52.6%] lg:z-10 lg:h-[5.6%] lg:w-[12.6%] lg:justify-center lg:gap-[0.6cqw] lg:px-[0.6cqw] lg:text-[clamp(10px,0.98cqw,13px)]"
+          className="hero-rise hero-rise-4 inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#4B2A7A] shadow-[0_8px_22px_-12px_rgba(0,0,0,0.35)] lg:absolute lg:left-[4.2%] lg:top-[52.6%] lg:z-10 lg:h-[5.6%] lg:w-[12.6%] lg:justify-center lg:gap-[0.6cqw] lg:px-[0.6cqw] lg:text-[clamp(10px,0.98cqw,13px)]"
         >
           <Users className="h-4 w-4 text-[#6B3FD8] lg:h-[1.3cqw] lg:w-[1.3cqw]" strokeWidth={1.75} aria-hidden />
           Special Education
         </span>
         <span
           style={chipStyle("hero-chip-b")}
-          className="hero-rise hero-rise-4 inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#4B2A7A] shadow-[0_8px_22px_-12px_rgba(60,30,100,0.35)] lg:absolute lg:left-[17.9%] lg:top-[52.6%] lg:z-10 lg:h-[5.6%] lg:w-[13.4%] lg:justify-center lg:gap-[0.6cqw] lg:px-[0.6cqw] lg:text-[clamp(10px,0.98cqw,13px)]"
+          className="hero-rise hero-rise-4 inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#4B2A7A] shadow-[0_8px_22px_-12px_rgba(0,0,0,0.35)] lg:absolute lg:left-[17.9%] lg:top-[52.6%] lg:z-10 lg:h-[5.6%] lg:w-[13.4%] lg:justify-center lg:gap-[0.6cqw] lg:px-[0.6cqw] lg:text-[clamp(10px,0.98cqw,13px)]"
         >
           <HeartPulse className="h-4 w-4 text-[#6B3FD8] lg:h-[1.3cqw] lg:w-[1.3cqw]" strokeWidth={1.75} aria-hidden />
           Care Management

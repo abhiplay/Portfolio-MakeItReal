@@ -88,9 +88,9 @@ export function flicker(reduce: boolean, delay = 1.0): MotionProps {
 
 /* The loops. Each is a transform and opacity animation, and reduced motion stops them. */
 export const CBL_MOTION_CSS = `
-.cbl-halo { animation: cbl-halo 2.6s ease-out infinite; }
+.cbl-halo { animation: none; opacity: 0; }
 @keyframes cbl-halo { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(3.2); opacity: 0; } }
-.cbl-ring { animation: cbl-ring 2.8s ease-out infinite; border: 2px solid rgba(98, 32, 184, 0.35); border-radius: inherit; }
+.cbl-ring { animation: none; opacity: 0; }
 @keyframes cbl-ring { 0% { transform: scale(1); opacity: 0.6; } 70%, 100% { transform: scale(1.14); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .cbl-halo, .cbl-ring { animation: none; }

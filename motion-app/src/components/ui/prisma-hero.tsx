@@ -3,8 +3,9 @@
 import type * as React from "react";
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { LoopVideo } from "@/components/ui/loop-video";
+import { ShinyButton } from "@/components/ui/shiny-button";
 import { getLenis } from "@/lib/lenis";
 import { cn } from "@/lib/utils";
 
@@ -185,12 +186,12 @@ const PrismaHero = ({
   backgroundVideo = "/art/hero-video.mp4",
   backgroundImage = "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=2400&auto=format&fit=crop&q=80",
   marginNote = "Some Curiosity\nDifferent Problems.",
-  scrollTarget = "#mindset",
+  scrollTarget = "#work",
   copyVisible = true,
   className,
 }: PrismaHeroProps) => {
   return (
-    <section className={cn("w-full", className)}>
+    <section data-sticker="hello" className={cn("w-full", className)}>
       <div className="relative h-[100vh] min-h-[620px] w-full overflow-hidden snap-start" data-hp-stage="hero">
 
         {/* Background image (fallback / poster underneath the video) */}
@@ -291,20 +292,22 @@ const PrismaHero = ({
                 animate={copyVisible ? { y: 0, opacity: 1, filter: "blur(0px)" } : {}}
                 transition={{ duration: 0.8, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 inert={!copyVisible}
+                data-cursor="Let's go"
                 className="flex flex-wrap items-center gap-3"
               >
-                <a
-                  href={primaryCta.href}
-                  onClick={(e) => {
-                    if (smoothScrollToHref(primaryCta.href)) e.preventDefault();
+                <ShinyButton
+                  label={primaryCta.label}
+                  onClick={() => {
+                    if (!smoothScrollToHref(primaryCta.href)) {
+                      window.location.hash = primaryCta.href;
+                    }
                   }}
-                  className="group inline-flex items-center gap-2 self-start rounded-full bg-primary py-1 pl-5 pr-1 text-sm font-medium text-black glass-hover hover:gap-3 sm:text-base"
-                >
-                  {primaryCta.label}
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black transition-transform group-hover:scale-110 sm:h-10 sm:w-10">
-                    <ArrowRight className="h-4 w-4" style={{ color: "#E1E0CC" }} />
-                  </span>
-                </a>
+                  fillColor="#000000"
+                  labelColor="#E1E0CC"
+                  accentColor="#FF4B16"
+                  accentSoftColor="#FF8A63"
+                  className="!px-7 !py-3 !text-sm sm:!text-base"
+                />
                 {secondaryCta ? (
                 <a
                   href={secondaryCta.href}

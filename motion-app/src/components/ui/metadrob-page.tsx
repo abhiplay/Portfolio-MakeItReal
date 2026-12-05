@@ -54,14 +54,14 @@ const MOTION_CSS = `
 .mb-reveal { animation: mb-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
 @keyframes mb-reveal { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mb-reveal, .mb-reveal * { animation: none !important; transition: none !important; } }
-.mb-chip { animation: mb-chip-float 3.6s ease-in-out infinite; }
+.mb-chip { animation: none; }
 @keyframes mb-chip-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .mb-chip { animation: none !important; } }
 .mb-draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: mb-draw-in linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
 @keyframes mb-draw-in { to { stroke-dashoffset: 0; } }
-.mb-pulse { animation: mb-pulse 2.4s ease-out infinite; }
+.mb-pulse { animation: none; }
 @keyframes mb-pulse { 0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; } 100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; } }
-.mb-float { animation: mb-float 6s ease-in-out infinite; }
+.mb-float { animation: none; }
 @keyframes mb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .mb-draw { stroke-dashoffset: 0 !important; animation: none !important; } .mb-pulse, .mb-float { animation: none !important; } }
 `;

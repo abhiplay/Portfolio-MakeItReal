@@ -175,11 +175,11 @@ export function BeginningSection({ p: _p }: { p: WorkItem }) {
           {CARDS.map(({ icon: Icon, title, text, tile, color }, i) => (
             <motion.li
               key={title}
-              className="group flex items-center gap-5 rounded-[20px] bg-white/50 p-4 shadow-[0_14px_30px_-18px_rgba(60,30,100,0.32)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 lg:gap-[1.5cqw] lg:rounded-[1.5cqw] lg:px-[1.25cqw] lg:py-[1.45cqw] lg:pr-[1.1cqw]"
+              className="group flex items-center gap-5 rounded-[20px] bg-white/50 p-4 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.32)] transition-[translate] duration-500 motion-safe:hover:-translate-y-1 lg:gap-[1.5cqw] lg:rounded-[1.5cqw] lg:px-[1.25cqw] lg:py-[1.45cqw] lg:pr-[1.1cqw]"
               {...inView(reduce, 0.2 + i * 0.1)}
             >
               <span
-                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] transition-[rotate,scale] duration-500 motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-110 ${tile} lg:h-[4.8cqw] lg:w-[4.8cqw] lg:rounded-[1.1cqw]`}
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] transition-colors duration-200 ${tile} lg:h-[4.8cqw] lg:w-[4.8cqw] lg:rounded-[1.1cqw]`}
               >
                 <Icon className={`h-7 w-7 ${color} lg:h-[2.2cqw] lg:w-[2.2cqw]`} strokeWidth={1.75} aria-hidden />
               </span>

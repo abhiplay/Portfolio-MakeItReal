@@ -156,7 +156,9 @@ const TOOLKIT_LABELS = [
 ];
 
 // Each node starts when the line reaches it, spaced evenly along the scroll.
-const nodeStart = (i: number) => 0.12 + i * 0.18;
+// The first node pops in on its own before the line starts to draw.
+const nodeStart = (i: number) => (i === 0 ? 0 : 0.12 + i * 0.18);
+const LINE_DELAY = 0.18;
 
 function ProcessNode({
   step,
@@ -256,16 +258,14 @@ export function HowIBuild() {
   const pathD = box.w ? scalePath(PATH_D, box.w, box.h) : PATH_D;
 
   const applyDraw = (p: number) => {
-    if (pathRef.current) pathRef.current.style.strokeDashoffset = String(1 - p);
+    const d = Math.min(1, Math.max(0, (p - LINE_DELAY) / (1 - LINE_DELAY)));
+    if (pathRef.current) pathRef.current.style.strokeDashoffset = String(1 - d);
   };
   useMotionValueEvent(progress, "change", applyDraw);
   useLayoutEffect(() => applyDraw(progress.get()), [progress]);
 
   return (
-    <section id="build" className="py-20 md:py-28 snap-start">
-      <p className="text-[14px] uppercase tracking-[0.18em] text-neutral-400">
-        How I build
-      </p>
+    <section id="build" data-sticker="step by step" className="py-20 md:py-28 snap-start">
       <h2 className="font-display mt-4 max-w-4xl text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
         <WordsPullUp text={"Design isn't\nthe finish line."} />
       </h2>

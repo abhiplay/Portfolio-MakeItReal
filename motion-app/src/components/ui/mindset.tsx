@@ -31,7 +31,7 @@ const PRINCIPLES = [
 
 export function Mindset() {
   return (
-    <section id="mindset" className="py-20 md:py-28 snap-start">
+    <section id="mindset" data-sticker="how I think" className="py-20 md:py-28 snap-start">
       <p className="text-[14px] uppercase tracking-[0.18em] text-neutral-400">
         How I think
       </p>
