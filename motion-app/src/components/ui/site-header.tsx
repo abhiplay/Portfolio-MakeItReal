@@ -63,10 +63,14 @@ export function SiteHeader() {
   }, [location.pathname]);
 
   const darkText = lightHero && !scrolled;
+  // On the home page the bar stays out of the way at the very top and slides in once you scroll.
+  const hidden = location.pathname === "/" && !scrolled;
 
   return (
     <header
-      className={`vt-site-header fixed inset-x-0 top-0 z-50 transition-colors duration-500 motion-reduce:transition-none ${
+      className={`vt-site-header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,transform,opacity] duration-500 motion-reduce:transition-none ${
+        hidden ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"
+      } ${
         scrolled
           ? "border-b border-white/10 bg-black/70 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import { CinematicFooter } from "@/components/ui/motion-footer";
-import { PrismaHero } from "@/components/ui/prisma-hero";
+import CloudLedgeHero from "@/components/ui/cloud-ledge-hero";
 import { SiteHeader } from "@/components/ui/site-header";
 import { PlayfulCursor } from "@/components/ui/playful-cursor";
 import { About } from "@/components/ui/about";
@@ -18,7 +18,6 @@ import { useHeroAboutParallax } from "@/lib/use-hero-about-parallax";
 import { AllProjects } from "@/pages/all-projects";
 import { ProjectDetail, slugOf } from "@/pages/project-detail";
 import {
-  HoverLink,
   HoverPreviewStyles,
   useHoverPreview,
   type PreviewMap,
@@ -377,12 +376,12 @@ function Portfolio() {
     }),
     []
   );
-  const preview = useHoverPreview(previewItems);
+  useHoverPreview(previewItems);
   useHeroAboutParallax();
 
   // Intro autoplay: overlay plays first, hero copy appears 1s after reveal.
   const [introDone, setIntroDone] = useState(hasIntroPlayed);
-  const [copyOn, setCopyOn] = useState(false);
+  const [, setCopyOn] = useState(false);
   useEffect(() => {
     if (!introDone) return;
     const t = window.setTimeout(() => setCopyOn(true), 1000);
@@ -393,52 +392,17 @@ function Portfolio() {
     <>
     <main className="relative z-10 bg-background border-b border-white/10 shadow-md rounded-b-3xl">
 
-        {/* HERO — Prisma media hero as background, portfolio copy on top */}
-        <PrismaHero
-          copyVisible={copyOn}
-          primaryCta={{ label: "SEE MY WORK", href: "#work" }}
-          description={
-            <>
-              From{" "}
-              <HoverLink
-                previewKey="thinking"
-                active={preview.activeKey === "thinking" && preview.isVisible}
-                onHoverStart={preview.handleHoverStart}
-                onHoverMove={preview.handleHoverMove}
-                onHoverEnd={preview.handleHoverEnd}
-                onTap={preview.handleTap}
-              >
-                product strategy
-              </HoverLink>
-              {" to "}
-              <HoverLink
-                previewKey="ux"
-                active={preview.activeKey === "ux" && preview.isVisible}
-                onHoverStart={preview.handleHoverStart}
-                onHoverMove={preview.handleHoverMove}
-                onHoverEnd={preview.handleHoverEnd}
-                onTap={preview.handleTap}
-              >
-                UX
-              </HoverLink>
-              {", prototypes and "}
-              <HoverLink
-                previewKey="ai"
-                active={preview.activeKey === "ai" && preview.isVisible}
-                onHoverStart={preview.handleHoverStart}
-                onHoverMove={preview.handleHoverMove}
-                onHoverEnd={preview.handleHoverEnd}
-                onTap={preview.handleTap}
-              >
-                AI
-              </HoverLink>
-              {" —"}
-              <br />
-              I work across the messy middle
-              <br />
-              to turn ideas into useful products.
-            </>
-          }
+        {/* HERO — painted night scene: clifftop, designer and a word in the sky */}
+        <CloudLedgeHero
+          eyebrow="Abhinesh Bhadoria, product designer"
+          word="clarity"
+          blurb="I make sense of messy things: from product strategy to UX, prototypes and AI, I turn ideas into useful products."
+          ctaLabel="See my work"
+          ctaHref="#work"
+          name="Abhinesh"
+          note="UI, UX and prototypes"
+          services={["interfaces", "prototypes", "AI"]}
+          height="min(100svh, 900px)"
         />
 
         {/* ABOUT — cream editorial band, directly below the hero */}
