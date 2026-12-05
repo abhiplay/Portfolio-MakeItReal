@@ -138,7 +138,7 @@ export function Lab() {
         {wide && (
         <Suspense fallback={null}>
           <div
-            className="absolute left-1/2 top-0 z-20 h-full w-screen -translate-x-1/2"
+            className="absolute left-1/2 top-0 z-20 h-full w-screen max-w-[1500px] -translate-x-1/2"
             onPointerMove={(e) => {
               const i = cardAt(e.clientX, e.clientY);
               setHovered(i >= 0 ? i : null);
