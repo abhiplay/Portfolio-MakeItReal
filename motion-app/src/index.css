@@ -303,3 +303,8 @@ body::-webkit-scrollbar,
     linear-gradient(to bottom, var(--background) 0%, transparent 30%),
     linear-gradient(to top, var(--background) 0%, transparent 32%);
 }
+
+/* Lenis switches iframes to pointer-events:none while smooth scrolling. Keep the desk music player usable. */
+.lenis.lenis-smooth #desk iframe {
+  pointer-events: auto;
+}

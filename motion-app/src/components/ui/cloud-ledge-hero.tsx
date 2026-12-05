@@ -35,6 +35,8 @@ export interface CloudLedgeHeroProps {
   blurb?: string
   ctaLabel?: string
   ctaHref?: string
+  /** Called when the button is clicked, e.g. to scroll smoothly instead of jumping. */
+  onCtaClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void
   /** Wordmark in the footer row, beside the globe. */
   name?: string
   /** Faint centre note in the footer row (hidden on small cards). */
@@ -255,6 +257,7 @@ const CSS = [
   ".cle-root[data-ready=true] .cle-globe ellipse+ellipse{animation-delay:-2.33s}",
   ".cle-root[data-ready=true] .cle-globe ellipse+ellipse+ellipse{animation-delay:-4.66s}",
   ".cle-root[data-ready=true] .cle-grain{animation:cle-grain 1.2s steps(4) infinite}",
+  ".cle-root[data-off=true] *{animation-play-state:paused!important}",
   "@media (prefers-reduced-motion:reduce){.cle-root .cle-in,.cle-root .cle-drift,.cle-root .cle-mist i,.cle-root .cle-glow i,.cle-root .cle-sway,.cle-root .cle-globe ellipse,.cle-root .cle-grain,.cle-root .cle-wires path{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.cle-cta,.cle-cta svg{transition:none}}",
 ].join("\n")
 
@@ -299,6 +302,7 @@ export default function CloudLedgeHero({
   blurb = "Independent designer shaping interfaces, motion and identity for small, careful teams, usually long after dark.",
   ctaLabel = "Start a project",
   ctaHref = "mailto:kedhareswer.12110626@gmail.com",
+  onCtaClick,
   name = "Kedhareswer",
   note = "Booking projects for early 2027",
   services = ["interfaces", "motion", "identity"],
@@ -400,6 +404,15 @@ export default function CloudLedgeHero({
     if (sideRef.current) ro.observe(sideRef.current)
     return () => ro.disconnect()
   }, [fontsReady])
+
+  // Looping animations (grain, drift, glow) pause once the hero is off-screen, so the page below scrolls lighter.
+  React.useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const io = new IntersectionObserver(([e]) => root.setAttribute("data-off", e.isIntersecting ? "false" : "true"))
+    io.observe(root)
+    return () => io.disconnect()
+  }, [])
 
   // scroll parallax: as the hero leaves, the far layers drift down fastest and the near ones barely move
   React.useEffect(() => {
@@ -673,7 +686,7 @@ export default function CloudLedgeHero({
             <p className="cle-blurb cle-in" style={delay(BEAT.blurb)}>
               {blurb}
             </p>
-            <a className="cle-cta cle-in" href={ctaHref} style={delay(BEAT.cta)}>
+            <a className="cle-cta cle-in" href={ctaHref} onClick={onCtaClick} style={delay(BEAT.cta)}>
               {ctaLabel}
               <Arrow />
             </a>

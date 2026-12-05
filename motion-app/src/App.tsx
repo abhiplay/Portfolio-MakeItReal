@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import { CinematicFooter } from "@/components/ui/motion-footer";
 import CloudLedgeHero from "@/components/ui/cloud-ledge-hero";
+import { smoothScrollToHref } from "@/components/ui/prisma-hero";
 import { SiteHeader } from "@/components/ui/site-header";
 import { PlayfulCursor } from "@/components/ui/playful-cursor";
 import { About } from "@/components/ui/about";
@@ -399,6 +400,10 @@ function Portfolio() {
           blurb="I make sense of messy things: from product strategy to UX, prototypes and AI, I turn ideas into useful products."
           ctaLabel="See my work"
           ctaHref="#work"
+          onCtaClick={(e) => {
+            e.preventDefault();
+            smoothScrollToHref("#work");
+          }}
           name="Abhinesh"
           note="UI, UX and prototypes"
           services={["interfaces", "prototypes", "AI"]}

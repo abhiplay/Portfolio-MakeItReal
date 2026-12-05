@@ -1,4 +1,5 @@
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -22,6 +23,8 @@ export function initLenis(): Lenis {
     smoothWheel: true,
     wheelMultiplier: 0.8,
     touchMultiplier: 2.6,
+    // In-page #links (like the hero button) glide instead of jumping.
+    anchors: true,
   });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(tick);

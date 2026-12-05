@@ -62,7 +62,8 @@ export function SiteHeader() {
     };
   }, [location.pathname]);
 
-  const darkText = lightHero && !scrolled;
+  // The scrolled bar is snow white, so its text is dark; over a light hero the bare bar is dark too.
+  const darkText = scrolled || lightHero;
   // On the home page the bar stays out of the way at the very top and slides in once you scroll.
   const hidden = location.pathname === "/" && !scrolled;
 
@@ -72,7 +73,7 @@ export function SiteHeader() {
         hidden ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"
       } ${
         scrolled
-          ? "border-b border-white/10 bg-black/70 backdrop-blur-md"
+          ? "border-b border-black/10 bg-[#FFFAFA]/40 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >

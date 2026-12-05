@@ -36,7 +36,7 @@ function hideOnError(e: React.SyntheticEvent<HTMLImageElement>) {
 /* Hover: the tile lifts and grows with a springy ease, its shadow deepens, and a
    small name label fades in underneath. */
 const TILE_FX =
-  "group relative flex h-[54px] w-[54px] cursor-default items-center justify-center rounded-2xl shadow-[0_6px_18px_rgba(0,0,0,0.10)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_16px_26px_-6px_rgba(0,0,0,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none";
+  "group relative flex h-[54px] w-[54px] cursor-default items-center justify-center rounded-2xl shadow-[0_6px_18px_rgba(0,0,0,0.10)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] hover:z-30 hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_16px_26px_-6px_rgba(0,0,0,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none";
 
 function TileTip({ label }: { label: string }) {
   return (
