@@ -3,6 +3,7 @@
 import * as React from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useCatLoaderDone } from "@/components/ui/cat-loader"
 
 /**
  * Cloud Ledge Hero — a full-viewport landing hero for an independent
@@ -55,7 +56,7 @@ export interface CloudLedgeHeroProps {
 const FONT_HREF =
   "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..500,0..100,0..1&family=Manrope:wght@400;500;600&display=swap"
 
-const IMG_BASE = "https://kedhar-components.pages.dev/cloud-ledge-hero/"
+export const IMG_BASE = "https://kedhar-components.pages.dev/cloud-ledge-hero/"
 
 /** Fixed palette: the piece never inherits colour from the host page. */
 const PAL = {
@@ -217,7 +218,7 @@ const CSS = [
   ".cle-ci{display:inline-block;will-change:transform}",
   ".cle-logo{grid-area:logo;justify-self:end;align-self:start;width:clamp(36px,3.6cqw,54px);height:clamp(36px,3.6cqw,54px);color:" + PAL.ink + "}",
   ".cle-logo svg{display:block;width:100%;height:100%}",
-  ".cle-side{grid-area:side;justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.3cqw,20px);max-width:min(32ch,30cqw)}",
+  ".cle-side{grid-area:side;justify-self:end;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.3cqw,20px);max-width:min(44ch,34cqw)}",
   ".cle-blurb{margin:0;font-size:clamp(13px,1.12cqw,16.5px);line-height:1.5;color:" + PAL.soft + "}",
   ".cle-cta{pointer-events:auto;display:inline-flex;align-items:center;gap:.6em;padding:.82em 1.15em .82em 1.3em;border-radius:999px;background:" + PAL.ink + ";color:" + PAL.card + ";font-size:clamp(13px,1.05cqw,15px);font-weight:600;letter-spacing:-.005em;text-decoration:none;line-height:1;transition:background-color .5s " + EASE + ",box-shadow .5s " + EASE + "}",
   ".cle-cta svg{width:1.05em;height:1.05em;transition:transform .5s " + EASE + "}",
@@ -231,7 +232,7 @@ const CSS = [
   ".cle-note{justify-self:center;font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
   ".cle-svc{justify-self:end;display:inline-flex;align-items:center;gap:.6em;color:" + PAL.bright + ";white-space:nowrap}",
   ".cle-svc i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.8}",
-  "@media (min-width:768px){.cle-grid{padding-left:120px;padding-right:120px}}",
+  "@media (min-width:768px){.cle-grid{padding-left:60px;padding-right:60px}}",
   "@container (max-width:759px){.cle-note{display:none}.cle-svc{grid-column:2;justify-self:center}.cle-side{max-width:min(26ch,31cqw)}.cle-blurb{font-size:12.5px;line-height:1.45}}",
   "@container (max-width:599px){.cle-grid{grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:'head logo' 'side side' '. .' 'foot foot'}.cle-side{justify-self:start;align-self:start;margin-top:18px;max-width:34ch}.cle-blurb{font-size:13.5px}.cle-svc{grid-column:3;justify-self:end}.cle-foot{grid-template-columns:auto 1fr auto}}",
   // build-in: nothing shows until the fonts, the paintings and the layout are ready
@@ -330,7 +331,9 @@ export default function CloudLedgeHero({
 
   const letters = React.useMemo(() => Array.from(word), [word])
   const box = size.w > 0 && size.text.length ? artBox(size.w, size.h, size.text, size.foot) : null
-  const ready = fontsReady && (loaded >= 2 || imgTimeout) && box !== null
+  // the build-in waits for the cat loader too, so it doesn't play unseen underneath it
+  const loaderDone = useCatLoaderDone()
+  const ready = fontsReady && (loaded >= 2 || imgTimeout) && box !== null && loaderDone
 
   // fonts: inject the stylesheet once, then wait for the actual faces
   React.useEffect(() => {
@@ -385,7 +388,8 @@ export default function CloudLedgeHero({
         return { l: b.left - r.left, r: b.right - r.left, t: b.top - r.top, b: b.bottom - r.top }
       }
       const g = ghostRef.current
-      const text = [rel(g && g.querySelector(".cle-word")), rel(g && g.querySelector(".cle-eyebrow")), rel(sideRef.current)]
+      const eb = g && g.querySelector(".cle-eyebrow")
+      const text = [rel(g && g.querySelector(".cle-word")), ...(eb ? [rel(eb)] : []), rel(sideRef.current)]
       const fb = footRef.current ? footRef.current.getBoundingClientRect() : null
       const foot = fb ? (fb.top + fb.bottom) / 2 - r.top : r.height
       setSize((s) => {
@@ -567,11 +571,13 @@ export default function CloudLedgeHero({
 
   const head = (real: boolean) => (
     <div ref={real ? undefined : ghostRef} className={"cle-head" + (real ? "" : " cle-ghost")} aria-hidden={real ? undefined : true}>
-      <p className="cle-eyebrow cle-in" style={delay(BEAT.eyebrow)}>
-        {eyebrow}
-      </p>
+      {eyebrow ? (
+        <p className="cle-eyebrow cle-in" style={delay(BEAT.eyebrow)}>
+          {eyebrow}
+        </p>
+      ) : null}
       {real ? (
-        <h1 className="cle-word" aria-label={eyebrow + " " + word}>
+        <h1 className="cle-word" aria-label={(eyebrow ? eyebrow + " " : "") + word}>
           {letters.map((ch, i) => (
             <span key={i} className="cle-ch cle-in" aria-hidden="true" style={delay(BEAT.word + i * LETTER_STEP, "0.32em")}>
               <span
@@ -678,6 +684,41 @@ export default function CloudLedgeHero({
 
         <div className="cle-grain" aria-hidden="true" />
         <div className="cle-vig" aria-hidden="true" />
+
+        {/* clouds rolling up over the foot of the cliff; they thicken into cloud-blue haze at the
+            very bottom, where the cloud descent below starts in the same haze, so there is no edge */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            // starts just under the boy (the laptop sits at LAPTOP.y in the art; he ends ~75px below it),
+            // so he is always clear whatever the screen size
+            top: box ? Math.min(box.y + (LAPTOP.y + 75) * box.s, size.h * 0.8) : "75%",
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage: "url(" + imageBase + "sky.webp)",
+              backgroundSize: "cover",
+              backgroundPosition: "40% 96%",
+              maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 35%, #000 62%)",
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 35%, #000 62%)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "linear-gradient(to bottom, rgba(62,76,117,0) 55%, rgba(62,76,117,.7) 85%, #3e4c75 100%)",
+            }}
+          />
+        </div>
 
         {/* front-most: the chrome */}
         <div className="cle-grid cle-ui">

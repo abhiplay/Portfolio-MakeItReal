@@ -1,47 +1,26 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { Route, Routes, useLocation } from "react-router";
+import { useEffect, useLayoutEffect, useMemo } from "react";
+import { Route, Routes, useLocation, useNavigate } from "react-router";
 import { CinematicFooter } from "@/components/ui/motion-footer";
+import RingGallery from "@/components/ui/ring-gallery";
 import CloudLedgeHero from "@/components/ui/cloud-ledge-hero";
-import { smoothScrollToHref } from "@/components/ui/prisma-hero";
 import { SiteHeader } from "@/components/ui/site-header";
 import { PlayfulCursor } from "@/components/ui/playful-cursor";
-import { About } from "@/components/ui/about";
-import { Desk } from "@/components/ui/desk";
-import { SelectedWorks } from "@/components/ui/selected-works";
-import { HowIBuild } from "@/components/ui/how-i-build";
+import { CatLoader } from "@/components/ui/cat-loader";
+import { AboutPage } from "@/pages/about-page";
+import { InteractionIdeas } from "@/pages/interaction-ideas";
 import { ClientTestimonials } from "@/components/ui/client-testimonials";
 import { ContactForm } from "@/components/ui/contact-form";
 import { Lab } from "@/components/ui/lab";
 import { GithubContributionSkyline } from "@/components/ui/github-contribution-skyline";
-import { IntroSequence } from "@/components/ui/intro-sequence";
 import { destroyLenis, getLenis, initLenis } from "@/lib/lenis";
 import { useHeroAboutParallax } from "@/lib/use-hero-about-parallax";
 import { AllProjects } from "@/pages/all-projects";
-import { ProjectDetail, slugOf } from "@/pages/project-detail";
+import { ProjectDetail } from "@/pages/project-detail";
 import {
   HoverPreviewStyles,
   useHoverPreview,
   type PreviewMap,
 } from "@/components/ui/hover-preview";
-
-// The intro plays once per browser session. The flag lives in sessionStorage,
-// so a reload or a return to the home page skips it. Storage can be blocked, so
-// every access is guarded.
-const INTRO_KEY = "intro-played";
-function hasIntroPlayed() {
-  try {
-    return sessionStorage.getItem(INTRO_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-function markIntroPlayed() {
-  try {
-    sessionStorage.setItem(INTRO_KEY, "1");
-  } catch {
-    /* storage unavailable: the intro may replay, which is harmless */
-  }
-}
 
 export interface WorkItem {
   title: string;
@@ -379,15 +358,7 @@ function Portfolio() {
   );
   useHoverPreview(previewItems);
   useHeroAboutParallax();
-
-  // Intro autoplay: overlay plays first, hero copy appears 1s after reveal.
-  const [introDone, setIntroDone] = useState(hasIntroPlayed);
-  const [, setCopyOn] = useState(false);
-  useEffect(() => {
-    if (!introDone) return;
-    const t = window.setTimeout(() => setCopyOn(true), 1000);
-    return () => window.clearTimeout(t);
-  }, [introDone]);
+  const navigate = useNavigate();
 
   return (
     <>
@@ -395,43 +366,26 @@ function Portfolio() {
 
         {/* HERO — painted night scene: clifftop, designer and a word in the sky */}
         <CloudLedgeHero
-          eyebrow="Abhinesh Bhadoria, product designer"
+          eyebrow=""
           word="clarity"
-          blurb="I make sense of messy things: from product strategy to UX, prototypes and AI, I turn ideas into useful products."
+          blurb="I’m Abhinesh — a Product Designer who enjoys figuring out how things work, simplifying the complicated and turning ideas into useful digital products."
           ctaLabel="See my work"
-          ctaHref="#work"
+          ctaHref="/allprojects"
           onCtaClick={(e) => {
             e.preventDefault();
-            smoothScrollToHref("#work");
+            navigate("/allprojects");
           }}
           name="Abhinesh"
-          note="UI, UX and prototypes"
+          note="UI, UX and Visual Design"
           services={["interfaces", "prototypes", "AI"]}
-          height="min(100svh, 900px)"
+          height="100svh"
         />
 
-        {/* ABOUT — cream editorial band, directly below the hero */}
-        <About />
-
-        {/* DESK — interactive illustration, five things to find */}
-        <Desk />
-
-        {/* SELECTED WORK — Boutique grid with clip-mask reveals */}
-        <div className="px-6 sm:px-8 md:px-[120px]">
-          {/* Only projects with a cover image; the Work page shows the rest with placeholders. */}
-          <SelectedWorks items={WORK.filter((p) => (p.img || p.showOnHome) && !p.hideFromHome).slice(0, 3).map((p) => ({ title: p.title, tag: p.tag, img: p.img, href: `/work/${slugOf(p.title)}` }))} />
-        </div>
-
-        {/* Page gutters — 120px sides on desktop, hero stays full-bleed */}
-        <div className="px-6 sm:px-8 md:px-[120px]">
-
-        {/* CHAPTER 04 — HOW I BUILD */}
-        <HowIBuild />
-
-        </div>
+        {/* RING GALLERY — rotating 3D rings with a scroll camera */}
+        <RingGallery />
 
         {/* LAB + CONTACT share one moon canvas, blended per reference */}
-        <div className="relative ml-[calc(50%-50vw)] w-screen overflow-hidden">
+        <div className="relative z-20 ml-[calc(50%-50vw)] w-screen overflow-hidden rounded-t-[32px] bg-background shadow-[0_-24px_60px_-12px_rgba(0,0,0,0.35)]">
           <img
             src="/art/contact-moon.webp"
             alt=""
@@ -507,14 +461,6 @@ function Portfolio() {
           </div>
         </div>
     </main>
-    {!introDone && (
-      <IntroSequence
-        onDone={() => {
-          markIntroPlayed();
-          setIntroDone(true);
-        }}
-      />
-    )}
     </>
   );
 }
@@ -522,12 +468,22 @@ function Portfolio() {
 // A layout effect, so the reset lands in the same commit as the new page, before any view-transition capture.
 // force lets it run while Lenis is stopped (during the intro).
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useLayoutEffect(() => {
     const lenis = getLenis();
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo(0, 0);
-  }, [pathname]);
+    // a link like /#lab: once the page has laid out, jump to that section
+    if (!hash) return;
+    const id = window.setTimeout(() => {
+      const el = document.querySelector(hash);
+      if (!el) return;
+      const l = getLenis();
+      if (l) l.scrollTo(el as HTMLElement, { immediate: true, force: true });
+      else el.scrollIntoView();
+    }, 400);
+    return () => window.clearTimeout(id);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -541,10 +497,13 @@ export default function App() {
       <HoverPreviewStyles />
       <PlayfulCursor />
       <ScrollToTop />
+      <CatLoader />
       <SiteHeader />
       <Routes>
         <Route path="/" element={<Portfolio />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/allprojects" element={<AllProjects />} />
+        <Route path="/interaction-ideas" element={<InteractionIdeas />} />
         <Route path="/work/:slug" element={<ProjectDetail />} />
       </Routes>
 
@@ -564,8 +523,8 @@ export default function App() {
           { label: "View résumé", href: "/resume.pdf" },
         ]}
         secondaryPills={[
-          { label: "Designer", href: "#work" },
-          { label: "Thinker", href: "#build" },
+          { label: "Designer", href: "/allprojects" },
+          { label: "Thinker", href: "/about#build" },
           { label: "Builder", href: "#lab" },
           { label: "Email", href: "mailto:abhinesh.productdesign@gmail.com" },
           { label: "LinkedIn", href: "https://www.linkedin.com/in/abhibhadoria/" },

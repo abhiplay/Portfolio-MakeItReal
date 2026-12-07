@@ -18,6 +18,7 @@ import {
   type SimpleIcon,
 } from "simple-icons";
 import LanyardBadge from "@/components/ui/lanyard-badge";
+import { TabbyCat } from "@/components/ui/tabby-cat";
 
 /* ---------------- About ----------------
    Laid out like a profile page: a big numbered header, a physics lanyard with
@@ -100,17 +101,17 @@ function ToolGroup({ title, children }: { title: string; children: ReactNode }) 
 function CvGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h4 className="text-[15px] font-bold text-neutral-950">{title}</h4>
-      <div className="mt-3 space-y-4">{children}</div>
+      <h4 className="inline-block border-b-2 border-[#FF4B16] pb-1 text-[16px] font-extrabold tracking-tight text-neutral-950">{title}</h4>
+      <div className="mt-4 space-y-5">{children}</div>
     </div>
   );
 }
 
 function CvItem({ title, meta }: { title: string; meta: string }) {
   return (
-    <p className="text-[14px] leading-snug text-neutral-800">
+    <p className="text-[15px] font-semibold leading-snug text-neutral-950">
       {title}
-      <span className="mt-0.5 block text-[12px] leading-snug text-neutral-500">{meta}</span>
+      <span className="mt-1 block text-[12.5px] font-medium leading-snug text-neutral-600">{meta}</span>
     </p>
   );
 }
@@ -192,10 +193,9 @@ export function About() {
             evenly between the three columns. */}
         <div className="grid items-start gap-y-14 lg:grid-cols-[340px_minmax(0,680px)_240px] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-12 lg:gap-y-16">
           <div className="flex items-end gap-4 lg:col-start-2 lg:row-start-1" data-hp="about-head">
-            <span aria-hidden className="font-display text-[clamp(72px,9vw,128px)] font-light leading-[0.85] text-neutral-950">
-              01
-            </span>
-            <h2 className="pb-1 text-base font-medium text-neutral-500 md:text-lg">designer profile</h2>
+            {/* an orange tabby where the chapter number was: tap, hover, leave it idle, or scroll and it goes for a walk */}
+            <TabbyCat />
+            <h2 className="pb-1 text-base font-medium text-neutral-500 md:text-lg">the person behind the pixels</h2>
           </div>
 
           <div data-hp="about-polaroids" className="-mt-8 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:-mt-32">
@@ -204,8 +204,8 @@ export function About() {
               back={<BadgeBack />}
               strapText="product designer"
               strapLabel="ABHINESH B."
-              strapColor="#FF4B16"
-              inkColor="#FFE3D6"
+              strapColor="#2E4DE8"
+              inkColor="#DCE4FF"
               flipButton={false}
               cardWidth={240}
               height="760px"

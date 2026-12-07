@@ -261,6 +261,18 @@ body::-webkit-scrollbar,
   .vhs-track { animation: none; opacity: 0; }
 }
 
+/* Sky descent: a warm band of sunrise light passing over the cloud tops, from the sun side (right) to the left. */
+@keyframes sky-sweep {
+  from { transform: translateX(260%) skewX(-12deg); }
+  to { transform: translateX(-110%) skewX(-12deg); }
+}
+.sky-sweep {
+  animation: sky-sweep 14s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-sweep { animation: none; opacity: 0; }
+}
+
 @keyframes closing-tag-float {
   0%, 100% { translate: 0 0; }
   33% { translate: 6px -10px; }
@@ -307,4 +319,258 @@ body::-webkit-scrollbar,
 /* Lenis switches iframes to pointer-events:none while smooth scrolling. Keep the desk music player usable. */
 .lenis.lenis-smooth #desk iframe {
   pointer-events: auto;
+}
+
+/* About: the cat beside the profile heading flicks its tail and blinks. */
+.about-cat-tail {
+  transform-box: view-box;
+  transform-origin: 72px 106px;
+  animation: about-cat-tail 2.8s ease-in-out infinite alternate;
+}
+.about-cat-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-cat-blink 4.6s ease-in-out infinite;
+}
+@keyframes about-cat-tail {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(9deg); }
+}
+@keyframes about-cat-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-cat-tail,
+  .about-cat-eyes { animation: none; }
+}
+
+/* About cat: on tap it hops, and its meow pops up as a caption, then fades. */
+.about-cat-hop {
+  animation: about-cat-hop 0.45s cubic-bezier(.3,1.6,.5,1);
+}
+@keyframes about-cat-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-8px) scale(0.96, 1.05); }
+  70% { transform: translateY(0) scale(1.04, 0.95); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.about-cat-caption {
+  animation: about-cat-caption 1.8s ease-out forwards;
+}
+@keyframes about-cat-caption {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+  20% { transform: translate(-50%, 0) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -10px) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-cat-hop { animation: none; }
+  .about-cat-caption { animation: none; transform: translate(-50%, 0); }
+}
+
+/* About cat: moving parts. The head and body ease between poses. */
+.about-cat-head {
+  transform-box: view-box;
+  transform-origin: 50px 58px;
+  transition: transform 0.45s cubic-bezier(.3,1.4,.5,1);
+}
+.about-cat-body {
+  transform-box: view-box;
+  transform-origin: 50px 108px;
+  transition: transform 0.6s ease;
+}
+/* purr: a fine shiver through the body */
+.about-cat.is-purring .about-cat-body {
+  animation: about-cat-purr 0.12s linear infinite alternate;
+}
+@keyframes about-cat-purr {
+  from { transform: translateX(-0.35px); }
+  to { transform: translateX(0.35px); }
+}
+/* asleep: a loaf that slowly breathes, tail laid down */
+.about-cat.is-sleep .about-cat-body {
+  animation: about-cat-breathe 3.2s ease-in-out infinite;
+}
+@keyframes about-cat-breathe {
+  0%, 100% { transform: scale(1.08, 0.8); }
+  50% { transform: scale(1.1, 0.83); }
+}
+.about-cat.is-sleep .about-cat-tail {
+  animation: none;
+  transform: rotate(38deg);
+  transition: transform 0.6s ease;
+}
+/* waking: a long stretch */
+.about-cat.is-wake .about-cat-body {
+  animation: about-cat-stretch 1.5s ease-in-out;
+}
+@keyframes about-cat-stretch {
+  0% { transform: scale(1.08, 0.8); }
+  35% { transform: scale(1.2, 0.84); }
+  65% { transform: scale(0.95, 1.07); }
+  100% { transform: scale(1, 1); }
+}
+.about-cat-yawn {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: about-cat-yawn 1.5s ease-in-out;
+}
+@keyframes about-cat-yawn {
+  0% { transform: scale(0.3, 0.1); }
+  30%, 70% { transform: scale(1, 1); }
+  100% { transform: scale(0.3, 0.1); }
+}
+/* z's floating up */
+.about-cat-z {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  animation: about-cat-z 2.4s ease-out infinite;
+}
+@keyframes about-cat-z {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(14px, -34px) scale(1.15); }
+}
+/* the purr caption stays while you pet it */
+.about-cat-caption-hold {
+  animation: about-cat-caption-hold 0.35s ease-out forwards;
+}
+@keyframes about-cat-caption-hold {
+  from { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+/* the stroll: a bouncy walk */
+.about-cat-walking {
+  animation: about-cat-walk 0.36s ease-in-out infinite alternate;
+}
+@keyframes about-cat-walk {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-5px) rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-cat-head,
+  .about-cat-body { transition: none; }
+  .about-cat.is-purring .about-cat-body,
+  .about-cat.is-wake .about-cat-body,
+  .about-cat-yawn,
+  .about-cat-walking { animation: none; }
+  .about-cat.is-sleep .about-cat-body { animation: none; transform: scale(1.08, 0.8); }
+  .about-cat-z { animation: none; opacity: 0.8; }
+  .about-cat-caption-hold { animation: none; transform: translate(-50%, 0); }
+}
+
+/* ---------- Cat loader (first visit per session) ---------- */
+.cat-loader { transition: opacity 0.6s ease; }
+.cat-loader[data-phase="fade"] { opacity: 0; pointer-events: none; }
+.cl-track { position: relative; width: min(640px, 88vw); height: 120px; }
+.cl-thread {
+  position: absolute; left: 170px; bottom: 2px; height: 3px; border-radius: 3px;
+  width: calc(var(--p) * (100% - 190px)); background: #A98BFF;
+}
+.cl-mover { position: absolute; bottom: 0; left: calc(150px + var(--p) * (100% - 190px)); width: 40px; height: 40px; }
+.cl-ball { position: absolute; inset: 0; transform: rotate(calc(var(--p) * 1080deg)); }
+.cl-cat { position: absolute; left: -158px; bottom: -6px; width: 170px; height: 112px; }
+.cl-meow {
+  position: absolute; left: -30px; bottom: 118px; white-space: nowrap;
+  font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; color: #3A2A20;
+  opacity: 0; transform: translateY(6px) scale(0.9);
+}
+.cl-cat svg * { transform-box: view-box; }
+.cl-rump { transform-origin: 44px 100px; animation: cl-wiggle 0.9s ease-in-out infinite; }
+.cl-tail { transform-origin: 34px 60px; animation: cl-swish 1.3s ease-in-out infinite alternate; }
+.cl-paw { transform-origin: 96px 92px; animation: cl-bat 2.4s ease-in-out infinite; }
+.cl-bell { transform-origin: 114px 94px; animation: cl-ring 0.45s ease-in-out infinite alternate; }
+.cl-cat { animation: cl-hop 0.9s ease-in-out infinite; }
+.cat-loader[data-phase="pounce"] .cl-cat,
+.cat-loader[data-phase="fade"] .cl-cat { animation: cl-pounce 0.55s cubic-bezier(.3,.7,.4,1) forwards; }
+.cat-loader[data-phase="pounce"] .cl-rump,
+.cat-loader[data-phase="fade"] .cl-rump,
+.cat-loader[data-phase="pounce"] .cl-paw,
+.cat-loader[data-phase="fade"] .cl-paw { animation: none; }
+.cat-loader[data-phase="pounce"] .cl-meow,
+.cat-loader[data-phase="fade"] .cl-meow { animation: cl-meow-pop 0.35s cubic-bezier(.2,1.4,.4,1) 0.25s forwards; }
+
+@keyframes cl-wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
+@keyframes cl-swish { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes cl-bat { 0%, 66%, 100% { transform: rotate(0deg); } 76% { transform: rotate(-30deg); } 86% { transform: rotate(5deg); } }
+@keyframes cl-ring { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes cl-hop { 0%, 55%, 100% { transform: translateY(0); } 72% { transform: translateY(-9px); } 86% { transform: translateY(0) scaleY(0.97); } }
+@keyframes cl-pounce { 0% { transform: translate(0, 0); } 45% { transform: translate(22px, -30px) rotate(-6deg); } 100% { transform: translate(34px, -4px) rotate(2deg); } }
+@keyframes cl-meow-pop { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-rump, .cl-tail, .cl-paw, .cl-bell, .cl-cat { animation: none !important; }
+  .cat-loader[data-phase="pounce"] .cl-meow, .cat-loader[data-phase="fade"] .cl-meow { animation: none; opacity: 1; transform: none; }
+  .cat-loader { transition-duration: 0.2s; }
+}
+
+/* Cat loader: extra life */
+.cl-ball-hop { position: absolute; inset: 0; animation: cl-ball-bounce 0.45s ease-in-out infinite alternate; }
+.cl-shadow { position: absolute; bottom: -5px; height: 6px; border-radius: 50%; background: rgba(58, 42, 32, 0.14); filter: blur(1px); }
+.cl-shadow-cat { left: -150px; width: 126px; transform-origin: center; animation: cl-shadow-hop 0.9s ease-in-out infinite; }
+.cl-shadow-ball { left: 4px; width: 32px; bottom: -5px; animation: cl-shadow-ball 0.45s ease-in-out infinite alternate; }
+.cl-dust { position: absolute; left: -146px; bottom: 0; }
+.cl-dust i { position: absolute; bottom: 0; width: 7px; height: 7px; border-radius: 50%; background: #DCCAB4; opacity: 0; animation: cl-dust 0.9s ease-out infinite; }
+.cl-dust i:nth-child(1) { left: 0; --dx: -12px; }
+.cl-dust i:nth-child(2) { left: 10px; --dx: -4px; width: 5px; height: 5px; }
+.cl-dust i:nth-child(3) { left: 22px; --dx: 6px; }
+.cl-prints { position: absolute; left: 150px; right: 40px; bottom: 9px; height: 14px; }
+.cl-prints i { position: absolute; left: calc(var(--f) * 100%); top: calc(var(--r) * 3px); transform: rotate(90deg); opacity: clamp(0, (var(--p) - var(--f) - 0.3) * 10, 0.65); transition: opacity 0.3s; }
+.cl-prints svg { display: block; }
+.cl-burst { position: absolute; left: 20px; top: 20px; }
+.cl-burst i { position: absolute; left: -1.5px; top: -4px; width: 3px; height: 9px; border-radius: 2px; background: #E9B23A; opacity: 0; transform: rotate(var(--a)) translateY(-10px); }
+.cl-burst i:nth-child(odd) { background: #7B4DFF; }
+.cl-fluff { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cl-fluff i { position: absolute; border-radius: 50%; background: #A98BFF; opacity: 0; animation: cl-float 10s ease-in-out infinite; }
+
+.cl-ear-back { transform-origin: 114px 56px; animation: cl-ear 3.1s ease-in-out infinite; }
+.cl-ear-front { transform-origin: 134px 56px; animation: cl-ear 2.3s ease-in-out -0.8s infinite; }
+.cl-eyes { transform-origin: 134px 70px; animation: cl-blink 3.6s ease-in-out infinite; }
+.cl-pupils { animation: cl-look 1.8s ease-in-out infinite alternate; }
+.cl-cat .cl-pupil { transform-box: fill-box; transform-origin: center; transition: transform 0.3s cubic-bezier(.2,1.4,.4,1); }
+.cl-whiskers { transform-origin: 150px 84px; animation: cl-whisk 0.8s ease-in-out infinite alternate; }
+.cl-head { transform-origin: 120px 90px; animation: cl-bob 0.9s ease-in-out infinite; }
+
+/* the pounce: ears forward, pupils huge, ball squished, sparkles */
+.cat-loader[data-phase="pounce"] .cl-cat .cl-pupil,
+.cat-loader[data-phase="fade"] .cl-cat .cl-pupil { transform: scale(1.4, 1.15); }
+.cat-loader[data-phase="pounce"] .cl-eyes,
+.cat-loader[data-phase="fade"] .cl-eyes,
+.cat-loader[data-phase="pounce"] .cl-head,
+.cat-loader[data-phase="fade"] .cl-head { animation: none; }
+.cat-loader[data-phase="pounce"] .cl-ear-back,
+.cat-loader[data-phase="fade"] .cl-ear-back,
+.cat-loader[data-phase="pounce"] .cl-ear-front,
+.cat-loader[data-phase="fade"] .cl-ear-front { animation: none; transform: rotate(12deg); transition: transform 0.2s; }
+.cat-loader[data-phase="pounce"] .cl-ball-hop,
+.cat-loader[data-phase="fade"] .cl-ball-hop { animation: cl-squish 0.5s ease-out 0.2s both; }
+.cat-loader[data-phase="pounce"] .cl-burst i,
+.cat-loader[data-phase="fade"] .cl-burst i { animation: cl-burst 0.55s ease-out 0.25s forwards; }
+.cat-loader[data-phase="pounce"] .cl-dust i,
+.cat-loader[data-phase="fade"] .cl-dust i { animation: none; }
+.cat-loader[data-phase="pounce"] .cl-shadow-cat,
+.cat-loader[data-phase="fade"] .cl-shadow-cat { animation: cl-shadow-pounce 0.55s ease-out forwards; }
+
+@keyframes cl-ball-bounce { 0% { transform: translateY(0) scale(1.05, 0.95); } 100% { transform: translateY(-6px) scale(1); } }
+@keyframes cl-shadow-ball { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(6px) scale(0.75); opacity: 0.6; } }
+@keyframes cl-shadow-hop { 0%, 55%, 100% { transform: scaleX(1); opacity: 1; } 72% { transform: scaleX(0.85); opacity: 0.6; } }
+@keyframes cl-shadow-pounce { 45% { transform: translateX(22px) scaleX(0.7); opacity: 0.5; } 100% { transform: translateX(34px) scaleX(1); opacity: 1; } }
+@keyframes cl-dust { 0%, 82% { opacity: 0; transform: translate(0, 0) scale(0.3); } 86% { opacity: 0.9; } 100% { opacity: 0; transform: translate(var(--dx), -9px) scale(1.5); } }
+@keyframes cl-float { 0% { opacity: 0; transform: translate(0, 0) scale(0.8); } 20% { opacity: 0.6; } 50% { transform: translate(14px, -28px) scale(1.15); } 85% { opacity: 0.45; } 100% { opacity: 0; transform: translate(-6px, -56px) scale(0.9); } }
+@keyframes cl-ear { 0%, 86%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-14deg); } 93% { transform: rotate(2deg); } 96% { transform: rotate(-8deg); } }
+@keyframes cl-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes cl-look { from { transform: translateX(-1px); } to { transform: translateX(1.4px); } }
+@keyframes cl-whisk { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes cl-bob { 0%, 55%, 100% { transform: rotate(0deg); } 72% { transform: rotate(-4deg) translateY(-1px); } 86% { transform: rotate(1.5deg); } }
+@keyframes cl-squish { 0% { transform: none; } 40% { transform: translateY(5px) scale(1.2, 0.78); } 70% { transform: translateY(-3px) scale(0.95, 1.06); } 100% { transform: none; } }
+@keyframes cl-burst { 0% { opacity: 0; transform: rotate(var(--a)) translateY(-10px) scaleY(0.4); } 35% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-34px) scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-ball-hop, .cl-shadow, .cl-dust i, .cl-fluff i, .cl-burst i,
+  .cl-ear-back, .cl-ear-front, .cl-eyes, .cl-pupils, .cl-whiskers, .cl-head { animation: none !important; }
+  .cl-fluff { display: none; }
 }

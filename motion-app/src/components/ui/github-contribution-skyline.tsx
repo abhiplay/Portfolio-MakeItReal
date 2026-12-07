@@ -3,14 +3,23 @@
 import { useEffect, useState } from "react";
 import ContributionSkyline, { type ContributionDay } from "@/components/ui/contribution-skyline";
 
-// Written by `npm run sync:contributions` (scripts/sync-contributions.mjs).
+// Live: a Vercel Function that asks GitHub (api/contributions.js), cached for 5 minutes.
+const LIVE_URL = "/api/contributions";
+// Fallback: the file written by `npm run sync:contributions` and the daily GitHub Action.
 const DATA_URL = "/data/contributions.json";
+// While the page stays open, check again this often.
+const REFRESH_MS = 5 * 60 * 1000;
 
-type Synced = { login: string; total: number; updatedAt: string; days: ContributionDay[] };
+type Synced = { login: string; total: number; updatedAt: string; days: ContributionDay[]; live?: boolean };
 
-/* Shows real GitHub activity from the synced file. While the file is loading
-   nothing renders. If the file is missing or malformed, a note asks for a sync
-   instead of inventing numbers: no fake totals reach the heading or the
+const load = (url: string) =>
+  fetch(url, { cache: "no-cache" })
+    .then((r) => (r.ok ? (r.json() as Promise<Synced>) : Promise.reject(new Error(String(r.status)))))
+    .then((d) => (Array.isArray(d?.days) ? d : Promise.reject(new Error("bad data"))));
+
+/* Shows real GitHub activity: live from the function when it answers, otherwise from
+   the synced file. While loading nothing renders. If neither source works, a note asks
+   for a sync instead of inventing numbers: no fake totals reach the heading or the
    accessible label. */
 export function GithubContributionSkyline() {
   const [state, setState] = useState<{ status: "loading" } | { status: "ready"; data: Synced } | { status: "missing" }>({
@@ -19,16 +28,30 @@ export function GithubContributionSkyline() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(DATA_URL)
-      .then((r) => (r.ok ? (r.json() as Promise<Synced>) : Promise.reject(new Error(String(r.status)))))
-      .then((data) => {
-        if (!cancelled) setState(Array.isArray(data?.days) ? { status: "ready", data } : { status: "missing" });
-      })
-      .catch(() => {
-        if (!cancelled) setState({ status: "missing" });
-      });
+    const refresh = (first: boolean) =>
+      load(LIVE_URL)
+        .then((d) => ({ ...d, live: true }))
+        .catch(() => load(DATA_URL).then((d) => ({ ...d, live: false })))
+        .then((data) => {
+          if (!cancelled) setState({ status: "ready", data });
+        })
+        .catch(() => {
+          // a failed refresh keeps what is already on screen
+          if (!cancelled && first) setState({ status: "missing" });
+        });
+    refresh(true);
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "visible") refresh(false);
+    }, REFRESH_MS);
+    // coming back to the tab after a while: refresh straight away
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refresh(false);
+    };
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       cancelled = true;
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 
@@ -43,10 +66,9 @@ export function GithubContributionSkyline() {
   }
 
   const { data } = state;
-  return (
-    <ContributionSkyline
-      data={data.days}
-      footer={`Synced from GitHub @${data.login} on ${new Date(data.updatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`}
-    />
-  );
+  const when = new Date(data.updatedAt);
+  const footer = data.live
+    ? `Live from GitHub @${data.login}, as of ${when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`
+    : `Synced from GitHub @${data.login} on ${when.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
+  return <ContributionSkyline data={data.days} footer={footer} />;
 }

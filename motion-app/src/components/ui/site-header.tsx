@@ -10,10 +10,28 @@ import { smoothScrollToHref } from "@/components/ui/prisma-hero";
 
 const LINKS = [
   { label: "Work", href: "/allprojects" },
-  { label: "Process", href: "#build" },
+  { label: "Process", href: "/about#build" },
   { label: "Play", href: "#lab" },
-  { label: "About", href: "#about" },
+  { label: "About", href: "/about" },
 ];
+
+/* Looks at what is painted right under the bar: walks up from the element there
+   to the first solid background and checks its brightness. */
+function isLightUnderBar() {
+  const stack = document.elementsFromPoint(window.innerWidth / 2, 34);
+  const under = stack.find((el) => !el.closest("header.vt-site-header"));
+  // The hero keeps the white bar even though its scene is dark.
+  if (under?.closest(".cle-root")) return true;
+  for (let el: Element | null = under ?? null; el; el = el.parentElement) {
+    const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+    if (!m) continue;
+    const [r, g, b] = m.map(Number);
+    const a = m.length > 3 ? Number(m[3]) : 1;
+    if (a < 0.5) continue;
+    return 0.299 * r + 0.587 * g + 0.114 * b > 150;
+  }
+  return false;
+}
 
 export function SiteHeader() {
   const location = useLocation();
@@ -23,9 +41,20 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   // A page can mark a light hero with data-header-tone="light". Under it, the transparent header uses dark text.
   const [lightHero, setLightHero] = useState(false);
+  // True while the page under the bar is light (cream or white), so the bar turns snow white; dark sections get the black bar.
+  const [lightBg, setLightBg] = useState(false);
 
   // Chapter anchors live on home; from /allprojects, go home first.
   const goSection = (href: string) => (e: MouseEvent) => {
+    // Page links go through the router, so there is no full reload.
+    if (href.startsWith("/")) {
+      e.preventDefault();
+      // a section on the page already open: just glide to it
+      const [path, hash] = href.split("#");
+      if (hash && path === location.pathname) smoothScrollToHref("#" + hash);
+      else navigate(href);
+      return;
+    }
     if (!href.startsWith("#") || href.length < 2) return;
     e.preventDefault();
     if (location.pathname !== "/") {
@@ -50,6 +79,8 @@ export function SiteHeader() {
       const rect = hero?.getBoundingClientRect();
       const light = !!rect && rect.top <= 40 && rect.bottom > 40;
       setLightHero((s) => (s === light ? s : light));
+      const lb = isLightUnderBar();
+      setLightBg((s) => (s === lb ? s : lb));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -63,21 +94,22 @@ export function SiteHeader() {
   }, [location.pathname]);
 
   // The scrolled bar is snow white, so its text is dark; over a light hero the bare bar is dark too.
-  const darkText = scrolled || lightHero;
-  // On the home page the bar stays out of the way at the very top and slides in once you scroll.
-  const hidden = location.pathname === "/" && !scrolled;
+  // At the very top of the home page the bar is fully transparent with light text over the hero scene;
+  // once you scroll, the bar appears and follows the section under it.
+  const atHeroTop = location.pathname === "/" && !scrolled;
+  const darkText = atHeroTop ? false : lightBg || lightHero;
 
   return (
     <header
-      className={`vt-site-header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,transform,opacity] duration-500 motion-reduce:transition-none ${
-        hidden ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"
-      } ${
+      className={`vt-site-header fixed inset-x-0 top-0 z-50 transition-colors duration-500 motion-reduce:transition-none ${
         scrolled
-          ? "border-b border-black/10 bg-[#FFFAFA]/40 backdrop-blur-md"
+          ? darkText
+            ? "border-b border-black/10 bg-[#FFFAFA]/40 backdrop-blur-md"
+            : "border-b border-white/10 bg-black/70 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="grid grid-cols-[1fr_auto] items-center px-6 py-4 md:px-[120px] md:py-5">
+      <div className="grid grid-cols-[1fr_auto] items-center px-6 py-4 md:px-[60px] md:py-5">
         <a
           href="#top"
           onClick={(e) => {

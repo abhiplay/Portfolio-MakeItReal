@@ -19,6 +19,7 @@ const TOPICS = [
   },
   {
     label: "Interaction ideas",
+    href: "/interaction-ideas",
     img: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&auto=format&fit=crop&q=70",
   },
   {
@@ -39,7 +40,9 @@ const TOPICS = [
   },
 ];
 
+// Cards without a page of their own go to the playground on the Work page.
 const CARD_HREF = "/allprojects#playground";
+const hrefOf = (i: number) => (TOPICS[i] as { href?: string }).href ?? CARD_HREF;
 
 /* ---------------- VHS tapes ----------------
    Each experiment is a tape sleeve on a shelf. On hover the tape is pulled
@@ -152,7 +155,7 @@ export function Lab() {
             }}
             onClick={(e) => {
               const i = cardAt(e.clientX, e.clientY);
-              if (i >= 0) navigate(CARD_HREF);
+              if (i >= 0) navigate(hrefOf(i));
             }}
           >
             <RiveEmbed
@@ -183,7 +186,11 @@ export function Lab() {
                 ref={(el) => {
                   cardRefs.current[i] = el;
                 }}
-                href={CARD_HREF}
+                href={hrefOf(i)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(hrefOf(i));
+                }}
                 onPointerEnter={() => {
                   if (!wide) setHovered(i);
                 }}

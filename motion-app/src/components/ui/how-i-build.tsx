@@ -67,11 +67,11 @@ interface Step {
 }
 
 const STEPS: Step[] = [
-  { name: "Think", copy: "Find the real problem before drawing anything.", animation: "/lottie/brand-identity.json", x: 22, y: 12, side: "left" },
-  { name: "Make", copy: "Sketch and prototype fast, then argue with the result.", animation: "/lottie/brand-strategy.json", x: 72, y: 30, side: "right" },
-  { name: "Test", copy: "Put it in front of people and watch what they do.", animation: "/lottie/motion-design.json", x: 28, y: 50, side: "left" },
-  { name: "Build", copy: "Ship working code alongside the design, not after it.", animation: "/lottie/web-design.json", x: 70, y: 70, side: "right" },
-  { name: "Ship", copy: "Launch, measure, and learn what to change next.", animation: "/lottie/packaging.json", x: 46, y: 90, side: "right" },
+  { name: "Think", copy: "Find who's stuck and why, before I draw a single box.", animation: "/lottie/brand-identity.json", x: 22, y: 12, side: "left" },
+  { name: "Make", copy: "Sketch messy, prototype early, often in code or with AI.", animation: "/lottie/brand-strategy.json", x: 72, y: 30, side: "right" },
+  { name: "Test", copy: "Put it in front of real users and watch where they hesitate.", animation: "/lottie/motion-design.json", x: 28, y: 50, side: "left" },
+  { name: "Build", copy: "Stay close to engineers, so what ships is what we designed.", animation: "/lottie/web-design.json", x: 70, y: 70, side: "right" },
+  { name: "Ship", copy: "Launch, measure, learn. At 2 million users, small details add up.", animation: "/lottie/packaging.json", x: 46, y: 90, side: "right" },
 ];
 
 // Winding path through the node centres, in a 100 x 100 box stretched to the
@@ -267,11 +267,12 @@ export function HowIBuild() {
   return (
     <section id="build" data-sticker="step by step" className="py-20 md:py-28 snap-start">
       <h2 className="font-display mt-4 max-w-4xl text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
-        <WordsPullUp text={"Design isn't\nthe finish line."} />
+        <WordsPullUp text={"The messy middle\nis my favourite part."} />
       </h2>
       <p className="mt-6 max-w-xl text-[17px] leading-[1.6] text-neutral-400">
-        I like getting close to the messy middle — where product decisions,
-        technology, people and constraints collide.
+        Seven years across edtech, SaaS and 3D commerce taught me the screens
+        are the easy part. The real work is where product decisions, technology,
+        people and constraints collide, so that&apos;s where I spend my time.
       </p>
 
       {/* Process: track + drawn line + nodes. Desktop is a fixed-height
