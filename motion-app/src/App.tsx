@@ -6,9 +6,9 @@ import CloudLedgeHero from "@/components/ui/cloud-ledge-hero";
 import { SiteHeader } from "@/components/ui/site-header";
 import { PlayfulCursor } from "@/components/ui/playful-cursor";
 import { CatLoader } from "@/components/ui/cat-loader";
+import { BackToTop } from "@/components/ui/back-to-top";
 import { AboutPage } from "@/pages/about-page";
 import { InteractionIdeas } from "@/pages/interaction-ideas";
-import { ClientTestimonials } from "@/components/ui/client-testimonials";
 import { ContactForm } from "@/components/ui/contact-form";
 import { Lab } from "@/components/ui/lab";
 import { GithubContributionSkyline } from "@/components/ui/github-contribution-skyline";
@@ -107,7 +107,7 @@ export const WORK: WorkItem[] = [
   {
     title: "Metadrob",
     tier: "featured",
-    summary: "Designing a virtual store editor that helps users shape immersive retail spaces through a digital creation workflow.",
+    summary: "A no-code editor for building immersive 3D stores.",
     tag: "Enterprise SaaS · 3D commerce",
     question: "Full case study on my Framer portfolio.",
     img: "/projects/metadrob-cover.webp",
@@ -116,20 +116,20 @@ export const WORK: WorkItem[] = [
     year: "2024",
     services: "UI UX Design",
     client: "Metadrob",
-    context: "Metadrob is a virtual-store creation and editing experience for immersive commerce. The design challenge is to help users work with a spatial, visually rich environment while keeping core editing actions understandable and manageable. Creating a virtual store involves more than presenting a 3D scene. Users need to understand where they are in the editing process, discover the right controls, and make changes without losing context.",
+    context: "Metadrob lets merchants build immersive virtual stores. The challenge: keep editing clear inside a rich 3D scene. Users must know where they are, find the right controls and make changes without losing context.",
     decisions: [
-      "Structure the editor around the tasks users perform most often.",
-      "Make editing controls and the store preview work together so users can connect an action with its visual result.",
-      "Use consistent patterns for controls, states, and feedback.",
+      "Organise the editor around the most frequent tasks.",
+      "Pair controls with the live preview, so each action shows its result.",
+      "Use consistent patterns for controls, states and feedback.",
     ],
-    solution: "The resulting experience brings the store canvas and editing controls into a more coherent workflow.",
+    solution: "The store canvas and editing controls now work as one workflow.",
     outcome: "After launch, new registrations for the Virtual Store Editor rose by 200%.",
   },
   {
     title: "CBL CBA",
     tier: "featured",
-    summary: "Connected lesson planning, competency-based assessments, reviews and approvals in one structured digital workflow.",
-    cardOutcome: "Connected lesson planning, competency-based assessments, reviews and approvals in one structured digital workflow.",
+    summary: "One structured workflow for lesson planning, competency-based assessments, reviews and approvals.",
+    cardOutcome: "Turned a fragmented assessment process into one role-based digital workflow.",
     tag: "EdTech · Workflow design · Education",
     question: "Full case study on my Framer portfolio.",
     img: "/projects/cbl-cba/hero-devices.webp",
@@ -138,41 +138,41 @@ export const WORK: WorkItem[] = [
     services: "UI UX Design | Product Design | Usability Testing",
     client: "Sri Aurobindo Society",
     liveLink: "https://cbe.rupantar.in/",
-    context: "CBL CBA supports a structured process for creating, reviewing, and publishing learning materials and competency-based assessments. The experience connects teacher submissions with reviewer feedback and approval, helping each role understand what action is needed next. Learning content and assessments move through several stages and people. Without a clear workflow, it can be difficult to track submissions, understand review feedback, and know when content is ready to publish.",
+    context: "Lesson plans and competency-based assessments pass through many people and stages. Without a clear workflow, it was hard to track submissions, understand feedback and know when content was ready to publish.",
     decisions: [
-      "Organise the work around clear stages: prepare, submit, review, revise, approve, and publish.",
-      "Make review feedback and required modifications visible in context.",
-      "Distinguish the actions and permissions available to each role.",
+      "Organise work into clear stages: prepare, submit, review, revise, approve, publish.",
+      "Show review feedback and requested changes in context.",
+      "Give each role its own actions and permissions.",
     ],
-    solution: "The platform supports lesson plans, project work, SRT/CRT assessments, teacher submissions, reviewer analysis, modification requests, approval, and publishing.",
-    workflow: "Super Admins set up user types, roles and menus. Admins add concepts and reference material and manage users. Allocators assign tasks to teachers and track each one in a team report. Teachers submit their work, which goes to Reviewer 1 for the first review. Reviewer 2 makes the final decision on the lesson plan: accept it, or send it back for rework. Every status flows back to the Allocator’s report, so the whole cycle is visible in one place.",
+    solution: "Covers lesson plans, project work, SRT/CRT assessments, submissions, review, modification requests, approval and publishing.",
+    workflow: "Super Admins set up roles and menus. Admins add concepts and manage users. Allocators assign tasks and track them in a team report. Teachers submit work; Reviewer 1 reviews it first, and Reviewer 2 accepts it or sends it back for rework. Every status flows back to the Allocator’s report.",
     workflowSteps: [
       { role: "Super Admin", action: "Sets up user types, roles and menus." },
       { role: "Admin", action: "Adds concepts and reference material, and manages users." },
       { role: "Allocator", action: "Assigns tasks to teachers and tracks each one in a team report." },
-      { role: "Teacher", action: "Teachers in Kendriya Vidyalayas across India submit their work for review." },
-      { role: "Reviewer 1", action: "A subject matter expert does the first review and uploads the reviewed work." },
-      { role: "Reviewer 2", action: "A second subject matter expert makes the final decision on the lesson plan: accept it, or send it back for rework." },
+      { role: "Teacher", action: "Teachers in Kendriya Vidyalayas across India submit work for review." },
+      { role: "Reviewer 1", action: "A subject expert does the first review and uploads the reviewed work." },
+      { role: "Reviewer 2", action: "A second subject expert accepts the lesson plan or sends it back for rework." },
     ],
     gallery: ["/projects/gallery/cbl-cba-teacher.png", "/projects/gallery/cbl-cba-rework.png", "/projects/gallery/cbl-cba-admin-tasks.png", "/projects/gallery/cbl-cba-assign-task.png", "/projects/gallery/cbl-cba-screen-3.png"],
-    outcome: "Transformed a fragmented, teacher-driven assessment process into a structured digital workflow for competency-based learning. The platform connected lesson planning, project work, Student Readiness Tests (SRT), Classroom Readiness Tests (CRT), and assessment reviews in one coordinated experience. Teachers could submit their work for review, reviewers could evaluate and request modifications, and approved content could be published through a clear, role-based workflow. This improved process visibility, established clearer ownership at each stage, and created a more consistent approach to preparing, reviewing, and managing learning assessments.",
+    outcome: "Replaced a fragmented, teacher-driven assessment process with one role-based workflow. Lesson planning, project work, Student Readiness Tests (SRT), Classroom Readiness Tests (CRT) and reviews now live in one place. Each stage has a clear owner, progress is easier to see, and assessments are prepared and reviewed the same way every time.",
   },
   {
     title: "FlowAI",
     tier: "featured",
-    summary: "An AI procurement copilot that turns a natural-language request into a transparent, reviewable purchase workflow.",
+    summary: "An AI procurement copilot that turns a plain-language request into a reviewable purchase workflow.",
     tag: "AI product design · Concept/MVP",
     question: "Concept and MVP prototype for AI-assisted procurement.",
     img: "",
-    context: "FlowAI explores how an AI copilot can help employees prepare procurement requests while keeping decisions reviewable and policy-controlled. The prototype turns a plain-language need into clarifying questions, contextual product recommendations, and a request that a human can review before the business workflow proceeds. Procurement requests often require more than a product name and quantity. The requester may need to clarify operating-system preferences and delivery deadlines, while the system must consider budget, inventory, vendor eligibility, and approval policy.",
+    context: "A procurement request needs more than a product and a quantity. The requester has to settle details like operating system and deadline. The system has to check budget, inventory, vendor eligibility and approval policy. FlowAI is a prototype copilot that turns a plain-language need into a request a person reviews before it moves on.",
     decisions: [
       "Ask for missing constraints before recommending.",
-      "Explain recommendations with relevant evidence such as compatibility, availability, delivery, cost, and vendor rules.",
-      "Keep a review step before submission and route requests above the configured threshold for approval.",
+      "Back each recommendation with evidence: compatibility, availability, delivery, cost and vendor rules.",
+      "Require a review before submission, and send requests above a set threshold for approval.",
     ],
-    solution: "AI recommends, evidence explains, humans decide, and the system enforces the workflow. The AI interaction and the business request state are kept separate so a recommendation is not confused with an approved purchase. The prototype supports natural-language intent, clarification, organisation-aware recommendations, review and editing, request confirmation, approval routing, and demo processing.",
-    outcome: "The prototype demonstrates an end-to-end procurement workflow with transparent recommendations and human review. This is a functional prototype outcome, not proof of production readiness or measured user impact. No real purchase is made.",
-    limitations: "Next steps could include moderated usability testing, accessibility checks, persistence, permissions and authentication, and carefully governed integrations. These are future work.",
+    solution: "AI recommends, evidence explains, humans decide, and the system enforces the rules. The chat and the request's status are kept separate, so a recommendation is never mistaken for an approved purchase.",
+    outcome: "A working prototype of the full flow: request, clarifying questions, recommendations, review and editing, approval routing and demo processing. It is not production-ready, its impact on users has not been measured, and it makes no real purchase.",
+    limitations: "Possible next steps: moderated usability testing, accessibility checks, saved data, sign-in and permissions, and carefully governed integrations.",
   },
   {
     title: "Mother's Grace",
@@ -182,8 +182,8 @@ export const WORK: WorkItem[] = [
     question: "Role-based platform concept for a Centre of Excellence.",
     img: "/projects/mothers-grace-plate.webp",
     showOnHome: true,
-    context: "The Mother's Grace platform supports operational workflows around students and specialist services. The experience spans student intake, parent information, plans and packages, specialist assignment, scheduling, assessments, session logs, and administrative oversight.",
-    outcome: "A connected set of interfaces for managing student-related operations across multiple roles.",
+    context: "A platform for student and specialist operations: intake, parent details, plans, specialist assignment, scheduling, assessments, session logs and admin oversight.",
+    outcome: "Connected interfaces for managing student operations across roles.",
   },
   {
     title: "Auroscholar",
@@ -211,7 +211,7 @@ export const WORK: WorkItem[] = [
           visual: { kind: "redesign" },
         },
         {
-          number: "03",
+          number: "02",
           label: "My Approach",
           tone: "sky",
           heading: "One learning experience. Two platforms.",
@@ -219,64 +219,64 @@ export const WORK: WorkItem[] = [
           visual: { kind: "product" },
         },
         {
-          number: "04",
+          number: "03",
           label: "The Design",
           tone: "blush",
-          heading: "Designed for different screens. Built around learners.",
-          text: "The interfaces use clear visual hierarchy, intuitive navigation, and consistent design patterns to make learning easier to explore across platforms.",
+          heading: "Built for every screen.",
+          text: "Clear hierarchy and simple navigation, adapted to web and Android.",
           image: "/projects/auroscholar-screen-2.webp",
           imageSide: "right",
         },
         {
-          number: "05",
+          number: "04",
           label: "Design in Detail",
           tone: "white",
-          heading: "Consistency where it matters. Flexibility where it counts.",
-          text: "The design balances a cohesive product experience with the different interaction patterns of desktop and mobile devices.",
+          heading: "The key screens.",
+          text: "Four screens, from picking a topic to seeing your rank.",
           visual: {
             kind: "cards",
             cards: [
               {
                 title: "Home",
-                text: "A central hub for learning, quizzes, progress, and rewards.",
+                text: "Learning, quizzes, progress and rewards in one place.",
                 image: "/projects/auroscholar-home.webp",
               },
               {
                 title: "Select Concepts",
-                text: "Choose your learning concepts and start topic-wise quizzes.",
+                text: "Pick concepts, then start topic-wise quizzes.",
                 image: "/projects/auroscholar-select-concepts.webp",
               },
-              { title: "Assessments", text: "Simple and clear question interface.", image: "/projects/auroscholar-assessments.webp" },
+              { title: "Assessments", text: "A simple, clear question screen.", image: "/projects/auroscholar-assessments.webp" },
               {
                 title: "National Ranking",
-                text: "Recognising top learners at national, state, district, and school levels.",
+                text: "Top learners ranked by nation, state, district and school.",
                 image: "/projects/auroscholar-national-ranking.webp",
               },
             ],
           },
         },
         {
-          number: "06",
+          number: "05",
           label: "Outcome",
           tone: "paper",
-          heading: "A connected digital learning experience.",
-          text: "The project brought the web and Android experiences together through a consistent design approach, supporting the platform's educational purpose across devices.",
+          heading: "One experience across web and Android.",
+          text: "The web and Android apps now share one consistent design.",
           image: "/projects/auroscholar-dashboard.webp",
           visual: {
             kind: "stats",
             stats: [
               { icon: "users", value: "~2M+", label: "Users (mentioned)" },
-              { icon: "school", label: "Supporting students across India" },
-              { icon: "sprout", label: "Holistic education approach" },
-              { icon: "heart", label: "A step towards a brighter, kinder tomorrow" },
+              { icon: "school", label: "Students across India" },
+              { icon: "sprout", label: "Holistic education" },
+              { icon: "heart", label: "Built for Sri Aurobindo Society" },
             ],
           },
           imageSide: "right",
         },
       ],
       closing: {
-        heading: "Better digital experiences begin with understanding people.",
-        text: "AuroScholar reflects my approach to product design: translating complex requirements into clear, thoughtful, and accessible experiences.",
+        heading: "Good design starts with people.",
+        text: "My approach: turn complex requirements into clear, accessible experiences.",
         image: "/projects/auroscholar-closing.webp",
         cta: { label: "Get the app", to: "https://play.google.com/store/apps/details?id=com.auro.application&hl=en_IN" },
       },
@@ -285,29 +285,29 @@ export const WORK: WorkItem[] = [
   {
     title: "Project Inclusion",
     tier: "selected",
-    summary: "Designed digital experiences supporting the inclusion of children with special needs in mainstream school environments.",
+    summary: "Digital experiences that help children with special needs take part in mainstream schools.",
     tag: "Inclusive education · EdTech",
     question: "Digital experiences supporting inclusion in mainstream schools.",
     img: "",
     showOnHome: true,
-    context: "Project Inclusion focuses on supporting inclusive education. Inclusive education involves different needs and stakeholders.",
+    context: "Project Inclusion supports children with special needs in mainstream schools. The design had to serve several groups of people, each with different needs.",
   },
   {
     title: "LAT Examination — KVS",
     tier: "selected",
-    summary: "Designed examination coordination interfaces connecting teacher mapping, student information, OMR handling, and upload workflows.",
+    summary: "Exam coordination screens linking teacher mapping, student details, OMR sheet handling and uploads.",
     tag: "Education operations · Examination workflow",
     question: "Examination coordination interfaces for KVS.",
     img: "",
-    context: "The LAT examination workflow included coordinator spreadsheets, teacher mapping, student fields, offline OMR sheets, and OMR upload. The workflow spans information prepared or collected offline and steps managed digitally.",
+    context: "The LAT exam mixes offline and digital steps: coordinator spreadsheets, teacher mapping, student details, paper OMR sheets and OMR upload. I designed the screens that connect these steps.",
   },
   {
     title: "Exploring Protopie",
     tier: "playground",
     services: "Prototyping",
     client: "For Learning",
-    context: "A dashboard has to be structured carefully, or it overwhelms the people using it. Before designing, I asked who would use it, what their main goals were, and which actions it should support.",
-    solution: "I used collapsible panels and tabs to group secondary data, highlighted key metrics at the top, and let people explore charts for more detail. Micro-interactions made the prototype feel alive: hover details, simulated live data and drag-and-drop layouts. ProtoPie let me test these interactions early, before committing to the final design.",
+    context: "A dashboard overwhelms people unless it is carefully structured. I started by asking who would use it, what they needed, and which actions it should support.",
+    solution: "Key metrics sit at the top. Tabs and collapsible panels hold secondary data, and charts open for more detail. Hover details, simulated live data and drag-and-drop layouts make it feel alive. ProtoPie let me test these interactions before committing to the final design.",
     year: "2024",
     tag: "Product design",
     question: "Full case study on my Framer portfolio.",
@@ -317,13 +317,13 @@ export const WORK: WorkItem[] = [
   {
     title: "Bugchyo",
     tier: "selected",
-    summary: "Exploring a distinctive brand and shopping experience for Bugchyo, inspired by a traditional Rajasthani bag or box.",
+    summary: "A brand and shopping experience for Bugchyo, inspired by a traditional Rajasthani bag or box.",
     tag: "Brand identity · E-commerce concept",
     question: "Brand and e-commerce concept inspired by a Rajasthani term.",
-    img: "",
+    img: "/projects/bugchyo-cover.webp",
     showOnHome: true,
-    context: "Bugchyo is a product-focused brand concept built around a traditional Rajasthani term. The project explores how cultural inspiration can inform a contemporary identity and a focused e-commerce experience for a single product. The design challenge is to create a recognisable identity and a shopping experience that makes one hero product feel distinctive, useful, and desirable.",
-    outcome: "A coherent brand and digital-commerce direction for a focused product concept.",
+    context: "Bugchyo is a brand concept for a single product, named after the Rajasthani term for a traditional bag or box. The challenge was to turn that cultural root into a modern identity and a shop that makes one hero product feel distinctive, useful and desirable.",
+    outcome: "A consistent brand and e-commerce direction for a single product.",
   },
 ];
 
@@ -415,11 +415,6 @@ function Portfolio() {
             <GithubContributionSkyline />
           </div>
 
-          {/* Kind words from collaborators, below the lab */}
-          <div data-sticker="kind words" className="py-20 md:py-24">
-            <ClientTestimonials />
-          </div>
-
           {/* CHAPTER 06 — WHAT'S NEXT */}
           <section id="contact" data-sticker="say hi" className="relative -mx-6 snap-start px-6 sm:-mx-8 sm:px-8 md:-mx-[120px] md:px-[120px]">
             <div
@@ -499,6 +494,7 @@ export default function App() {
       <ScrollToTop />
       <CatLoader />
       <SiteHeader />
+      <BackToTop />
       <Routes>
         <Route path="/" element={<Portfolio />} />
         <Route path="/about" element={<AboutPage />} />

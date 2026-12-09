@@ -16,9 +16,9 @@ const NORMAL_WIDTH = { fontStretch: "100%" };
 
 const FEATURES = [
   { icon: LayoutGrid, title: "See assigned work", text: "All your tasks in one place.", tile: "bg-[#E9E2FA]", color: "text-[#6939B5]" },
-  { icon: Pencil, title: "Create with guidance", text: "Use structured templates and resources.", tile: "bg-[#FFE7D2]", color: "text-[#F98F17]" },
-  { icon: MessageCircle, title: "Act on feedback", text: "Review comments, make changes and resubmit.", tile: "bg-[#E9E2FA]", color: "text-[#6939B5]" },
-  { icon: CheckCircle2, title: "Track your progress", text: "Know what's in progress, under review or approved.", tile: "bg-[#FFE7D2]", color: "text-[#F98F17]" },
+  { icon: Pencil, title: "Create with guidance", text: "Structured templates and resources.", tile: "bg-[#FFE7D2]", color: "text-[#F98F17]" },
+  { icon: MessageCircle, title: "Act on feedback", text: "Read comments, revise, resubmit.", tile: "bg-[#E9E2FA]", color: "text-[#6939B5]" },
+  { icon: CheckCircle2, title: "Track your progress", text: "In progress, in review or approved.", tile: "bg-[#FFE7D2]", color: "text-[#F98F17]" },
 ];
 
 // Offset of slide i from the current slide, wrapped so the carousel loops. 0 is the centre, -1 and 1 the sides.
@@ -131,8 +131,7 @@ export function TeacherExperience({ p }: { p: WorkItem }) {
           style={{ color: BODY }}
           {...inView(reduce, 0.15)}
         >
-          A simple, guided experience that helps teachers manage their assigned tasks, create learning activities, submit work,
-          and act on feedback — without the complexity.
+          One simple place to manage tasks, create activities, submit work and act on feedback.
         </motion.p>
 
         <motion.div

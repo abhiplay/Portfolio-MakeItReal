@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { About } from "@/components/ui/about";
 import { HowIBuild } from "@/components/ui/how-i-build";
+import { ClientTestimonials } from "@/components/ui/client-testimonials";
 
 /* ---------------- /about ----------------
    The About section on its own page: the badge, the story, the CV and the
@@ -13,6 +14,10 @@ export function AboutPage() {
       {/* 60px sides on desktop, lined up with the profile above */}
       <div className="px-6 sm:px-8 md:px-[60px]">
         <HowIBuild />
+      </div>
+      {/* Kind words from collaborators, after how I work */}
+      <div data-sticker="kind words" className="px-6 py-20 sm:px-8 md:px-[120px] md:py-24">
+        <ClientTestimonials />
       </div>
       <section className="px-6 py-20 text-center sm:px-8 md:px-[120px] md:py-28">
         <p className="font-display text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">

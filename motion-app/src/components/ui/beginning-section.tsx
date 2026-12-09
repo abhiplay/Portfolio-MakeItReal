@@ -25,36 +25,36 @@ const NORMAL_WIDTH = { fontStretch: "100%" };
 const CARDS = [
   {
     icon: Layers,
-    title: "Paper-based documentation",
-    text: "Student assessments, reports and session records were maintained in physical files.",
+    title: "Paper records",
+    text: "Assessments, reports and session notes lived in physical files.",
     tile: "bg-[#FDE5DD]",
     color: "text-[#9A3F1F]",
   },
   {
     icon: Search,
-    title: "Difficult information retrieval",
-    text: "Finding historical information required locating and reviewing physical documentation.",
+    title: "Slow retrieval",
+    text: "Finding past information meant digging through folders.",
     tile: "bg-[#E9DFFE]",
     color: "text-[#5F2BC8]",
   },
   {
     icon: ArrowLeftRight,
-    title: "Discontinuity between centres",
-    text: "When a child transferred, accessing previous records was difficult, often leading to repeated screening.",
+    title: "Broken continuity",
+    text: "When a child changed centres, old records were hard to reach, so screening was often repeated.",
     tile: "bg-[#E3F9ED]",
     color: "text-[#1E9B66]",
   },
   {
     icon: CalendarDays,
-    title: "Manual session coordination",
-    text: "Managing specialist availability, appointments and session records involved additional administrative effort.",
+    title: "Manual scheduling",
+    text: "Specialist availability, appointments and session logs meant extra admin work.",
     tile: "bg-[#FEE7F6]",
     color: "text-[#A3208A]",
   },
   {
     icon: Users,
-    title: "Limited operational visibility",
-    text: "Different professionals managed different parts of a student’s journey, making coordination more complex.",
+    title: "Low visibility",
+    text: "Each professional handled one part of a child’s journey, so coordination was hard.",
     tile: "bg-[#DAE6FE]",
     color: "text-[#1B4FC4]",
   },
@@ -103,12 +103,12 @@ export function BeginningSection({ p: _p }: { p: WorkItem }) {
           style={{ ...NORMAL_WIDTH, color: INK }}
         >
           <motion.span className="block" {...inView(reduce, 0.1)}>
-            Care was happening. But managing
+            Care was happening.
           </motion.span>
           <motion.span className="block" {...inView(reduce, 0.2)}>
-            the information was{" "}
+            The records were{" "}
             <span className="relative inline-block" style={{ color: PURPLE }}>
-              a challenge.
+              the problem.
               <svg
                 aria-hidden
                 viewBox="0 0 214 22"
@@ -157,9 +157,8 @@ export function BeginningSection({ p: _p }: { p: WorkItem }) {
           style={{ color: BODY }}
           {...inView(reduce, 0.25)}
         >
-          Before Mother’s Grace, therapists and special educators relied heavily on physical files to document student
-          information, assessments, session records and progress. Over time, these files became difficult to organise,
-          retrieve and share — especially when a child moved to another centre.
+          Before Mother’s Grace, therapists and special educators tracked every child on paper. The files grew hard to
+          organise, find and share.
         </motion.p>
 
         {/* Mobile only: the photo, cut from the same art. On lg it is the background. */}

@@ -12,7 +12,7 @@ const RiveEmbed = lazy(() => import("@/components/ui/rive-embed"));
    Reference layout: numbered label, headline + copy left, explore link
    right, six thumbnail cards. Answers: WHAT IS HE EXPLORING? */
 
-const TOPICS = [
+export const TOPICS = [
   {
     label: "AI and products",
     img: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&auto=format&fit=crop&q=70",

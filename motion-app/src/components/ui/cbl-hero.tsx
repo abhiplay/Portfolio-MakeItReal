@@ -33,7 +33,7 @@ const CALLOUTS = [
   {
     icon: Users,
     title: "Reviewer",
-    text: "Review, provide feedback and approve.",
+    text: "Review, give feedback, approve.",
     color: VIOLET,
     tile: "#EEEAFD",
     pos: "lg:left-[31.7%] lg:bottom-[calc(83.69%+16px)] lg:w-[17.1%]",
@@ -43,7 +43,7 @@ const CALLOUTS = [
   {
     icon: Pencil,
     title: "Teacher",
-    text: "Create learning activities and submit for review.",
+    text: "Create activities and submit for review.",
     color: ACCENT,
     tile: "#FFE9DA",
     pos: "lg:left-[80%] lg:bottom-[calc(84.67%+16px)] lg:w-[17.1%]",
@@ -122,8 +122,7 @@ export function CblHero({ p }: { p: WorkItem }) {
             style={{ color: BODY }}
             {...onLoad(reduce, 0.6)}
           >
-            A digital platform designed to help teachers create competency-based learning activities, share their work,
-            receive feedback, and improve classroom assessment through a structured review process.
+            A platform where teachers create competency-based learning activities, get them reviewed, and improve them.
           </motion.p>
 
           <ul className="flex flex-wrap gap-3 lg:-ml-[0.7cqw] lg:flex-nowrap lg:gap-[0.8cqw]">

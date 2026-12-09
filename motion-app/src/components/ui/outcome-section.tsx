@@ -56,7 +56,7 @@ const CARDS = [
     icon: RefreshCw,
     title: "Specialist Coordination",
     first: "Separate processes",
-    second: "Connected assignment and coordination",
+    second: "Connected assignment",
     tile: "bg-[#D5E6FF]",
     color: "text-[#0C6EE7]",
     pos: "xl:left-[51.25%] xl:w-[15.6%]",
@@ -122,7 +122,7 @@ export function OutcomeSection({ p: _p }: { p: WorkItem }) {
           style={{ ...NORMAL_WIDTH, color: INK }}
         >
           <motion.span className="block" {...inView(reduce, 0.1)}>
-            A meaningful shift in
+            A real shift in
           </motion.span>
           <motion.span className="block" {...inView(reduce, 0.2)}>
             how{" "}
@@ -185,13 +185,11 @@ export function OutcomeSection({ p: _p }: { p: WorkItem }) {
           style={{ color: BODY }}
           {...inView(reduce, 0.25)}
         >
-          Mother’s Grace replaced manual, paper-based processes{" "}
+          Paper processes became one connected platform.{" "}
           <br className="hidden xl:inline" />
-          with a connected digital platform, giving therapists and{" "}
+          Therapists and special educators now support{" "}
           <br className="hidden xl:inline" />
-          special educators a more structured, efficient and{" "}
-          <br className="hidden xl:inline" />
-          collaborative way to support each child’s development.
+          each child in a more structured, collaborative way.
         </motion.p>
 
         {/* Below xl: the laptop scene, then the cards and the strip. On xl the same art is the background. */}
@@ -262,7 +260,7 @@ export function OutcomeSection({ p: _p }: { p: WorkItem }) {
                 className="font-display text-[20px] font-bold leading-[1.2] xl:whitespace-nowrap xl:text-[clamp(15px,1.4cqw,28px)]"
                 style={{ ...NORMAL_WIDTH, color: INK }}
               >
-                Where the product stands
+                Where it stands
               </h3>
             </li>
             <li className="flex items-start gap-4 xl:absolute xl:left-[31.6%] xl:top-[25%] xl:gap-[1.7cqw]">
@@ -277,9 +275,9 @@ export function OutcomeSection({ p: _p }: { p: WorkItem }) {
                   Live platform
                 </h3>
                 <p className="mt-1 text-[15px] leading-[1.4] xl:mt-[0.1cqw] xl:text-[clamp(12.5px,1.14cqw,19px)] xl:leading-[1.33]" style={{ color: BODY }}>
-                  In use across centres, supporting therapists{" "}
+                  In daily use by therapists and{" "}
                   <br className="hidden xl:inline" />
-                  and special educators in their daily work.
+                  special educators across centres.
                 </p>
               </div>
             </li>
@@ -295,9 +293,9 @@ export function OutcomeSection({ p: _p }: { p: WorkItem }) {
                   Phase 2 rollout
                 </h3>
                 <p className="mt-1 text-[15px] leading-[1.4] xl:mt-[0.1cqw] xl:text-[clamp(12.5px,1.14cqw,19px)] xl:leading-[1.33]" style={{ color: BODY }}>
-                  Expanding scheduling, coordination and{" "}
+                  Expanding scheduling, coordination{" "}
                   <br className="hidden xl:inline" />
-                  operational capabilities.
+                  and operations.
                 </p>
               </div>
             </li>

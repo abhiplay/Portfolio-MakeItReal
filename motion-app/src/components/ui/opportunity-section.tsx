@@ -34,36 +34,36 @@ const ROLES = [
 const CARDS = [
   {
     icon: Layers,
-    title: "Centralised Student Records",
-    text: "Maintain student information, assessments, reports and documentation digitally.",
+    title: "Central Records",
+    text: "Student details, assessments and reports, all digital.",
     tile: "bg-[#EEE2FD]",
     color: "text-[#7A22D0]",
   },
   {
     icon: Users,
     title: "Connected Workflows",
-    text: "Give different teams access to the information and actions relevant to their responsibilities.",
+    text: "Each team sees only the information and actions it owns.",
     tile: "bg-[#FFE9D9]",
     color: "text-[#F4851A]",
   },
   {
     icon: CalendarDays,
-    title: "Structured Session Management",
-    text: "Simplify scheduling, rescheduling and recurring appointments.",
+    title: "Simple Scheduling",
+    text: "Easy scheduling, rescheduling and recurring sessions.",
     tile: "bg-[#DDF7E7]",
     color: "text-[#0EAC56]",
   },
   {
     icon: BarChart3,
     title: "Progress Visibility",
-    text: "Organise goals, session history, attendance and progress information.",
+    text: "Goals, session history, attendance and progress, organised.",
     tile: "bg-[#ECE5FD]",
     color: "text-[#6C26E1]",
   },
   {
     icon: RefreshCw,
     title: "Continuity of Care",
-    text: "Make relevant student information more accessible when responsibilities or centre assignments change.",
+    text: "Records stay within reach when staff or centres change.",
     tile: "bg-[#DDEBFD]",
     color: "text-[#0E68ED]",
     wide: true,
@@ -112,10 +112,10 @@ export function OpportunitySection({ p: _p }: { p: WorkItem }) {
           style={{ ...NORMAL_WIDTH, color: INK }}
         >
           <motion.span className="block" {...inView(reduce, 0.1)}>
-            What if every student’s journey
+            What if every child’s journey
           </motion.span>
           <motion.span className="block" {...inView(reduce, 0.2)}>
-            could live in one{" "}
+            lived in one{" "}
             <span className="relative inline-block" style={{ color: PURPLE }}>
               connected platform?
               <svg
@@ -174,8 +174,8 @@ export function OpportunitySection({ p: _p }: { p: WorkItem }) {
           style={{ color: BODY }}
           {...inView(reduce, 0.25)}
         >
-          The opportunity was to move beyond digitising individual documents. We needed a platform that could bring
-          student information, people and processes together — and support the complete care journey.
+          Not just digitised documents: one platform connecting student information, people and processes across the
+          whole care journey.
         </motion.p>
 
         {/* Role labels. On lg they sit on the avatar pills in the art; on phones they are a row above the laptop. */}

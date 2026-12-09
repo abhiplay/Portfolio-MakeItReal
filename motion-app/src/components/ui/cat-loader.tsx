@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { IMG_BASE } from "@/components/ui/cloud-ledge-hero";
-import { RING_CARDS } from "@/components/ui/ring-gallery-data";
+import { FONT_HREF, IMG_BASE } from "@/components/ui/cloud-ledge-hero";
+import { MODEL_URL, RING_CARDS } from "@/components/ui/ring-gallery-data";
+import { TOPICS } from "@/components/ui/lab";
 import { getLenis } from "@/lib/lenis";
+import { fetchOnce } from "@/lib/preload";
 
 /* First visit per browser session: an orange tabby chases a ball of yarn while the
    site's heavy parts load behind it. The unwound thread is the progress line. */
 
 const SEEN_KEY = "cat-loader-seen";
-const MIN_MS = 1200; // never flash
-const MAX_MS = 8000; // never hold the site hostage
-const POUNCE_MS = 750;
-const FADE_MS = 600;
+const MIN_MS = 600; // never flash
+const MAX_MS = 15000; // never hold the site hostage, even on a slow line (the avatar alone is ~2 MB)
+const POUNCE_MS = 450; // the fade starts mid-pounce; the pounce finishes as it fades
+const FADE_MS = 350; // matches the .cat-loader opacity transition
 
 const seenThisSession = () => {
   try {
@@ -35,24 +37,80 @@ const subscribe = (l: () => void) => {
 export const useCatLoaderDone = () => useSyncExternalStore(subscribe, () => loaderDone, () => true);
 
 /* --- what gets loaded; a failure counts as done --- */
-const loadImg = (src: string) =>
+const loadImg = (src: string, cors = false) =>
   new Promise<void>((resolve) => {
     const img = new Image();
     img.decoding = "async";
+    // three.js loads textures with crossOrigin set: match it so the same request is reused
+    if (cors) img.crossOrigin = "anonymous";
     img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => resolve());
     img.onerror = () => resolve();
     img.src = src;
   });
 
-const preloadTasks = (): Promise<unknown>[] => [
-  document.fonts?.ready ?? Promise.resolve(),
-  loadImg(IMG_BASE + "sky.webp"),
-  loadImg(IMG_BASE + "cliff.webp"),
-  import("@/components/ui/ring-gallery-scene"),
-  ...RING_CARDS.flatMap((c) => (c.img ? [loadImg(c.img)] : [])),
-  fetch("/rive/look.riv"),
-  loadImg("/art/contact-moon.webp"),
-];
+/* Download a file to warm the browser cache, reporting byte progress, and keep nothing. */
+const warm = async (url: string, onProgress: (f: number) => void) => {
+  const res = await fetch(url);
+  const total = Number(res.headers.get("content-length")) || 0;
+  if (!res.body || !total) return void (await res.arrayBuffer());
+  const reader = res.body.getReader();
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    got += value.length;
+    onProgress(Math.min(0.99, got / total));
+  }
+};
+
+/* The two display faces the hero adds itself: add them now (the hero finds the same
+   link by its data attribute and reuses it) and wait for the faces it draws with. */
+const heroFonts = () =>
+  new Promise<void>((resolve) => {
+    let link = document.querySelector<HTMLLinkElement>('link[data-cle-font="' + FONT_HREF + '"]');
+    const faces = () =>
+      Promise.all([document.fonts.load("italic 340 80px Fraunces"), document.fonts.load("500 16px Manrope")]).then(
+        () => resolve(),
+        () => resolve(),
+      );
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = FONT_HREF;
+      link.setAttribute("data-cle-font", FONT_HREF);
+      document.head.appendChild(link);
+    } else if (link.sheet) return void faces();
+    link.addEventListener("load", faces, { once: true });
+    link.addEventListener("error", () => resolve(), { once: true });
+  });
+
+/* Everything heavy the home page shows, weighted by its rough size in KB, so the
+   percentage tracks bytes rather than a count of files. `run` may report its own
+   0..1 progress; otherwise a task jumps to done when it settles. */
+type Task = { name: string; kb: number; run: (progress: (f: number) => void) => Promise<unknown> };
+
+const preloadTasks = (): Task[] => {
+  // the Lab's Rive animation only loads on wide screens
+  const wide = window.matchMedia("(min-width: 768px)").matches;
+  const tasks: Task[] = [
+    { name: "fonts", kb: 60, run: () => document.fonts?.ready ?? Promise.resolve() },
+    { name: "hero fonts", kb: 120, run: heroFonts },
+    { name: "sky", kb: 180, run: () => loadImg(IMG_BASE + "sky.webp") },
+    { name: "cliff", kb: 180, run: () => loadImg(IMG_BASE + "cliff.webp") },
+    { name: "3D scene code", kb: 650, run: () => import("@/components/ui/ring-gallery-scene") },
+    { name: "avatar", kb: 2050, run: (p) => fetchOnce(MODEL_URL, p) },
+    ...RING_CARDS.flatMap((c) => (c.img ? [{ name: c.title, kb: 200, run: () => loadImg(c.img!, true) }] : [])),
+    ...TOPICS.map((t) => ({ name: "lab " + t.label, kb: 50, run: () => loadImg(t.img) })),
+    { name: "moon", kb: 100, run: () => loadImg("/art/contact-moon.webp") },
+  ];
+  if (wide)
+    tasks.push(
+      { name: "rive code", kb: 345, run: () => import("@/components/ui/rive-embed") },
+      { name: "rive runtime", kb: 2130, run: (p) => warm("/rive/rive.wasm", p) },
+      { name: "rive file", kb: 205, run: (p) => warm("/rive/look.riv", p) },
+    );
+  return tasks;
+};
 
 type Phase = "chase" | "pounce" | "fade";
 
@@ -62,6 +120,8 @@ const LINES = [
   "sniffing the fonts…",
   "stalking the clouds…",
   "batting at the 3D rings…",
+  "dragging in the avatar…",
+  "untangling the animations…",
   "chasing project pictures…",
   "wiggling for the pounce…",
 ];
@@ -99,10 +159,23 @@ export function CatLoader() {
     document.body.style.overflow = "hidden";
     html.setAttribute("aria-busy", "true");
 
+    // each task's share of the total, by size; progress is the weighted sum
     const tasks = preloadTasks();
-    const total = tasks.length;
-    let settled = 0;
-    tasks.forEach((t) => Promise.resolve(t).catch(() => {}).finally(() => settled++));
+    const total = tasks.reduce((s, t) => s + t.kb, 0);
+    const frac = tasks.map(() => 0);
+    let loaded = 0;
+    const recount = () => (loaded = tasks.reduce((s, t, i) => s + t.kb * frac[i], 0) / total);
+    const t0 = performance.now();
+    tasks.forEach((t, i) => {
+      Promise.resolve()
+        .then(() => t.run((f) => ((frac[i] = Math.max(frac[i], f)), recount())))
+        .catch(() => {})
+        .finally(() => {
+          frac[i] = 1;
+          recount();
+          if (import.meta.env.DEV) console.debug(`[loader] ${t.name}: ${Math.round(performance.now() - t0)}ms`);
+        });
+    });
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now();
@@ -150,15 +223,15 @@ export function CatLoader() {
       const elapsed = now - start;
       // Lenis is created by App after this effect runs: stop it once it exists
       getLenis()?.stop();
-      const target = elapsed >= MAX_MS ? 1 : Math.min(settled / total, elapsed / MIN_MS);
-      shown = Math.max(shown, shown + (target - shown) * 0.08);
-      if (target >= 1 && shown > 0.985) shown = 1;
+      const target = elapsed >= MAX_MS ? 1 : Math.min(loaded, elapsed / MIN_MS);
+      shown = Math.max(shown, shown + (target - shown) * 0.16);
+      if (target >= 1 && shown > 0.97) shown = 1;
       root.style.setProperty("--p", shown.toFixed(4));
       const pct = Math.floor(shown * 100);
       if (pct !== lastPct && pctRef.current) {
         // a little bounce on every tenth, and a new line of what the cat is up to
         if (Math.floor(pct / 10) !== Math.floor(lastPct / 10) && lastPct >= 0 && !reduced) {
-          pctRef.current.animate([{ transform: "scale(1.35)", color: "#7B4DFF" }, { transform: "scale(1)" }], {
+          pctRef.current.animate([{ transform: "scale(1.35)", color: "#E0484E" }, { transform: "scale(1)" }], {
             duration: 380,
             easing: "cubic-bezier(.2,1.4,.4,1)",
           });
@@ -188,7 +261,7 @@ export function CatLoader() {
   return (
     <div
       ref={rootRef}
-      className="cat-loader fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#F4F0E8] text-[#3A2A20]"
+      className="cat-loader fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#FEF7EE] text-[#3A2A20]"
       data-phase={phase}
       style={{ ["--p" as string]: "0" }}
     >
@@ -210,20 +283,9 @@ export function CatLoader() {
         </span>
         <span className="cl-thread" />
         <div className="cl-mover">
-          <span className="cl-shadow cl-shadow-cat" />
-          <span className="cl-dust">
-            <i />
-            <i />
-            <i />
-          </span>
+          {/* the tabby and its ball of yarn: frames from a 3x3 sprite sheet */}
           <div className="cl-cat">
-            <CrouchedTabby />
-          </div>
-          <div className="cl-ball-hop">
-            <span className="cl-shadow cl-shadow-ball" />
-            <div className="cl-ball">
-              <YarnBall />
-            </div>
+            <span className="cl-sprite" />
           </div>
           <span className="cl-burst">
             {Array.from({ length: 8 }, (_, i) => (
@@ -247,7 +309,7 @@ export function CatLoader() {
       <button
         type="button"
         onClick={() => skipRef.current()}
-        className="absolute bottom-8 right-8 rounded-full border border-[#3A2A20]/25 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#3A2A20]/70 transition-colors hover:border-[#3A2A20]/60 hover:text-[#3A2A20] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7B4DFF]"
+        className="absolute bottom-8 right-8 rounded-full border border-[#3A2A20]/25 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#3A2A20]/70 transition-colors hover:border-[#3A2A20]/60 hover:text-[#3A2A20] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0484E]"
       >
         Skip
       </button>
@@ -257,95 +319,6 @@ export function CatLoader() {
 
 /* --- the art --- */
 
-const COAT = "#E8873A";
-const LINE = "#A24E17";
-const STRIPE = "#B85A1E";
-const CREAM = "#F7DDBC";
-const EAR = "#F2A7A0";
-const EYE = "#E9B23A";
-const NOSE = "#E7837F";
-
-/** Side-on kitten crouched to pounce: rump up, chest low, eyes on the yarn (to the right). */
-function CrouchedTabby() {
-  return (
-    <svg viewBox="0 0 170 112" width="170" height="112" overflow="visible">
-      {/* tail: curled high, striped */}
-      <g className="cl-tail">
-        <path d="M34 60 C 14 52 6 30 18 18 C 28 9 42 16 36 28" fill="none" stroke={LINE} strokeWidth="12" strokeLinecap="round" />
-        <path d="M34 60 C 14 52 6 30 18 18 C 28 9 42 16 36 28" fill="none" stroke={COAT} strokeWidth="8" strokeLinecap="round" />
-        <path d="M34 60 C 14 52 6 30 18 18 C 28 9 42 16 36 28" fill="none" stroke={STRIPE} strokeWidth="8" strokeDasharray="4 8" />
-      </g>
-
-      <g className="cl-rump">
-        {/* far hind leg */}
-        <ellipse cx="50" cy="101" rx="11" ry="5" fill={STRIPE} />
-        {/* haunch, raised */}
-        <ellipse cx="44" cy="72" rx="23" ry="21" fill={COAT} stroke={LINE} strokeWidth="2" />
-        <path d="M30 60 q8 -6 16 -2 M27 70 q9 -5 18 0 M30 81 q8 -4 15 1" fill="none" stroke={STRIPE} strokeWidth="3" strokeLinecap="round" />
-        {/* near hind paw */}
-        <ellipse cx="38" cy="102" rx="13" ry="5.5" fill={CREAM} stroke={LINE} strokeWidth="2" />
-      </g>
-
-      {/* body, sloping down to the chest */}
-      <path d="M40 56 C 62 54 92 66 112 80 C 118 88 112 98 100 98 L 54 94 C 38 92 30 76 40 56 Z" fill={COAT} stroke={LINE} strokeWidth="2" />
-      <path d="M58 60 q3 8 0 14 M72 64 q3 8 0 15 M86 70 q3 7 0 14" fill="none" stroke={STRIPE} strokeWidth="3.2" strokeLinecap="round" />
-      <path d="M60 94 C 78 98 96 99 106 96 C 100 90 90 88 76 89 Z" fill={CREAM} />
-
-      {/* far front leg */}
-      <path d="M100 92 L 124 101" stroke={STRIPE} strokeWidth="10" strokeLinecap="round" />
-      {/* near front leg: the batting paw */}
-      <g className="cl-paw">
-        <path d="M96 92 L 128 102" stroke={LINE} strokeWidth="12" strokeLinecap="round" />
-        <path d="M96 92 L 128 102" stroke={COAT} strokeWidth="8" strokeLinecap="round" />
-        <ellipse cx="132" cy="103" rx="9" ry="5" fill={CREAM} stroke={LINE} strokeWidth="2" />
-      </g>
-
-      {/* head, low and forward */}
-      <g className="cl-head">
-        <g className="cl-ear-back">
-          <path d="M108 60 L 110 36 L 124 52 Z" fill={COAT} stroke={LINE} strokeWidth="2" strokeLinejoin="round" />
-          <path d="M111 55 L 112 42 L 120 52 Z" fill={EAR} />
-        </g>
-        <g className="cl-ear-front">
-          <path d="M126 52 L 140 34 L 144 58 Z" fill={COAT} stroke={LINE} strokeWidth="2" strokeLinejoin="round" />
-          <path d="M130 52 L 139 41 L 141 55 Z" fill={EAR} />
-        </g>
-        <ellipse cx="128" cy="72" rx="24" ry="20" fill={COAT} stroke={LINE} strokeWidth="2" />
-        <path d="M122 54 l1 7 M128 53 l0 7 M134 54 l-1 7" stroke={STRIPE} strokeWidth="2.6" strokeLinecap="round" />
-        <path d="M106 72 l7 1 M106 78 l7 -1" stroke={STRIPE} strokeWidth="2.4" strokeLinecap="round" />
-        {/* muzzle */}
-        <ellipse cx="143" cy="82" rx="10" ry="7" fill={CREAM} />
-        <path d="M146 77 l4 0 l-2 3 Z" fill={NOSE} />
-        <path d="M148 80 q-1 4 -4 4 M148 80 q1 4 4 3" fill="none" stroke={LINE} strokeWidth="1.4" strokeLinecap="round" />
-        {/* eyes, wide, fixed on the ball */}
-        <g className="cl-eyes">
-          <ellipse cx="127" cy="70" rx="6.5" ry="7.5" fill={EYE} stroke={LINE} strokeWidth="1.5" />
-          <ellipse cx="141" cy="70" rx="5.2" ry="6.8" fill={EYE} stroke={LINE} strokeWidth="1.5" />
-          {/* pupils follow the rolling ball, then go huge for the pounce */}
-          <g className="cl-pupils">
-            <ellipse className="cl-pupil" cx="129.5" cy="70.5" rx="3.6" ry="5.4" fill="#2A1A12" />
-            <ellipse className="cl-pupil" cx="143" cy="70.5" rx="3" ry="5" fill="#2A1A12" />
-            <circle cx="128" cy="67.5" r="1.6" fill="#fff" />
-            <circle cx="141.6" cy="67.5" r="1.3" fill="#fff" />
-          </g>
-        </g>
-        {/* whiskers */}
-        <g className="cl-whiskers">
-          <path d="M150 82 l14 -3 M150 85 l14 1 M149 87 l12 4" stroke={LINE} strokeWidth="1" strokeLinecap="round" opacity=".6" />
-        </g>
-      </g>
-
-      {/* collar and bell */}
-      <path d="M108 84 q6 6 6 14" fill="none" stroke="#2E4DE8" strokeWidth="3.5" strokeLinecap="round" />
-      <g className="cl-bell">
-        <circle cx="114" cy="99" r="4.6" fill="#F2C14E" stroke="#B8862A" strokeWidth="1.3" />
-        <path d="M114 99 l0 3" stroke="#7A5418" strokeWidth="1.3" strokeLinecap="round" />
-        <circle cx="112.6" cy="97.6" r="1" fill="#fff" opacity=".8" />
-      </g>
-    </svg>
-  );
-}
-
 function PawPrint() {
   return (
     <svg viewBox="0 0 20 20" width="12" height="12" fill="#C9A98A">
@@ -354,20 +327,6 @@ function PawPrint() {
       <circle cx="8" cy="4.5" r="2" />
       <circle cx="12" cy="4.5" r="2" />
       <circle cx="16" cy="7.5" r="2" />
-    </svg>
-  );
-}
-
-function YarnBall() {
-  return (
-    <svg viewBox="0 0 40 40" width="40" height="40">
-      <circle cx="20" cy="20" r="18" fill="#7B4DFF" stroke="#5A2FD6" strokeWidth="1.5" />
-      <g fill="none" stroke="#A98BFF" strokeWidth="1.8" strokeLinecap="round">
-        <path d="M6 14 C 14 8 28 10 34 18" />
-        <path d="M5 22 C 14 15 28 17 35 26" />
-        <path d="M9 31 C 16 25 26 26 31 33" />
-        <path d="M14 4 C 10 14 12 28 20 37" />
-      </g>
     </svg>
   );
 }

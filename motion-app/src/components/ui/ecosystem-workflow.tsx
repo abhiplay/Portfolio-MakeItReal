@@ -30,13 +30,13 @@ const ROLES = [
   {
     icon: GraduationCap,
     title: "Teacher",
-    subtitle: "Create, submit and improve learning activities.",
+    subtitle: "Create, submit and improve activities.",
     items: [
       "Work on assigned tasks",
       "Create lesson plans & project work",
       "Submit for review",
-      "Revise based on feedback",
-      "Use approved resources from the public library",
+      "Revise from feedback",
+      "Reuse approved resources",
     ],
     photo: "/projects/cbl-cba/eco-teacher.webp",
     panel: "bg-[#F2E8FC]",
@@ -50,8 +50,8 @@ const ROLES = [
   {
     icon: CheckSquare,
     title: "Reviewer",
-    subtitle: "Evaluate, provide feedback and approve quality work.",
-    items: ["Review submitted work", "Share structured feedback", "Request modifications", "Approve for publication"],
+    subtitle: "Evaluate, give feedback, approve.",
+    items: ["Review submissions", "Give structured feedback", "Request changes", "Approve for publishing"],
     photo: "/projects/cbl-cba/eco-reviewer.webp",
     panel: "bg-[#FDEEE7]",
     tile: "bg-[#FEF2EA]",
@@ -64,13 +64,13 @@ const ROLES = [
   {
     icon: Layers,
     title: "Allocator / Admin",
-    subtitle: "Coordinate, assign and manage the process.",
+    subtitle: "Assign, track and manage.",
     items: [
       "Create and manage tasks",
       "Assign to teachers",
-      "Track progress and status",
-      "Oversee the review & approval flow",
-      "Manage the public resource library",
+      "Track status",
+      "Oversee review & approval",
+      "Manage the public library",
     ],
     photo: "/projects/cbl-cba/eco-allocator.webp",
     panel: "bg-[#F2E8FC]",
@@ -86,12 +86,12 @@ const ROLES = [
 // Step columns are centred on the % positions in the classes below. Titles and text are 14% wide, centred on the column.
 // The tile of step 6 sits a little left of its text. Classes are written out in full so Tailwind generates them.
 const STEPS = [
-  { icon: ClipboardList, title: "Assign Task", text: "Allocator assigns academic tasks to teachers.", pos: "lg:left-[10.4%] lg:-translate-x-1/2", tilePos: "lg:left-[10.4%] lg:-translate-x-1/2", tile: "bg-[#E9E2FA]", iconColor: "text-[#6939B5]" },
-  { icon: Pencil, title: "Create Content", text: "Teacher prepares lesson plans, project work or assessments.", pos: "lg:left-[24.8%] lg:-translate-x-1/2", tilePos: "lg:left-[24.8%] lg:-translate-x-1/2", tile: "bg-[#FFE7D2]", iconColor: "text-[#F98F17]" },
-  { icon: CloudUpload, title: "Submit", text: "Teacher uploads the completed work for review.", pos: "lg:left-[39.2%] lg:-translate-x-1/2", tilePos: "lg:left-[39.2%] lg:-translate-x-1/2", tile: "bg-[#E9E2FA]", iconColor: "text-[#6939B5]" },
-  { icon: Search, title: "Review", text: "Reviewer evaluates the submission and shares feedback.", pos: "lg:left-[53.6%] lg:-translate-x-1/2", tilePos: "lg:left-[53.6%] lg:-translate-x-1/2", tile: "bg-[#FFE7D2]", iconColor: "text-[#F98F17]" },
-  { icon: RefreshCw, title: "Rework", text: "Teacher makes changes (if required) and resubmits.", pos: "lg:left-[67.9%] lg:-translate-x-1/2", tilePos: "lg:left-[67.9%] lg:-translate-x-1/2", tile: "bg-[#E9E2FA]", iconColor: "text-[#6939B5]" },
-  { icon: BookOpen, title: "Publish & Share", text: "Approved work is published in a public library, making it available for all teachers to use in their classes.", pos: "lg:left-[87.0%] lg:-translate-x-1/2", tilePos: "lg:left-[86.1%] lg:-translate-x-1/2", tile: "bg-[#E9E2FA]", iconColor: "text-[#6939B5]" },
+  { icon: ClipboardList, title: "Assign Task", text: "Allocator assigns tasks to teachers.", pos: "lg:left-[10.4%] lg:-translate-x-1/2", tilePos: "lg:left-[10.4%] lg:-translate-x-1/2", tile: "bg-[#E9E2FA]", iconColor: "text-[#6939B5]" },
+  { icon: Pencil, title: "Create Content", text: "Teacher drafts a lesson plan, project or assessment.", pos: "lg:left-[24.8%] lg:-translate-x-1/2", tilePos: "lg:left-[24.8%] lg:-translate-x-1/2", tile: "bg-[#FFE7D2]", iconColor: "text-[#F98F17]" },
+  { icon: CloudUpload, title: "Submit", text: "Teacher uploads it for review.", pos: "lg:left-[39.2%] lg:-translate-x-1/2", tilePos: "lg:left-[39.2%] lg:-translate-x-1/2", tile: "bg-[#E9E2FA]", iconColor: "text-[#6939B5]" },
+  { icon: Search, title: "Review", text: "Reviewer evaluates it and gives feedback.", pos: "lg:left-[53.6%] lg:-translate-x-1/2", tilePos: "lg:left-[53.6%] lg:-translate-x-1/2", tile: "bg-[#FFE7D2]", iconColor: "text-[#F98F17]" },
+  { icon: RefreshCw, title: "Rework", text: "Teacher revises if needed and resubmits.", pos: "lg:left-[67.9%] lg:-translate-x-1/2", tilePos: "lg:left-[67.9%] lg:-translate-x-1/2", tile: "bg-[#E9E2FA]", iconColor: "text-[#6939B5]" },
+  { icon: BookOpen, title: "Publish & Share", text: "Approved work goes to a public library for every teacher to use.", pos: "lg:left-[87.0%] lg:-translate-x-1/2", tilePos: "lg:left-[86.1%] lg:-translate-x-1/2", tile: "bg-[#E9E2FA]", iconColor: "text-[#6939B5]" },
 ];
 
 // The workflow arrows, in the reference's pixel space (1536 x 1024). Each one draws in after the step before it.
@@ -156,15 +156,14 @@ export function EcosystemWorkflow({ p: _p }: { p: WorkItem }) {
           className="mt-6 text-[17px] leading-[1.6] text-[#241840] md:text-[19px] lg:absolute lg:left-[55.7%] lg:top-[8.0%] lg:mt-0 lg:w-[40.6%] lg:leading-[1.55]"
           {...inView(reduce, 0.15)}
         >
-          CBL-CBA brings together teachers, allocators and reviewers in a single platform, where each role has a clear
-          purpose in the assessment lifecycle — from task creation to a{" "}
+          Teachers, allocators and reviewers share one platform. Each role has a clear job, from task creation to a{" "}
           <motion.span
             className="inline-block rounded-full bg-[#E6DCF9] px-2 font-semibold text-[#5B2FB8]"
             {...inView(reduce, 0.5, 6, 0.6)}
           >
             shared library
           </motion.span>{" "}
-          of approved resources for all teachers.
+          of approved resources.
         </motion.p>
 
         <motion.span
@@ -235,8 +234,7 @@ export function EcosystemWorkflow({ p: _p }: { p: WorkItem }) {
           className="mt-4 text-[17px] leading-[1.6] text-[#2A2540] md:text-[19px] lg:absolute lg:left-[27.0%] lg:top-[61.7%] lg:mt-0 lg:w-[49.8%] lg:leading-[1.45]"
           {...inView(reduce, 0.1)}
         >
-          A structured, end-to-end process that takes a learning activity from assignment to publication, with collaboration
-          and feedback at its core.
+          One path from assignment to publication, with feedback built in.
         </motion.p>
         <motion.span
           aria-hidden

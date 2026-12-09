@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RING_CARDS, placeholderColors } from "@/components/ui/ring-gallery-data";
+import { MODEL_URL, RING_CARDS, placeholderColors } from "@/components/ui/ring-gallery-data";
 import { WORK } from "@/App";
 import { slugOf } from "@/lib/slug";
 import { getLenis } from "@/lib/lenis";
@@ -16,7 +16,6 @@ import type { HoverInfo, SceneController } from "@/components/ui/ring-gallery-sc
    camera down from above to a low view inside the rings. The scene code is
    loaded on demand, so it does not weigh on the first page load. */
 
-const MODEL_URL = "/models/designer.glb";
 
 // The first few sentences of a longer text, kept to about a paragraph.
 function firstSentences(text: string, max = 3, chars = 360) {
@@ -31,9 +30,10 @@ function firstSentences(text: string, max = 3, chars = 360) {
 
 /* What the viewer shows about a project: a one-line summary, a short paragraph,
    key facts (year, client, role and so on) and the outcome, all from the Work data. */
-function projectInfo(href?: string) {
+function projectInfo(title: string, href?: string) {
+  // by title, so a card that links to a live site still finds its project
   const slug = href?.startsWith("/work/") ? href.slice(6) : null;
-  const p = slug ? WORK.find((w) => slugOf(w.title) === slug) : undefined;
+  const p = href ? WORK.find((w) => slugOf(w.title) === (slug ?? slugOf(title))) : undefined;
   if (!p) return null;
   const facts: { label: string; value: string }[] = [];
   const add = (label: string, value?: string) => {
@@ -197,7 +197,7 @@ export default function RingGallery() {
 
   const hovered = hover ? RING_CARDS[hover.index] : null;
   const cur = open !== null ? RING_CARDS[open] : null;
-  const info = cur ? projectInfo(cur.href) : null;
+  const info = cur ? projectInfo(cur.title, cur.href) : null;
 
   return (
     <>
@@ -231,15 +231,15 @@ export default function RingGallery() {
         <div ref={headRef} className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 grid place-items-center px-6">
             <h2 className="text-center font-medium leading-[1.02] tracking-tight text-[#17130f]" style={{ fontSize: "min(4.6svh, 6vw)" }}>
-              I’m Abhinesh.
-              <br />A <em className="font-serif font-normal">product</em> designer.
+              I make <em className="font-serif font-normal">complex</em>
+              <br />feel simple.
             </h2>
           </div>
           <p className="absolute left-6 top-1/2 hidden max-w-[22ch] -translate-y-1/2 text-sm leading-snug text-[#17130f] md:left-[60px] md:block">
-            Designer across UX, UI and visual design, working with startups and product teams.
+            Seven years designing for edtech, SaaS and 3D commerce, from school dashboards to virtual stores.
           </p>
           <p className="absolute right-6 top-1/2 hidden max-w-[24ch] -translate-y-1/2 text-sm leading-snug text-[#17130f] md:right-[60px] md:block">
-            From the first sketch to a shipped product. One designer, no handoffs.
+            Each ring holds a piece of me: my projects up front, how I work around them. Tap a card to read it.
           </p>
         </div>
 
@@ -301,14 +301,21 @@ export default function RingGallery() {
               className="grid max-h-[calc(100svh-48px)] w-full max-w-6xl gap-6 overflow-y-auto md:grid-cols-[1.35fr_1fr] md:items-center md:gap-10"
               onClick={(e) => e.stopPropagation()}
             >
-              <div
-                className="aspect-[16/10] w-full overflow-hidden rounded-2xl"
-                style={{
-                  background: cur.img
-                    ? `center / cover url(${cur.img})`
-                    : `linear-gradient(135deg, ${placeholderColors(open)[0]}, ${placeholderColors(open)[1]})`,
-                }}
-              />
+              {cur.img ? (
+                // the whole image, at its own shape, so nothing is cropped
+                <img
+                  src={cur.img}
+                  alt=""
+                  className="mx-auto block h-auto max-h-[70svh] w-auto max-w-full rounded-2xl object-contain"
+                />
+              ) : (
+                <div
+                  className="aspect-[16/10] w-full overflow-hidden rounded-2xl"
+                  style={{
+                    background: `linear-gradient(135deg, ${placeholderColors(open)[0]}, ${placeholderColors(open)[1]})`,
+                  }}
+                />
+              )}
               <div className="flex flex-col text-white">
                 <p className="text-xs uppercase tracking-[0.2em] text-white/50">
                   {String(open + 1).padStart(2, "0")} / {RING_CARDS.length}
@@ -317,7 +324,7 @@ export default function RingGallery() {
                 <p className="mt-1 text-sm text-white/60">{cur.line}</p>
                 {info?.summary && <p className="mt-5 text-[17px] font-medium leading-snug text-white">{info.summary}</p>}
                 {info?.about && <p className="mt-3 text-[15px] leading-relaxed text-white/70">{info.about}</p>}
-                {!info && <p className="mt-5 text-[15px] leading-relaxed text-white/70">A new project goes here.</p>}
+                {!info && <p className="mt-5 text-[17px] font-medium leading-snug text-white">{cur.about ?? "A new project goes here."}</p>}
                 {info && info.facts.length > 0 && (
                   <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm">
                     {info.facts.map((f) => (
@@ -335,7 +342,17 @@ export default function RingGallery() {
                   </p>
                 )}
                 <div className="mt-7 flex flex-wrap items-center gap-2">
-                  {cur.href && (
+                  {cur.href && /^https?:\/\//.test(cur.href) ? (
+                    // an outside site: open it in a new tab
+                    <a
+                      href={cur.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-black"
+                    >
+                      Open live link ↗
+                    </a>
+                  ) : cur.href && (
                     <Link
                       to={cur.href}
                       onClick={() => setOpen(null)}

@@ -53,7 +53,7 @@ export interface CloudLedgeHeroProps {
   className?: string
 }
 
-const FONT_HREF =
+export const FONT_HREF =
   "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..500,0..100,0..1&family=Manrope:wght@400;500;600&display=swap"
 
 export const IMG_BASE = "https://kedhar-components.pages.dev/cloud-ledge-hero/"
@@ -226,9 +226,11 @@ const CSS = [
   ".cle-cta:hover svg{transform:translateX(3px)}",
   ".cle-cta:focus-visible{outline:2px solid #ffd9a6;outline-offset:3px}",
   ".cle-foot{grid-area:foot;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;font-size:clamp(12px,1cqw,14.5px);line-height:1.2}",
-  ".cle-brand{display:inline-flex;align-items:center;gap:.8em;justify-self:start;font-weight:500;color:" + PAL.ink + "}",
-  ".cle-globe{width:clamp(26px,2.4cqw,36px);height:clamp(26px,2.4cqw,36px);flex:none}",
-  ".cle-globe ellipse{transform-box:fill-box;transform-origin:center}",
+  ".cle-social{display:inline-flex;align-items:center;gap:10px;justify-self:start;color:" + PAL.ink + "}",
+  ".cle-social a{pointer-events:auto;display:grid;place-items:center;width:clamp(34px,2.8cqw,40px);height:clamp(34px,2.8cqw,40px);border-radius:50%;border:1px solid rgba(255,255,255,.28);color:inherit;transition:background-color .4s " + EASE + ",border-color .4s " + EASE + ",transform .4s " + EASE + "}",
+  ".cle-social a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6);transform:translateY(-2px)}",
+  ".cle-social a:focus-visible{outline:2px solid #ffd9a6;outline-offset:3px}",
+  ".cle-social svg{width:45%;height:45%}",
   ".cle-note{justify-self:center;font-size:.86em;letter-spacing:.02em;color:" + PAL.bright + "}",
   ".cle-svc{justify-self:end;display:inline-flex;align-items:center;gap:.6em;color:" + PAL.bright + ";white-space:nowrap}",
   ".cle-svc i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.8}",
@@ -254,12 +256,9 @@ const CSS = [
   ".cle-root[data-ready=true] .cle-mist i+i{animation-duration:27s;animation-direction:alternate-reverse}",
   ".cle-root[data-ready=true] .cle-glow i{animation:cle-breath 3.8s ease-in-out 2.6s infinite alternate both}",
   ".cle-root[data-ready=true] .cle-sway{animation:cle-sway 7s ease-in-out infinite alternate}",
-  ".cle-root[data-ready=true] .cle-globe ellipse{animation:cle-turn 7s ease-in-out infinite}",
-  ".cle-root[data-ready=true] .cle-globe ellipse+ellipse{animation-delay:-2.33s}",
-  ".cle-root[data-ready=true] .cle-globe ellipse+ellipse+ellipse{animation-delay:-4.66s}",
   ".cle-root[data-ready=true] .cle-grain{animation:cle-grain 1.2s steps(4) infinite}",
   ".cle-root[data-off=true] *{animation-play-state:paused!important}",
-  "@media (prefers-reduced-motion:reduce){.cle-root .cle-in,.cle-root .cle-drift,.cle-root .cle-mist i,.cle-root .cle-glow i,.cle-root .cle-sway,.cle-root .cle-globe ellipse,.cle-root .cle-grain,.cle-root .cle-wires path{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.cle-cta,.cle-cta svg{transition:none}}",
+  "@media (prefers-reduced-motion:reduce){.cle-root .cle-in,.cle-root .cle-drift,.cle-root .cle-mist i,.cle-root .cle-glow i,.cle-root .cle-sway,.cle-root .cle-grain,.cle-root .cle-wires path{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.cle-cta,.cle-cta svg{transition:none}}",
 ].join("\n")
 
 /** Build-in beats, in seconds. */
@@ -277,14 +276,26 @@ function mix(t: number) {
   return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"
 }
 
-function Globe() {
+const LINKEDIN_URL = "https://www.linkedin.com/in/abhibhadoria/"
+// a guess at the Figma profile: replace with the real link
+const FIGMA_URL = "https://www.figma.com/@abhibhadoria"
+
+function LinkedInIcon() {
   return (
-    <svg className="cle-globe" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <circle cx="18" cy="18" r="16.5" stroke="currentColor" strokeOpacity=".75" strokeWidth="1.1" />
-      <path d="M1.5 18h33M4.6 9.5h26.8M4.6 26.5h26.8" stroke="currentColor" strokeOpacity=".35" strokeWidth="1" />
-      <ellipse cx="18" cy="18" rx="7" ry="16.5" stroke="currentColor" strokeOpacity=".6" strokeWidth="1" />
-      <ellipse cx="18" cy="18" rx="12.5" ry="16.5" stroke="currentColor" strokeOpacity=".35" strokeWidth="1" />
-      <ellipse cx="18" cy="18" rx="2.5" ry="16.5" stroke="currentColor" strokeOpacity=".45" strokeWidth="1" />
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.13c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z" />
+    </svg>
+  )
+}
+
+function FigmaIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8.5 2h3.5v6.5H8.5a3.25 3.25 0 0 1 0-6.5z" opacity=".95" />
+      <path d="M12 2h3.5a3.25 3.25 0 0 1 0 6.5H12z" opacity=".75" />
+      <path d="M8.5 8.75H12v6.5H8.5a3.25 3.25 0 0 1 0-6.5z" opacity=".85" />
+      <circle cx="15.5" cy="12" r="3.25" opacity=".65" />
+      <path d="M8.5 15.5H12v3.25A3.25 3.25 0 1 1 8.5 15.5z" opacity=".95" />
     </svg>
   )
 }
@@ -733,9 +744,13 @@ export default function CloudLedgeHero({
             </a>
           </div>
           <div ref={footRef} className="cle-foot">
-            <span className="cle-brand cle-in" style={delay(BEAT.chrome + 0.1)}>
-              <Globe />
-              {name}
+            <span className="cle-social cle-in" style={delay(BEAT.chrome + 0.1)}>
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label={name + " on LinkedIn"}>
+                <LinkedInIcon />
+              </a>
+              <a href={FIGMA_URL} target="_blank" rel="noreferrer" aria-label={name + " on Figma"}>
+                <FigmaIcon />
+              </a>
             </span>
             <span className="cle-note cle-in" style={delay(BEAT.chrome + 0.2)}>
               {note}

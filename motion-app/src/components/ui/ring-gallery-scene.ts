@@ -1,6 +1,8 @@
 import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
+import { fetchOnce } from "@/lib/preload";
 import { createFigure, FIGURE_UNITS } from "@/components/ui/ring-gallery-figure";
+import { rigAvatar, type AvatarRig } from "@/components/ui/ring-gallery-avatar";
 import { RING_COUNTS, RING_SLOTS, placeholderColors, type RingCard } from "@/components/ui/ring-gallery-data";
 
 /* Ring gallery scene. Four rings of cards form a bowl around a figure. The
@@ -39,7 +41,7 @@ const BG = 0xfafafa;
 const CAM_H = 20; // camera height above the floor in the top view
 // start tilt from flat: tiles lean back like a bowl, then stand upright as you scroll
 const T0 = (70 * Math.PI) / 180;
-const FIGURE_H = 1.15;
+const FIGURE_H = 1.85;
 // world gap between tiles in a ring
 const TILE_GAP = 0.22;
 
@@ -105,7 +107,7 @@ function placeholderTexture(card: RingCard, i: number, aspect: number) {
   g.strokeStyle = "rgba(255,255,255,0.18)";
   g.lineWidth = 2;
   g.strokeRect(14, 14, 612, H - 28);
-  // a name card: the project name, as large as fits, with its tag and a "coming soon" note
+  // a name card: the title, as large as fits, with its tag and a small note
   g.fillStyle = "rgba(255,255,255,0.95)";
   g.textBaseline = "alphabetic";
   let big = Math.round(H * 0.26);
@@ -119,7 +121,7 @@ function placeholderTexture(card: RingCard, i: number, aspect: number) {
   g.fillStyle = "rgba(255,255,255,0.7)";
   g.fillText(card.line, 40, H * 0.68);
   g.fillStyle = "rgba(255,255,255,0.45)";
-  g.fillText("Case study coming soon", 40, H * 0.84);
+  g.fillText(card.note ?? "Case study coming soon", 40, H * 0.84);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
@@ -278,9 +280,8 @@ export function createRingScene(opts: SceneOptions): SceneController {
   };
   window.addEventListener("pointermove", onLook);
   let modelLoaded = false;
-  new GLTFLoader().load(
-    opts.modelUrl,
-    (gltf) => {
+  let rig: AvatarRig | null = null;
+  const onModel = (gltf: GLTF) => {
       modelLoaded = true;
       const model = gltf.scene;
       const box = new THREE.Box3().setFromObject(model);
@@ -295,16 +296,24 @@ export function createRingScene(opts: SceneOptions): SceneController {
       figure.remove(standIn);
       built.dispose();
       figure.add(model);
-      if (gltf.animations.length && !reduced) {
+      const animated = gltf.animations.length > 0 && !reduced;
+      if (animated) {
         mixer = new THREE.AnimationMixer(model);
         mixer.clipAction(gltf.animations[0]).play();
+        mixer.update(0); // the clip's first pose, before the rig reads it
       }
-    },
-    undefined,
-    () => {
-      /* no model yet: the stand-in stays */
-    },
-  );
+      // a clip plays the idle; the rig adds the head following the cursor (or poses a still avatar)
+      rig = rigAvatar(model, reduced, animated);
+  };
+  const noModel = () => {
+    /* no model yet: the stand-in stays */
+  };
+  // the loading screen has usually downloaded the model already: reuse those bytes
+  const gltfLoader = new GLTFLoader();
+  fetchOnce(opts.modelUrl).then((buf) => {
+    if (buf) gltfLoader.parse(buf, opts.modelUrl.replace(/[^/]*$/, ""), onModel, noModel);
+    else gltfLoader.load(opts.modelUrl, onModel, undefined, noModel);
+  });
 
   // camera path: from straight above to a low side view inside the rings
   let progress = 0;
@@ -339,6 +348,8 @@ export function createRingScene(opts: SceneOptions): SceneController {
     target.set(0, 0, 0).lerp(END_TARGET, e);
     if (scene.fog instanceof THREE.FogExp2) scene.fog.density = 0.012 + e * 0.035;
     camera.lookAt(target);
+    // the figure turns to face the camera as it swings around
+    figure.rotation.y = Math.atan2(camera.position.x, camera.position.z);
   };
 
   // pointer: hover, drag a ring, tap a card
@@ -464,6 +475,7 @@ export function createRingScene(opts: SceneOptions): SceneController {
     });
     if (mixer) mixer.update(dt);
     if (!modelLoaded && progress > 0.2) built.update(t, dt, look);
+    if (rig && progress > 0.2) rig.update(t, dt, look);
     // the figure stays out of the top view, so it never sits behind the headline
     figure.visible = progress > 0.2;
     place(progress, camera.aspect);

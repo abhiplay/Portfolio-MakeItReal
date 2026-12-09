@@ -26,54 +26,54 @@ const NORMAL_WIDTH = { fontStretch: "100%" };
 const CONTRIBUTIONS = [
   {
     icon: Search,
-    title: "Product Understanding",
-    text: "Understood on-ground workflows, user needs and operational challenges across centres.",
+    title: "Discovery",
+    text: "Mapped on-ground workflows, user needs and pain points across centres.",
     tile: "bg-[#EEE1FC]",
     color: "text-[#8443EA]",
   },
   {
     icon: Network,
     title: "UX Architecture",
-    text: "Defined information architecture, user journeys and role-based workflows.",
+    text: "Information architecture, user journeys and role-based flows.",
     tile: "bg-[#FDE9DA]",
     color: "text-[#E7751A]",
   },
   {
     icon: Monitor,
     title: "Product Design",
-    text: "Designed student documentation, session scheduling and specialist coordination experiences.",
+    text: "Student records, session scheduling and specialist coordination.",
     tile: "bg-[#EAFAF3]",
     color: "text-[#27B973]",
   },
   {
     icon: Box,
     title: "Design Systems",
-    text: "Created reusable components and interface patterns for consistency and scalability.",
+    text: "Reusable components and patterns for consistency at scale.",
     tile: "bg-[#EBF0FD]",
     color: "text-[#0F6ED9]",
   },
   {
     icon: Users,
     title: "Collaboration",
-    text: "Worked closely with stakeholders and development teams from discovery to rollout.",
+    text: "Worked with stakeholders and developers from discovery to rollout.",
     tile: "bg-[#F2EEFD]",
     color: "text-[#7B3FE0]",
   },
   {
     icon: Rocket,
     title: "Product Delivery",
-    text: "Contributed to the launch of the live platform and the ongoing Phase 2 rollout.",
+    text: "Helped launch the platform and the ongoing Phase 2 rollout.",
     tile: "bg-[#FBE6F8]",
     color: "text-[#B4279E]",
   },
 ];
 
 const STEPS = [
-  { icon: Lightbulb, title: "Discover", text: "Understand users and workflows", active: false },
-  { icon: Workflow, title: "Design", text: "Define flows and experiences", active: false },
-  { icon: Monitor, title: "Build", text: "Collaborate with engineering", active: false },
-  { icon: Rocket, title: "Launch", text: "Go live with the core platform", active: true },
-  { icon: Layers, title: "Evolve", text: "Roll out Phase 2 with new capabilities", active: false },
+  { icon: Lightbulb, title: "Discover", text: "Users and workflows", active: false },
+  { icon: Workflow, title: "Design", text: "Flows and screens", active: false },
+  { icon: Monitor, title: "Build", text: "With engineering", active: false },
+  { icon: Rocket, title: "Launch", text: "Core platform live", active: true },
+  { icon: Layers, title: "Evolve", text: "Phase 2 rollout", active: false },
 ];
 
 export function RoleSection({ p: _p }: { p: WorkItem }) {
@@ -180,13 +180,13 @@ export function RoleSection({ p: _p }: { p: WorkItem }) {
           style={{ color: BODY }}
           {...inView(reduce, 0.25)}
         >
-          As one of the founding designers, I helped shape{" "}
+          As a founding designer, I helped take{" "}
           <br className="hidden xl:inline" />
-          Mother’s Grace from concept to a live platform —{" "}
+          Mother’s Grace from concept to live platform,{" "}
           <br className="hidden xl:inline" />
-          turning complex, on-ground workflows into a{" "}
+          turning complex on-ground workflows{" "}
           <br className="hidden xl:inline" />
-          scalable and user-friendly product.
+          into a scalable, easy-to-use product.
         </motion.p>
 
         {/* Below xl: the cat scene, with the panel and the timeline after it. On xl the art is the background. */}

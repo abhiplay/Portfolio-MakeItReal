@@ -125,11 +125,9 @@ export function AuroscholarHero({ p }: { p: WorkItem }) {
           style={{ color: BODY }}
           {...inView(reduce, 0.3)}
         >
-          A refreshed learning experience designed to make{" "}
+          A redesign of AuroScholar&apos;s learning app,{" "}
           <br className="hidden xl:inline" />
-          education more intuitive, onboarding smoother and{" "}
-          <br className="hidden xl:inline" />
-          student performance more meaningful.
+          from sign-up to results.
         </motion.p>
 
         {/* Below xl: the phones, then the features. On xl the phones are the background art. */}

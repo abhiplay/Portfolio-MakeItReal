@@ -76,8 +76,8 @@ export function MothersGraceHero({ p }: { p: WorkItem }) {
           className="hero-rise hero-rise-3 mt-6 max-w-[34ch] text-[17px] leading-[1.6] lg:mt-[1.8cqw] lg:max-w-[34cqw] lg:text-[clamp(13px,1.2cqw,17px)] lg:leading-[1.55]"
           style={{ color: BODY }}
         >
-          A digital care-management platform that helps therapists and special educators document progress, coordinate
-          sessions and manage each child&apos;s care journey.
+          A care-management platform where therapists and special educators track progress, coordinate sessions and
+          manage each child&apos;s care.
         </p>
       </div>
 

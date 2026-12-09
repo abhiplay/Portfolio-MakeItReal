@@ -464,16 +464,26 @@ body::-webkit-scrollbar,
 }
 
 /* ---------- Cat loader (first visit per session) ---------- */
-.cat-loader { transition: opacity 0.6s ease; }
+.cat-loader { transition: opacity 0.35s ease; }
 .cat-loader[data-phase="fade"] { opacity: 0; pointer-events: none; }
 .cl-track { position: relative; width: min(640px, 88vw); height: 120px; }
 .cl-thread {
   position: absolute; left: 170px; bottom: 2px; height: 3px; border-radius: 3px;
-  width: calc(var(--p) * (100% - 190px)); background: #A98BFF;
+  width: calc(var(--p) * (100% - 190px)); background: #E0484E;
 }
 .cl-mover { position: absolute; bottom: 0; left: calc(150px + var(--p) * (100% - 190px)); width: 40px; height: 40px; }
 .cl-ball { position: absolute; inset: 0; transform: rotate(calc(var(--p) * 1080deg)); }
-.cl-cat { position: absolute; left: -158px; bottom: -6px; width: 170px; height: 112px; }
+/* Sprite: a 1536x1024 sheet of 3x3 frames (512x341 cells with 2px grid lines). Each
+   frame shows a cell cropped 6px in from every edge, scaled by 0.42 (210x136 on screen).
+   The ball in each frame sits at about x 174, so the box starts 154px left of the mover. */
+.cl-cat { position: absolute; left: -154px; bottom: -14px; width: 210px; height: 136px; }
+.cl-sprite {
+  position: absolute; inset: 0; background: url("/art/cat-sprite.webp") no-repeat;
+  background-size: 645.12px 430.08px; background-position: -2.52px -2.52px;
+  animation: cl-run 1.1s step-end infinite;
+  /* the sheet's cream equals the page's, so "darken" drops it out and the red thread shows through */
+  mix-blend-mode: darken;
+}
 .cl-meow {
   position: absolute; left: -30px; bottom: 118px; white-space: nowrap;
   font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; color: #3A2A20;
@@ -484,9 +494,8 @@ body::-webkit-scrollbar,
 .cl-tail { transform-origin: 34px 60px; animation: cl-swish 1.3s ease-in-out infinite alternate; }
 .cl-paw { transform-origin: 96px 92px; animation: cl-bat 2.4s ease-in-out infinite; }
 .cl-bell { transform-origin: 114px 94px; animation: cl-ring 0.45s ease-in-out infinite alternate; }
-.cl-cat { animation: cl-hop 0.9s ease-in-out infinite; }
-.cat-loader[data-phase="pounce"] .cl-cat,
-.cat-loader[data-phase="fade"] .cl-cat { animation: cl-pounce 0.55s cubic-bezier(.3,.7,.4,1) forwards; }
+.cat-loader[data-phase="pounce"] .cl-sprite,
+.cat-loader[data-phase="fade"] .cl-sprite { animation: cl-leap 0.45s step-end forwards; }
 .cat-loader[data-phase="pounce"] .cl-rump,
 .cat-loader[data-phase="fade"] .cl-rump,
 .cat-loader[data-phase="pounce"] .cl-paw,
@@ -501,9 +510,13 @@ body::-webkit-scrollbar,
 @keyframes cl-hop { 0%, 55%, 100% { transform: translateY(0); } 72% { transform: translateY(-9px); } 86% { transform: translateY(0) scaleY(0.97); } }
 @keyframes cl-pounce { 0% { transform: translate(0, 0); } 45% { transform: translate(22px, -30px) rotate(-6deg); } 100% { transform: translate(34px, -4px) rotate(2deg); } }
 @keyframes cl-meow-pop { to { opacity: 1; transform: translateY(0) scale(1); } }
+/* step through the frames: stalk, leap, bat the ball, settle back (frames 1-9) */
+@keyframes cl-run { 0.00% { background-position: -2.52px -2.52px; } 11.11% { background-position: -217.98px -2.52px; } 22.22% { background-position: -433.02px -2.52px; } 33.33% { background-position: -2.52px -147px; } 44.44% { background-position: -217.98px -147px; } 55.56% { background-position: -433.02px -147px; } 66.67% { background-position: -2.52px -288.96px; } 77.78% { background-position: -217.98px -288.96px; } 88.89% { background-position: -433.02px -288.96px; } }
+/* the pounce: the leap frames, ending on the paw on the ball */
+@keyframes cl-leap { 0% { background-position: -2.52px -147px; } 25% { background-position: -217.98px -147px; } 50% { background-position: -433.02px -147px; } 75% { background-position: -2.52px -288.96px; } 100% { background-position: -2.52px -288.96px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .cl-rump, .cl-tail, .cl-paw, .cl-bell, .cl-cat { animation: none !important; }
+  .cl-rump, .cl-tail, .cl-paw, .cl-bell, .cl-cat, .cl-sprite { animation: none !important; }
   .cat-loader[data-phase="pounce"] .cl-meow, .cat-loader[data-phase="fade"] .cl-meow { animation: none; opacity: 1; transform: none; }
   .cat-loader { transition-duration: 0.2s; }
 }
@@ -523,9 +536,9 @@ body::-webkit-scrollbar,
 .cl-prints svg { display: block; }
 .cl-burst { position: absolute; left: 20px; top: 20px; }
 .cl-burst i { position: absolute; left: -1.5px; top: -4px; width: 3px; height: 9px; border-radius: 2px; background: #E9B23A; opacity: 0; transform: rotate(var(--a)) translateY(-10px); }
-.cl-burst i:nth-child(odd) { background: #7B4DFF; }
+.cl-burst i:nth-child(odd) { background: #E0484E; }
 .cl-fluff { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.cl-fluff i { position: absolute; border-radius: 50%; background: #A98BFF; opacity: 0; animation: cl-float 10s ease-in-out infinite; }
+.cl-fluff i { position: absolute; border-radius: 50%; background: #F2A07B; opacity: 0; animation: cl-float 10s ease-in-out infinite; }
 
 .cl-ear-back { transform-origin: 114px 56px; animation: cl-ear 3.1s ease-in-out infinite; }
 .cl-ear-front { transform-origin: 134px 56px; animation: cl-ear 2.3s ease-in-out -0.8s infinite; }

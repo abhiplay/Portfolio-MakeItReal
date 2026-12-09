@@ -1,11 +1,12 @@
 name: Sync GitHub contributions
 
-# Refreshes motion-app/public/data/contributions.json once a day and commits it
+# Refreshes motion-app/public/data/contributions.json every 6 hours and commits it
 # when the activity has changed. A push to main then redeploys the site.
+# (GitHub may start scheduled runs late when it is busy; a run is never skipped for long.)
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:

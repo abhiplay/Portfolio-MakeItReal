@@ -29,7 +29,7 @@ import "@/components/ui/cover-transition.css";
 import { COPY_NAME, COVER_NAME, isMorphDestination } from "@/lib/project-morph";
 import { slugOf } from "@/lib/slug";
 
-/* Metadrob case study. Wording is the approved reference's own. Screens are
+/* Metadrob case study. Wording is condensed from the approved reference. Screens are
    exports from the Metadrob Figma file (Super Admin V1.0.1). The +200%
    figure is the only metric in the reference. */
 
@@ -118,8 +118,7 @@ export function MetadrobHero({ p }: { p: WorkItem }) {
           <span className="bg-gradient-to-r from-[#FFD2B8] to-[#FF9A6B] bg-clip-text text-transparent">experience.</span>
         </h1>
         <p className={`hero-rise hero-rise-3 mt-8 max-w-[520px] text-white/80 ${TYPE.lead}`}>
-          I helped design Metadrob, a 3D commerce platform that gives merchants the tools to build immersive virtual stores
-          and customers a new way to explore digital retail.
+          I helped design Metadrob, a 3D commerce platform where merchants build virtual stores and shoppers explore them.
         </p>
 
         <ul className="hero-rise hero-rise-4 mt-auto grid grid-cols-2 gap-x-6 gap-y-8 pt-14 md:flex md:gap-0">
@@ -175,11 +174,11 @@ const PROCESS_CAT = "/projects/metadrob/process-cat-clean.webp";
 const PROCESS_CAT_VIDEO = "/projects/metadrob/cat-laptop-clean.mp4";
 
 const PROCESS = [
-  { icon: Search, title: "Discover", text: "Understand merchant needs, user goals and market gaps.", art: "/projects/metadrob/process-discover.webp", peach: false },
-  { icon: Target, title: "Define", text: "Frame the core problem, user personas and success metrics.", art: "/projects/metadrob/process-define.webp", peach: true },
-  { icon: PenTool, title: "Design", text: "Explore concepts, user flows and immersive UI for both creation and shopping.", art: "/projects/metadrob/process-design.webp", peach: false },
-  { icon: Code, title: "Build", text: "Ship a scalable, no-code 3D store editor with a modular system.", art: "/projects/metadrob/process-build.webp", peach: true },
-  { icon: Rocket, title: "Validate", text: "Test with merchants and shoppers, refine and iterate for impact.", art: "/projects/metadrob/process-validate.webp", peach: false },
+  { icon: Search, title: "Discover", text: "Merchant needs, user goals and market gaps.", art: "/projects/metadrob/process-discover.webp", peach: false },
+  { icon: Target, title: "Define", text: "The core problem, personas and success metrics.", art: "/projects/metadrob/process-define.webp", peach: true },
+  { icon: PenTool, title: "Design", text: "Flows and immersive UI for building and shopping.", art: "/projects/metadrob/process-design.webp", peach: false },
+  { icon: Code, title: "Build", text: "A modular, no-code 3D store editor.", art: "/projects/metadrob/process-build.webp", peach: true },
+  { icon: Rocket, title: "Validate", text: "Test with merchants and shoppers, then iterate.", art: "/projects/metadrob/process-validate.webp", peach: false },
 ];
 
 const DELIVERABLES = [
@@ -213,7 +212,7 @@ const ECOSYSTEM = [
     icon: Box,
     title: "Create",
     subtitle: "Build your virtual store",
-    text: "A no-code 3D editor for merchants to design, customise and bring their brand to life.",
+    text: "A no-code 3D editor to design and brand a store.",
     image: METADROB_STUDIO,
     alt: "Metadrob Studio editor showing a 3D store scene with transform controls",
     imagePosition: "object-[50%_50%]",
@@ -224,8 +223,8 @@ const ECOSYSTEM = [
   {
     icon: Upload,
     title: "Publish",
-    subtitle: "Make it live and share",
-    text: "Preview, publish and share your store with a link, QR code or embed.",
+    subtitle: "Go live and share",
+    text: "Preview, then share by link, QR code or embed.",
     image: PUBLISH_MODAL,
     alt: "Publish Store dialog with the store link, QR code and embed code",
     imagePosition: "object-[50%_30%]",
@@ -236,8 +235,8 @@ const ECOSYSTEM = [
   {
     icon: ShoppingBag,
     title: "Explore",
-    subtitle: "Step into the store and shop",
-    text: "A rich, interactive shopping experience where customers can explore, discover and buy in 3D.",
+    subtitle: "Walk in and shop",
+    text: "Customers walk the store and buy products.",
     image: VIRTUAL_STORE,
     alt: "A shopper walking through a 3D store with handbags on display",
     imagePosition: "object-[30%_50%]",
@@ -253,7 +252,7 @@ const IMPACT_CALLOUTS = [
   {
     icon: Box,
     title: "Explore in 3D",
-    text: "Customers can explore, discover and buy in 3D.",
+    text: "Browse and buy in 3D.",
     pos: "lg:left-[37%] lg:top-0 lg:w-[31%]",
     path: "M37 9 C30 9 33 18 34.2 25",
     anchor: { x: 34.2, y: 25 },
@@ -262,7 +261,7 @@ const IMPACT_CALLOUTS = [
   {
     icon: Sparkles,
     title: "Discover naturally",
-    text: "Found by exploring, not by scrolling.",
+    text: "Found by exploring, not scrolling.",
     pos: "lg:left-[76%] lg:top-[23%] lg:w-[24%]",
     path: "M76 28 C73 28 72 33 70 40",
     anchor: { x: 70, y: 40 },
@@ -279,12 +278,12 @@ const IMPACT_CALLOUTS = [
   },
 ];
 
-// The three outcomes. Only the +200% figure is real; the other two use wording from the page.
+// The three outcomes. Only the +200% figure (Virtual Store Editor registrations) is real; the other two use wording from the page.
 const OUTCOMES = [
   {
     icon: PenTool,
     title: "Build without code",
-    text: "A no-code 3D editor for merchants to design, customise and bring their brand to life.",
+    text: "Merchants design and brand stores with no code.",
     chip: "No-code",
     caption: "for merchants",
     tile: "bg-[#E2DCF8]",
@@ -292,8 +291,8 @@ const OUTCOMES = [
   },
   {
     icon: Sparkles,
-    title: "Richer engagement",
-    text: "Shoppers explore and discover products in 3D.",
+    title: "More sign-ups",
+    text: "New registrations for the Virtual Store Editor after launch.",
     chip: "+200%",
     caption: "new registrations",
     tile: "bg-[#FFE3CC]",
@@ -302,7 +301,7 @@ const OUTCOMES = [
   {
     icon: Layers,
     title: "Greater flexibility",
-    text: "A scalable design system that adapts to different brands and stores.",
+    text: "One system that adapts across brands and stores.",
     chip: "Scalable",
     caption: "design system",
     tile: "bg-[#E2DCF8]",
@@ -320,18 +319,12 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
         <Eyebrow light>Overview</Eyebrow>
         <div className="mt-6 grid grid-cols-1 gap-10 xl:grid-cols-[1fr_auto_1.27fr] xl:items-stretch xl:gap-x-16">
           <Heading light className="max-w-[560px] text-balance">
-            A 3D commerce platform for the next generation of digital retail.
+            A 3D commerce platform for digital retail.
           </Heading>
           <div aria-hidden className="hidden w-px bg-[#D9D2CC] xl:block" />
           <div className={`max-w-xl space-y-6 text-[#1A1615] xl:max-w-none ${TYPE.lead}`}>
-            <p>
-              Metadrob explored a new approach to online shopping — bringing the spatial and interactive qualities of physical
-              retail into the digital world.
-            </p>
-            <p>
-              I designed the product from the ground up, covering the merchant-facing store creation platform and the
-              customer-facing virtual shopping experience.
-            </p>
+            <p>I designed the product from the ground up.</p>
+            <p>That covered both sides: the merchant’s store builder and the shopper’s virtual store.</p>
           </div>
         </div>
       </section>
@@ -345,9 +338,8 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
           </Heading>
           <div aria-hidden className="hidden w-px bg-[#D9D2CC] xl:block" />
           <p className={`max-w-xl text-[#1A1615] xl:max-w-none ${TYPE.lead}`}>
-            Physical retail offers something traditional e-commerce struggles to replicate: the freedom to explore, discover
-            and experience a brand’s world. Metadrob set out to bring that spatial and interactive experience into the digital
-            world.
+            In a physical store, people explore, discover and experience a brand. Most e-commerce struggles to match that. Metadrob
+            set out to bring it online.
           </p>
         </div>
 
@@ -363,7 +355,7 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
               className={`inline-flex max-w-[calc(50%-6px)] items-center gap-2 rounded-[24px] bg-white px-6 py-3 font-medium text-[#17130f] shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] ${TYPE.label}`}
             >
               <img src={METADROB_MARK} alt="" aria-hidden className="h-[26px] w-auto shrink-0" />
-              A Virtual Retail Experience with Metadrob
+              Virtual Retail with Metadrob
             </p>
           </div>
 
@@ -412,12 +404,11 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
         <Eyebrow light>The Product Ecosystem</Eyebrow>
         <div className="mt-6 grid grid-cols-1 gap-10 xl:grid-cols-[1.65fr_auto_1fr] xl:items-stretch xl:gap-x-16">
           <Heading light className="max-w-[780px]">
-            One platform, two experiences, a complete commerce loop.
+            One platform, two experiences.
           </Heading>
           <div aria-hidden className="hidden w-px bg-[#D9D2CC] xl:block" />
           <p className={`max-w-xl text-[#3A3A4A] xl:max-w-none ${TYPE.lead}`}>
-            Metadrob connects the merchant’s creative workflow with the customer’s immersive shopping experience, forming a
-            complete 3D commerce ecosystem, from building and publishing to exploring and buying.
+            Merchants build and publish. Customers explore and buy.
           </p>
         </div>
 
@@ -469,8 +460,7 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
           </Heading>
           <div aria-hidden className="hidden w-px bg-[#D9D2CC] xl:block" />
           <p className={`max-w-xl text-[#3A3A4A] xl:max-w-none ${TYPE.lead}`}>
-            A user-centered, iterative process that turned a complex 3D commerce idea into a simple, scalable product, balancing
-            merchant control, customer experience and technical feasibility.
+            An iterative, user-centred process. It balanced merchant control, shopper experience and technical feasibility.
           </p>
         </div>
 
@@ -580,8 +570,7 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
           </h2>
           <div aria-hidden className="hidden w-px bg-[#D9D2CC] xl:block" />
           <p className={`max-w-xl text-[#3A3A4A] xl:max-w-none ${TYPE.lead}`}>
-            The virtual store transformed how brands showcase and sell products, delivering richer engagement, higher intent,
-            and a memorable shopping experience.
+            After launch, new registrations for the Virtual Store Editor rose by 200%.
           </p>
         </div>
 
@@ -651,7 +640,7 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
         <div className="mt-6 grid grid-cols-1 gap-12 xl:grid-cols-[1fr_auto_1fr] xl:gap-x-16">
           <div>
             <h2 className={`${TYPE.h2} max-w-[640px]`} style={NORMAL_WIDTH}>
-              A simpler, more immersive way to take commerce into{" "}
+              Making commerce simple in{" "}
               <span className="relative inline-block">
                 3D.
                 <svg
@@ -674,8 +663,7 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
               </span>
             </h2>
             <p className={`mt-6 max-w-xl text-[#3A3A4A] ${TYPE.lead}`}>
-              Metadrob’s Store Creator turned a complex, 3D-heavy process into an accessible, no-code experience, empowering
-              brands to build, customise and launch immersive stores faster.
+              The Store Creator turned a complex 3D process into a no-code one. Brands build and launch immersive stores faster.
             </p>
             <div className="relative mt-10 w-full max-w-[560px]">
               <div className="rounded-[18px] bg-[#2B2A35] p-2.5 shadow-[0_40px_80px_-30px_rgba(40,20,60,0.5)]">
@@ -728,8 +716,7 @@ export function MetadrobSections({ p: _p }: { p: WorkItem }) {
                   Key Takeaway
                 </p>
                 <p className={`mt-2 text-[#3A3A4A] ${TYPE.body}`}>
-                  Thoughtful product design can make emerging technologies like 3D and immersive commerce practical, usable and
-                  valuable for real businesses.
+                  Good product design can make emerging tech like 3D commerce practical for real businesses.
                 </p>
               </div>
             </div>

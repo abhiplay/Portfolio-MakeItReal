@@ -40,23 +40,23 @@ const top = (baseline: number, fontCqw: number, leading: number) => {
 };
 
 const LEFT = [
-  { icon: User, title: "Role Selection", lines: ["Unclear entry point for", "different users."], base: 400 },
-  { icon: FileText, title: "Student Onboarding", lines: ["Long, cluttered form with", "high cognitive load."], base: 535 },
-  { icon: LayoutGrid, title: "Dashboard", lines: ["Important learning activities", "lacked hierarchy."], base: 669 },
-  { icon: BarChart3, title: "Assessment Report", lines: ["Scores were hard to interpret", "and not actionable."], base: 798 },
+  { icon: User, title: "Role Selection", lines: ["Unclear entry point", "for each user type."], base: 400 },
+  { icon: FileText, title: "Student Onboarding", lines: ["One long, cluttered form.", "High cognitive load."], base: 535 },
+  { icon: LayoutGrid, title: "Dashboard", lines: ["Key learning activities", "lacked hierarchy."], base: 669 },
+  { icon: BarChart3, title: "Assessment Report", lines: ["Scores were hard to read", "and act on."], base: 798 },
 ];
 
 const MIDDLE = [
-  { icon: Target, title: "Guided experience", lines: ["Make it easy for users to get", "started with the right role."], base: 394, bg: "#E6F2F9", iconColor: "#0C94F4" },
-  { icon: Zap, title: "Simpler onboarding", lines: ["Break registration into clear,", "manageable steps."], base: 528, bg: "#FDF6E8", iconColor: "#F6B01B" },
-  { icon: Layers, title: "Focused dashboard", lines: ["Prioritise core learning activities", "(Learn, Practice, Assess, Progress)."], base: 660, bg: "#EDFAE9", iconColor: "#1EB62E" },
-  { icon: TrendingUp, title: "Meaningful progress", lines: ["Show competency-wise results", "with clear strengths and improvements."], base: 792, bg: "#F7F0FC", iconColor: "#6819E4" },
+  { icon: Target, title: "Guided experience", lines: ["Get each user started", "in the right role."], base: 394, bg: "#E6F2F9", iconColor: "#0C94F4" },
+  { icon: Zap, title: "Simpler onboarding", lines: ["Make registration", "feel manageable."], base: 528, bg: "#FDF6E8", iconColor: "#F6B01B" },
+  { icon: Layers, title: "Focused dashboard", lines: ["Put core learning", "activities first."], base: 660, bg: "#EDFAE9", iconColor: "#1EB62E" },
+  { icon: TrendingUp, title: "Meaningful progress", lines: ["Make results", "easy to act on."], base: 792, bg: "#F7F0FC", iconColor: "#6819E4" },
 ];
 
 const DECISIONS = [
-  { n: "01", title: "Simplified Onboarding", lines: ["Broke a long form into a guided, step-", "by-step flow to reduce cognitive load", "and increase completion."], circle: 391, titleBase: 399, descBase: 434 },
-  { n: "02", title: "Reorganised Dashboard", lines: ["Structured the experience around", "key actions — Learn, Practice, Assess", "and Progress — to make the next step clear."], circle: 563, titleBase: 571, descBase: 603 },
-  { n: "03", title: "Meaningful Performance", lines: ["Introduced competency-wise results", "to highlight strengths and areas", "for improvement."], circle: 743, titleBase: 751, descBase: 784 },
+  { n: "01", title: "Simplified Onboarding", lines: ["Turned one long form into a", "guided, step-by-step flow."], circle: 391, titleBase: 399, descBase: 434 },
+  { n: "02", title: "Reorganised Dashboard", lines: ["Built around Learn, Practice, Assess", "and Progress, so the next step is clear."], circle: 563, titleBase: 571, descBase: 603 },
+  { n: "03", title: "Meaningful Performance", lines: ["Competency-wise results that show", "strengths and areas to improve."], circle: 743, titleBase: 751, descBase: 784 },
 ];
 
 export function ProductThinkingSection() {
@@ -89,7 +89,7 @@ export function ProductThinkingSection() {
             className="mr-3 hidden h-[2px] w-9 rounded-full xl:absolute xl:-left-[3.2cqw] xl:top-[0.33em] xl:block xl:h-[0.18cqw] xl:w-[2.2cqw]"
             style={{ background: EYEBROW_RULE }}
           />
-          <span>03 / Product Thinking</span>
+          <span>02 / Product Thinking</span>
         </motion.p>
 
         <h2
@@ -139,10 +139,8 @@ export function ProductThinkingSection() {
           style={{ color: DESC, left: x(874), top: top(111, 1.08, 1.36) }}
           {...inView(reduce, 0.3)}
         >
-          I didn’t just redesign the interface, I looked at the experience through
-          <br className="hidden xl:inline" /> a product lens — understanding what was getting in the way of learning,
-          <br className="hidden xl:inline" /> identifying opportunities, and making design decisions that create a
-          <br className="hidden xl:inline" /> clearer, more engaging and measurable learning journey.
+          I looked past the interface: what was getting in the way
+          <br className="hidden xl:inline" /> of learning, and which decisions would remove it.
         </motion.p>
 
         {/* The first column: on xl the cards are in the plate and the copy sits on them. */}
@@ -157,7 +155,7 @@ export function ProductThinkingSection() {
             className="mt-2 text-[16px] leading-snug xl:absolute xl:mt-0 xl:whitespace-nowrap xl:text-[1.08cqw] xl:leading-[1.3]"
             style={{ color: SUB, left: x(72), top: top(323, 1.08, 1.3) }}
           >
-            Key friction in the existing experience.
+            Friction in the existing app.
           </p>
           <ul className="mt-6 flex flex-col gap-4 xl:contents">
             {LEFT.map(({ icon: Icon, title, lines, base }) => (
@@ -200,7 +198,7 @@ export function ProductThinkingSection() {
             className="mt-2 text-[16px] leading-snug xl:absolute xl:mt-0 xl:whitespace-nowrap xl:text-[1.08cqw] xl:leading-[1.3]"
             style={{ color: SUB, left: x(489), top: top(323, 1.08, 1.3) }}
           >
-            Turned friction points into focused opportunities.
+            What each fix should achieve.
           </p>
           <ul className="mt-6 flex flex-col gap-4 xl:contents">
             {MIDDLE.map(({ icon: Icon, title, lines, base, bg, iconColor }) => (
@@ -240,7 +238,7 @@ export function ProductThinkingSection() {
             className="mt-2 text-[16px] leading-snug xl:absolute xl:mt-0 xl:whitespace-nowrap xl:text-[1.08cqw] xl:leading-[1.3]"
             style={{ color: SUB, left: x(943), top: top(316, 1.08, 1.3) }}
           >
-            Three high-impact decisions that shaped the redesign.
+            Three decisions that shaped the redesign.
           </p>
           <img src={PHONES} alt="" aria-hidden width={382} height={524} className="mt-6 block h-auto w-full xl:hidden" />
           <ul className="mt-6 flex flex-col gap-4 xl:contents">

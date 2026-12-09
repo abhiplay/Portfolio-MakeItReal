@@ -32,7 +32,7 @@ const OPTIONS = [
   {
     icon: BookOpen,
     title: "Bring structure",
-    text: "Organise lesson plans, project work and assessments in one place.",
+    text: "Lesson plans, project work and assessments in one place.",
     pos: "lg:left-[31.4%]",
     tile: "bg-[#E7DFFA]",
     color: "text-[#7547CB]",
@@ -40,7 +40,7 @@ const OPTIONS = [
   {
     icon: Users,
     title: "Enable collaboration",
-    text: "A teacher-to-teacher process for review, feedback and improvement.",
+    text: "Teachers review and improve each other's work.",
     pos: "lg:left-[48.2%]",
     tile: "bg-[#FFE6D2]",
     color: "text-[#F59037]",
@@ -48,7 +48,7 @@ const OPTIONS = [
   {
     icon: Zap,
     title: "Save time",
-    text: "Simplify task creation, submission and approval with a clear workflow.",
+    text: "One clear flow from task to approval.",
     pos: "lg:left-[64.9%]",
     tile: "bg-[#E7DFFA]",
     color: "text-[#7547CB]",
@@ -56,7 +56,7 @@ const OPTIONS = [
   {
     icon: Leaf,
     title: "Focus on competencies",
-    text: "Support the shift from content-based to competency-based learning.",
+    text: "Shift from content to competencies.",
     pos: "lg:left-[81.7%]",
     tile: "bg-[#FFE6D2]",
     color: "text-[#F59037]",
@@ -128,8 +128,8 @@ export function ChallengeSection({ p: _p }: { p: WorkItem }) {
           className="mt-8 text-[17px] leading-[1.6] md:text-[19px] lg:absolute lg:left-[120px] lg:top-[37.3%] lg:mt-0 lg:w-[38%] lg:leading-[1.55]"
           {...inView(reduce, 0.25)}
         >
-          Assessments were often content-heavy, fragmented, and lacked a collaborative process, making it difficult for
-          teachers to create, review and improve competency-based learning activities at scale.
+          Assessments were content-heavy and fragmented, with no shared review process. Competency-based activities were
+          hard to create and improve at scale.
         </motion.p>
 
         {/* Mobile only: the photo. On lg it is the background, and its callouts are part of the illustration. */}
@@ -157,8 +157,7 @@ export function ChallengeSection({ p: _p }: { p: WorkItem }) {
           className="mt-5 text-[17px] leading-[1.6] lg:absolute lg:left-[120px] lg:top-[72.4%] lg:mt-0 lg:w-[24%] lg:leading-[1.55]"
           {...inView(reduce, 0.25)}
         >
-          Design a digital platform that brings structure, collaboration and clarity to the creation and review of
-          competency-based learning activities.
+          Design one platform to create and review competency-based activities.
         </motion.p>
 
         <motion.span

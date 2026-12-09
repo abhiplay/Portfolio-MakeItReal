@@ -24,3 +24,16 @@ dist-ssr
 *.sw?
 
 .vercel
+
+# Ruflo local secrets and runtime data
+.env
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+
+# Local AI tooling: per-machine settings and swarm state, never committed
+.claude/settings.local.json
+.claude-flow/
+.swarm/

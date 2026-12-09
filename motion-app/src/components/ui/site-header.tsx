@@ -10,28 +10,8 @@ import { smoothScrollToHref } from "@/components/ui/prisma-hero";
 
 const LINKS = [
   { label: "Work", href: "/allprojects" },
-  { label: "Process", href: "/about#build" },
-  { label: "Play", href: "#lab" },
   { label: "About", href: "/about" },
 ];
-
-/* Looks at what is painted right under the bar: walks up from the element there
-   to the first solid background and checks its brightness. */
-function isLightUnderBar() {
-  const stack = document.elementsFromPoint(window.innerWidth / 2, 34);
-  const under = stack.find((el) => !el.closest("header.vt-site-header"));
-  // The hero keeps the white bar even though its scene is dark.
-  if (under?.closest(".cle-root")) return true;
-  for (let el: Element | null = under ?? null; el; el = el.parentElement) {
-    const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
-    if (!m) continue;
-    const [r, g, b] = m.map(Number);
-    const a = m.length > 3 ? Number(m[3]) : 1;
-    if (a < 0.5) continue;
-    return 0.299 * r + 0.587 * g + 0.114 * b > 150;
-  }
-  return false;
-}
 
 export function SiteHeader() {
   const location = useLocation();
@@ -41,8 +21,6 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   // A page can mark a light hero with data-header-tone="light". Under it, the transparent header uses dark text.
   const [lightHero, setLightHero] = useState(false);
-  // True while the page under the bar is light (cream or white), so the bar turns snow white; dark sections get the black bar.
-  const [lightBg, setLightBg] = useState(false);
 
   // Chapter anchors live on home; from /allprojects, go home first.
   const goSection = (href: string) => (e: MouseEvent) => {
@@ -79,8 +57,6 @@ export function SiteHeader() {
       const rect = hero?.getBoundingClientRect();
       const light = !!rect && rect.top <= 40 && rect.bottom > 40;
       setLightHero((s) => (s === light ? s : light));
-      const lb = isLightUnderBar();
-      setLightBg((s) => (s === lb ? s : lb));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -93,19 +69,25 @@ export function SiteHeader() {
     };
   }, [location.pathname]);
 
-  // The scrolled bar is snow white, so its text is dark; over a light hero the bare bar is dark too.
-  // At the very top of the home page the bar is fully transparent with light text over the hero scene;
-  // once you scroll, the bar appears and follows the section under it.
-  const atHeroTop = location.pathname === "/" && !scrolled;
-  const darkText = atHeroTop ? false : lightBg || lightHero;
+  // The bar is snow white with dark text everywhere, except at the very top of the home
+  // page, where it stays transparent with light text over the hero scene.
+  const bar = scrolled || location.pathname !== "/";
+  const darkText = bar || lightHero;
+
+  // Which nav link is the page you are on: Work covers the archive and every case study.
+  const isCurrent = (href: string) =>
+    href === "/allprojects"
+      ? location.pathname === "/allprojects" || location.pathname.startsWith("/work/")
+      : href === "/about"
+        ? location.pathname === "/about"
+        : false;
 
   return (
     <header
       className={`vt-site-header fixed inset-x-0 top-0 z-50 transition-colors duration-500 motion-reduce:transition-none ${
-        scrolled
-          ? darkText
-            ? "border-b border-black/10 bg-[#FFFAFA]/40 backdrop-blur-md"
-            : "border-b border-white/10 bg-black/70 backdrop-blur-md"
+        bar
+          ? // frosted glass: see-through white, a strong blur, a bright top edge and a soft shadow
+            "border-b border-white/50 bg-white/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_30px_-14px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -131,16 +113,28 @@ export function SiteHeader() {
         </a>
 
         <nav className="hidden items-center gap-8 justify-self-end md:flex lg:gap-12">
-          {LINKS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={goSection(item.href)}
-              className={`text-base transition-colors hover:text-[#FF5400] ${darkText ? "text-[#17130f]/70" : "text-[#E1E0CC]/70"}`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {LINKS.map((item) => {
+            const current = isCurrent(item.href);
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={goSection(item.href)}
+                aria-current={current ? "page" : undefined}
+                className={`relative text-base transition-colors hover:text-[#FF5400] ${
+                  current
+                    ? `font-semibold after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-[#FF5400] ${
+                        darkText ? "text-[#17130f]" : "text-white"
+                      }`
+                    : darkText
+                      ? "text-[#17130f]/70"
+                      : "text-[#E1E0CC]/70"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </header>

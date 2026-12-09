@@ -23,11 +23,11 @@ const AFTER_PILL = "#791CFD";
 const ICON = "#621ECC";
 
 const IMPROVEMENTS = [
-  { icon: Palette, title: "Visual Design", lines: ["Modernised visual language", "with a cleaner, friendlier look."] },
-  { icon: LayoutGrid, title: "Navigation", lines: ["Simplified access to key", "learning features."] },
-  { icon: UserPlus, title: "Onboarding", lines: ["More intuitive and guided", "registration experience."] },
-  { icon: BarChart3, title: "Dashboard", lines: ["Better content hierarchy and", "progress visibility."] },
-  { icon: Target, title: "Assessment", lines: ["Clearer, competency-wise", "performance and feedback."] },
+  { icon: Palette, title: "Visual Design", lines: ["A cleaner, friendlier,", "modern look."] },
+  { icon: LayoutGrid, title: "Navigation", lines: ["Simpler access to", "key features."] },
+  { icon: UserPlus, title: "Onboarding", lines: ["A guided", "registration flow."] },
+  { icon: BarChart3, title: "Dashboard", lines: ["Clearer hierarchy and", "visible progress."] },
+  { icon: Target, title: "Assessment", lines: ["Results and feedback", "by competency."] },
 ];
 
 export function RedesignSection() {
@@ -60,7 +60,7 @@ export function RedesignSection() {
             className="mr-3 hidden h-[2px] w-9 rounded-full xl:absolute xl:-left-[3.3cqw] xl:top-[0.35em] xl:block xl:h-[0.18cqw] xl:w-[2.4cqw]"
             style={{ background: EYEBROW_RULE }}
           />
-          <span>02 / The Redesign</span>
+          <span>01 / The Redesign</span>
         </motion.p>
 
         <h2
@@ -69,7 +69,7 @@ export function RedesignSection() {
           style={{ color: INK, fontStretch: "100%" }}
         >
           <motion.span className="block" {...inView(reduce, 0.1)}>
-            Rethinking the way students
+            Rethinking how students
           </motion.span>
           <motion.span className="block" style={{ color: HEADLINE_PURPLE }} {...inView(reduce, 0.2)}>
             experience{" "}
@@ -110,16 +110,16 @@ export function RedesignSection() {
           style={{ color: DESC }}
           {...inView(reduce, 0.3)}
         >
-          AuroScholar already had the foundation of a digital learning platform.
-          <br className="hidden xl:inline" /> The opportunity was to rethink how students interact with it.
+          The platform was already in place.
+          <br className="hidden xl:inline" /> My task: rethink how students use it.
         </motion.p>
         <motion.p
           className="mt-4 text-[17px] leading-[1.6] md:text-[19px] xl:absolute xl:left-[50.0%] xl:top-[17.4%] xl:mt-0 xl:whitespace-nowrap xl:text-[1.17cqw] xl:leading-[1.25]"
           style={{ color: DESC }}
           {...inView(reduce, 0.35)}
         >
-          I focused on modernising the interface, simplifying navigation, improving
-          <br className="hidden xl:inline" /> visual hierarchy and making important learning information easier to understand.
+          I modernised the interface, simplified navigation
+          <br className="hidden xl:inline" /> and made learning information clearer.
         </motion.p>
 
         {/* The pill labels: on xl each pill and its label sit on the plate's pills; below xl each pair is a row. */}

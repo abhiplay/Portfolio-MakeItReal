@@ -81,16 +81,14 @@ export function ConclusionSection({ p: _p }: { p: WorkItem }) {
           className="mt-8 text-[17px] leading-[1.6] md:text-[19px] lg:absolute lg:left-[120px] lg:top-[31.2%] lg:mt-0 lg:w-[38%] lg:leading-[1.55]"
           {...inView(reduce, 0.25)}
         >
-          CBL-CBA creates a connected ecosystem where teachers can create, get feedback, improve, and share quality learning
-          resources — not just complete a process.
+          Teachers don't just complete a process. They create, get feedback, improve and share.
         </motion.p>
 
         <motion.p
           className="mt-5 text-[17px] leading-[1.6] md:text-[19px] lg:absolute lg:left-[120px] lg:top-[45.8%] lg:mt-0 lg:w-[39%] lg:leading-[1.55]"
           {...inView(reduce, 0.35)}
         >
-          The real impact comes after approval: the work becomes a shared resource that other teachers can discover, adapt, and use
-          in their own classrooms.
+          After approval, each piece becomes a shared resource other teachers can find, adapt and use in class.
         </motion.p>
 
         <motion.div
