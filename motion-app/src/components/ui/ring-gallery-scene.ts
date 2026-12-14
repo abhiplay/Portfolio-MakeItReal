@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { fetchOnce } from "@/lib/preload";
-import { createFigure, FIGURE_UNITS } from "@/components/ui/ring-gallery-figure";
 import { rigAvatar, type AvatarRig } from "@/components/ui/ring-gallery-avatar";
 import { RING_COUNTS, RING_SLOTS, placeholderColors, type RingCard } from "@/components/ui/ring-gallery-data";
 
@@ -263,15 +262,10 @@ export function createRingScene(opts: SceneOptions): SceneController {
 
   setTilt(T0);
 
-  // the figure in the middle: the supplied model, or a stand-in until it exists
+  // the figure in the middle: the avatar, added once it has loaded (empty until then)
   const figure = new THREE.Group();
   scene.add(figure);
   let mixer: THREE.AnimationMixer | null = null;
-  // the built figure: hoodie, joggers, sneakers; replaced if a real model is supplied
-  const built = createFigure(reduced);
-  const standIn = built.group;
-  standIn.scale.setScalar(FIGURE_H / FIGURE_UNITS);
-  figure.add(standIn);
   // the head follows the cursor anywhere on the page
   const look = { x: 0, y: 0 };
   const onLook = (e: PointerEvent) => {
@@ -279,10 +273,8 @@ export function createRingScene(opts: SceneOptions): SceneController {
     look.y = -((e.clientY / window.innerHeight) * 2 - 1);
   };
   window.addEventListener("pointermove", onLook);
-  let modelLoaded = false;
   let rig: AvatarRig | null = null;
   const onModel = (gltf: GLTF) => {
-      modelLoaded = true;
       const model = gltf.scene;
       const box = new THREE.Box3().setFromObject(model);
       const size = new THREE.Vector3();
@@ -293,8 +285,6 @@ export function createRingScene(opts: SceneOptions): SceneController {
       const c = new THREE.Vector3();
       box2.getCenter(c);
       model.position.set(-c.x, -box2.min.y, -c.z);
-      figure.remove(standIn);
-      built.dispose();
       figure.add(model);
       const animated = gltf.animations.length > 0 && !reduced;
       if (animated) {
@@ -305,14 +295,13 @@ export function createRingScene(opts: SceneOptions): SceneController {
       // a clip plays the idle; the rig adds the head following the cursor (or poses a still avatar)
       rig = rigAvatar(model, reduced, animated);
   };
-  const noModel = () => {
-    /* no model yet: the stand-in stays */
-  };
-  // the loading screen has usually downloaded the model already: reuse those bytes
+  // the loading screen has usually downloaded the model already: reuse those bytes;
+  // if those bytes don't parse, fetch it once more; if that fails too, the centre stays empty
   const gltfLoader = new GLTFLoader();
+  const loadFresh = () => gltfLoader.load(opts.modelUrl, onModel, undefined, () => {});
   fetchOnce(opts.modelUrl).then((buf) => {
-    if (buf) gltfLoader.parse(buf, opts.modelUrl.replace(/[^/]*$/, ""), onModel, noModel);
-    else gltfLoader.load(opts.modelUrl, onModel, undefined, noModel);
+    if (buf) gltfLoader.parse(buf, opts.modelUrl.replace(/[^/]*$/, ""), onModel, loadFresh);
+    else loadFresh();
   });
 
   // camera path: from straight above to a low side view inside the rings
@@ -474,7 +463,6 @@ export function createRingScene(opts: SceneOptions): SceneController {
       void dimTarget;
     });
     if (mixer) mixer.update(dt);
-    if (!modelLoaded && progress > 0.2) built.update(t, dt, look);
     if (rig && progress > 0.2) rig.update(t, dt, look);
     // the figure stays out of the top view, so it never sits behind the headline
     figure.visible = progress > 0.2;

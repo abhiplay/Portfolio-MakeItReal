@@ -74,33 +74,7 @@ export interface WorkItem {
   services?: string;
   client?: string;
   liveLink?: string;
-  /** Replaces the generic detail sections with a meta row, numbered chapters and a closing block. */
-  caseStudy?: CaseStudy;
-}
-
-export interface CaseStudyChapter {
-  number: string;
-  label: string;
-  heading: string;
-  text: string;
-  /** Shown beside the copy. A placeholder stands in until a screen is set. */
-  image?: string;
-  imageSide?: "left" | "right";
-  /** Section background from the case-study palette. Defaults to paper. */
-  tone?: "paper" | "sky" | "blush" | "white";
-  /** Extra visual: a numbered flow, a row of stats, or a row of screen cards. */
-  visual?:
-    | { kind: "flow"; steps: string[] }
-    | { kind: "stats"; stats: { icon: "users" | "school" | "sprout" | "heart"; value?: string; label: string }[] }
-    | { kind: "cards"; cards: { title: string; text: string; image?: string }[] }
-    | { kind: "redesign" }
-    | { kind: "product" };
-}
-
-export interface CaseStudy {
-  meta: { label: string; value: string }[];
-  chapters: CaseStudyChapter[];
-  closing: { heading: string; text: string; image?: string; cta: { label: string; to: string } };
+  /* The case-study page itself (hero copy, sections) lives in src/data/case-studies.ts. */
 }
 
 export const WORK: WorkItem[] = [
@@ -194,93 +168,6 @@ export const WORK: WorkItem[] = [
     img: "/projects/auroscholar-hero.webp",
     year: "2024",
     client: "Sri Aurobindo Society",
-    caseStudy: {
-      meta: [
-        { label: "My role", value: "Product Design · UI/UX" },
-        { label: "Platforms", value: "Web · Android" },
-        { label: "Domain", value: "Education" },
-        { label: "Users", value: "~2M+" },
-      ],
-      chapters: [
-        {
-          number: "01",
-          label: "Overview",
-          tone: "paper",
-          heading: "Learning beyond the classroom.",
-          text: "AuroScholar brings digital learning into students' everyday lives, connecting educational content and learning experiences through digital platforms.",
-          visual: { kind: "redesign" },
-        },
-        {
-          number: "02",
-          label: "My Approach",
-          tone: "sky",
-          heading: "One learning experience. Two platforms.",
-          text: "I focused on creating clear user journeys and consistent interface patterns across web and Android, adapting the experience to each platform's needs.",
-          visual: { kind: "product" },
-        },
-        {
-          number: "03",
-          label: "The Design",
-          tone: "blush",
-          heading: "Built for every screen.",
-          text: "Clear hierarchy and simple navigation, adapted to web and Android.",
-          image: "/projects/auroscholar-screen-2.webp",
-          imageSide: "right",
-        },
-        {
-          number: "04",
-          label: "Design in Detail",
-          tone: "white",
-          heading: "The key screens.",
-          text: "Four screens, from picking a topic to seeing your rank.",
-          visual: {
-            kind: "cards",
-            cards: [
-              {
-                title: "Home",
-                text: "Learning, quizzes, progress and rewards in one place.",
-                image: "/projects/auroscholar-home.webp",
-              },
-              {
-                title: "Select Concepts",
-                text: "Pick concepts, then start topic-wise quizzes.",
-                image: "/projects/auroscholar-select-concepts.webp",
-              },
-              { title: "Assessments", text: "A simple, clear question screen.", image: "/projects/auroscholar-assessments.webp" },
-              {
-                title: "National Ranking",
-                text: "Top learners ranked by nation, state, district and school.",
-                image: "/projects/auroscholar-national-ranking.webp",
-              },
-            ],
-          },
-        },
-        {
-          number: "05",
-          label: "Outcome",
-          tone: "paper",
-          heading: "One experience across web and Android.",
-          text: "The web and Android apps now share one consistent design.",
-          image: "/projects/auroscholar-dashboard.webp",
-          visual: {
-            kind: "stats",
-            stats: [
-              { icon: "users", value: "~2M+", label: "Users (mentioned)" },
-              { icon: "school", label: "Students across India" },
-              { icon: "sprout", label: "Holistic education" },
-              { icon: "heart", label: "Built for Sri Aurobindo Society" },
-            ],
-          },
-          imageSide: "right",
-        },
-      ],
-      closing: {
-        heading: "Good design starts with people.",
-        text: "My approach: turn complex requirements into clear, accessible experiences.",
-        image: "/projects/auroscholar-closing.webp",
-        cta: { label: "Get the app", to: "https://play.google.com/store/apps/details?id=com.auro.application&hl=en_IN" },
-      },
-    },
   },
   {
     title: "Project Inclusion",
@@ -321,9 +208,23 @@ export const WORK: WorkItem[] = [
     tag: "Brand identity · E-commerce concept",
     question: "Brand and e-commerce concept inspired by a Rajasthani term.",
     img: "/projects/bugchyo-cover.webp",
+    liveLink: "https://bugchyo.vercel.app/",
     showOnHome: true,
     context: "Bugchyo is a brand concept for a single product, named after the Rajasthani term for a traditional bag or box. The challenge was to turn that cultural root into a modern identity and a shop that makes one hero product feel distinctive, useful and desirable.",
     outcome: "A consistent brand and e-commerce direction for a single product.",
+  },
+  {
+    title: "Car Configurator",
+    tier: "selected",
+    summary: "A 3D configurator for the Nissan GT-R Nismo: paint, wheels, interior and performance, with live pricing.",
+    tag: "3D product configurator · Prototype",
+    question: "A 3D car configurator built as a working prototype.",
+    img: "/projects/car-configurator-cover.webp",
+    liveLink: "https://carconfigurator-woad.vercel.app/",
+    showOnHome: true,
+    context: "Buying a car online usually means flat photos and long option lists. This prototype puts the car itself at the centre: every choice changes the 3D model at once, and the price updates as you go.",
+    solution: "The car sits full width, with a camera you can rotate, zoom or snap to front, side and rear. Options are grouped into Exterior, Interior and Performance. Each one shows its price, the total and its breakdown stay in view, and the build is saved on the device for the next visit.",
+    outcome: "A working configurator people can try in the browser.",
   },
 ];
 

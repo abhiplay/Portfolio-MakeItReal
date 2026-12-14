@@ -48,13 +48,13 @@ const PROJECTS: RingCard[] = [
   card("LAT Examination — KVS", "Education operations · Examination workflow"),
   // opens the live site instead of the case study
   { ...card("Bugchyo", "Brand identity · E-commerce concept", "/projects/bugchyo-cover.webp"), href: "https://bugchyo.vercel.app/" },
+  { ...card("Car Configurator", "3D product configurator · Prototype", "/projects/car-configurator-cover.webp"), href: "https://carconfigurator-woad.vercel.app/" },
 ];
 
 const NOTES: RingCard[] = [
   note("Seven years in", "EdTech · SaaS · 3D commerce", "Seven years of product design, from school dashboards and exam workflows to virtual stores in 3D."),
   note("2M learners", "Small details, at scale", "Some of my work reaches about 2 million users, so a single confusing button is never a small thing."),
   note("Sketch first", "Messy paper before neat pixels", "Every project starts on paper. Rough boxes and arrows, long before anything looks good."),
-  upNext(),
   note("Prototype early", "Often in code, often with AI", "I build working prototypes early, sometimes in code and with AI, so we argue about something real."),
   note("Watch, then fix", "Users show where they hesitate", "I put work in front of real people and watch where they slow down. That pause is where the design work is."),
   note("Close to engineers", "What ships is what we designed", "I sit close to the engineers through the build, so nothing gets lost between the design file and the product."),

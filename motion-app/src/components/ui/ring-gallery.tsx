@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MODEL_URL, RING_CARDS, placeholderColors } from "@/components/ui/ring-gallery-data";
 import { WORK } from "@/App";
 import { slugOf } from "@/lib/slug";
+import { storyFor } from "@/data/case-studies";
 import { getLenis } from "@/lib/lenis";
 import SkyDescent from "@/components/ui/sky-descent";
 import type { HoverInfo, SceneController } from "@/components/ui/ring-gallery-scene";
@@ -41,7 +42,7 @@ function projectInfo(title: string, href?: string) {
   };
   add("Year", p.year);
   add("Client", p.client);
-  p.caseStudy?.meta.forEach((m) => add(m.label === "My role" ? "Role" : m.label, m.value));
+  storyFor(slugOf(p.title), p).hero.meta?.forEach((m) => add(m.label === "My role" ? "Role" : m.label, m.value));
   add("Role", p.services?.replace(/\s*\|\s*/g, " · "));
   const about = p.context ? firstSentences(p.context) : "";
   return {
