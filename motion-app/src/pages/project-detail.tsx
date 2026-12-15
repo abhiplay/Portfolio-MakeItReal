@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { WORK, type WorkItem } from "@/App";
@@ -6,6 +6,7 @@ import { COPY_NAME, COVER_NAME, isMorphDestination, markHeroLanded, openWithMorp
 import { slugOf } from "@/lib/slug";
 import { storyFor } from "@/data/case-studies";
 import { CONTAINER, PAGE_BG, PillLink, Reveal, StoryClosing, StorySections, type Story } from "@/components/ui/case-study-layout";
+import { DriftImage, RevealItem, SplitHeading } from "@/components/ui/case-study-motion";
 import "@/components/ui/cover-transition.css";
 
 /* ---------------- /work/:slug ----------------
@@ -24,7 +25,7 @@ export const CoverPlaceholder = ({ title, light = false }: { title: string; ligh
       light ? "bg-[#E8E8E4]" : "border border-white/10 bg-[linear-gradient(145deg,#1a1a1a,#0b0b0b)]"
     }`}
   >
-    <span className="text-[12px] uppercase tracking-[0.2em] text-neutral-500">Cover coming soon</span>
+    <span className="text-[13px] text-neutral-500">Cover coming soon</span>
   </div>
 );
 
@@ -41,7 +42,7 @@ function Hero({ p, story }: { p: WorkItem; story: Story }) {
           {p.title} <span aria-hidden>·</span> {p.tag}
         </p>
         <h1
-          className={`hero-rise hero-rise-2 mt-4 font-semibold tracking-[-0.035em] text-[#111] ${
+          className={`hero-rise hero-rise-2 mt-4 font-medium tracking-[-0.03em] text-[#111] ${
             // a long headline (built from a project summary) steps down a size to stay near two lines
             headline.length > 70
               ? "max-w-[1000px] text-[clamp(30px,3.6vw,46px)] leading-[1.12]"
@@ -60,14 +61,14 @@ function Hero({ p, story }: { p: WorkItem; story: Story }) {
         )}
       </div>
 
-      <div className="hero-rise hero-rise-4 mt-12 rounded-[24px] bg-[#F1F1EE] p-3 md:mt-16 md:p-5">
+      <div className="hero-rise hero-rise-4 mt-12 rounded-[24px] bg-[#F1F1EE] p-4 md:mt-16">
         <div
           data-project-cover=""
-          className="hero-cover aspect-[16/10] overflow-hidden rounded-[14px] md:aspect-[16/9]"
+          className="hero-cover aspect-[16/10] overflow-hidden rounded-[8px] md:aspect-[16/9]"
           style={morph ? { viewTransitionName: COVER_NAME } : undefined}
         >
           {p.img ? (
-            <img src={p.img} alt={p.title} className="h-full w-full object-cover" />
+            <DriftImage src={p.img} alt={p.title} className="h-full w-full object-cover" />
           ) : (
             <CoverPlaceholder title={p.title} light />
           )}
@@ -75,7 +76,7 @@ function Hero({ p, story }: { p: WorkItem; story: Story }) {
       </div>
 
       {meta && meta.length > 0 && (
-        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-neutral-200 pt-8 md:grid-cols-4">
+        <dl className="hero-rise hero-rise-5 mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-neutral-200 pt-8 md:grid-cols-4">
           {meta.map((m) => (
             <div key={m.label}>
               <dt className="text-[13px] text-neutral-500">{m.label}</dt>
@@ -93,6 +94,21 @@ function Hero({ p, story }: { p: WorkItem; story: Story }) {
 function MoreWorksCarousel({ items }: { items: WorkItem[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const [ends, setEnds] = useState({ start: true, end: false });
+
+  // Dim an arrow when the row cannot scroll further that way.
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const update = () => setEnds({ start: el.scrollLeft <= 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   const step = (dir: 1 | -1) => {
     const el = trackRef.current;
@@ -104,24 +120,26 @@ function MoreWorksCarousel({ items }: { items: WorkItem[] }) {
   };
 
   const arrowClass =
-    "flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 text-[#111] transition-colors hover:border-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]";
+    "flex h-10 w-10 items-center justify-center rounded-[10px] border border-neutral-300 text-[#111] transition-[border-color,opacity,transform] duration-150 hover:border-neutral-500 active:scale-95 disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]";
 
   return (
     <>
-      <div className="mb-10 flex items-end justify-between gap-6">
+      <Reveal className="mb-10 flex items-end justify-between gap-6">
         <div>
-          <p className="text-[13px] font-medium text-neutral-500">More work</p>
-          <h2 className="mt-3 text-[clamp(30px,3.4vw,44px)] font-semibold leading-[1.1] tracking-[-0.025em] text-[#111]">Other projects</h2>
+          <RevealItem as="p" className="text-[13px] text-neutral-500">
+            More work
+          </RevealItem>
+          <SplitHeading text="Other projects" className="mt-3 text-[clamp(30px,3.4vw,44px)] font-medium leading-[1.1] tracking-[-0.02em] text-[#111]" />
         </div>
         <div className="flex gap-2">
-          <button type="button" aria-label="Previous project" onClick={() => step(-1)} className={arrowClass}>
+          <button type="button" aria-label="Previous project" onClick={() => step(-1)} disabled={ends.start} className={arrowClass}>
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <button type="button" aria-label="Next project" onClick={() => step(1)} className={arrowClass}>
+          <button type="button" aria-label="Next project" onClick={() => step(1)} disabled={ends.end} className={arrowClass}>
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
-      </div>
+      </Reveal>
 
       <div ref={trackRef} className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((m) => (
@@ -129,25 +147,30 @@ function MoreWorksCarousel({ items }: { items: WorkItem[] }) {
             key={m.title}
             to={`/work/${slugOf(m.title)}`}
             onClick={(e) => openWithMorph(e, slugOf(m.title), navigate)}
-            className="group block w-[calc((100%-1.5rem)/1.5)] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]"
+            className="group block rounded-[20px] transition-transform duration-150 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111] w-[calc((100%-1.5rem)/1.5)] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-3rem)/3)]"
           >
-            <div className="rounded-[20px] bg-[#F1F1EE] p-3">
-              <div data-project-cover="" className="aspect-[4/3] overflow-hidden rounded-[12px]">
+            <div className="rounded-[20px] bg-[#F1F1EE] p-3 transition-colors duration-150 group-hover:bg-[#EAEAE6]">
+              <div data-project-cover="" className="aspect-[4/3] overflow-hidden rounded-[8px]">
                 {m.img ? (
                   <img
                     src={m.img}
                     alt={m.title}
                     loading="lazy"
-                    className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]${m.title === "Metadrob" ? " object-[70%_50%]" : ""}`}
+                    className={`h-full w-full object-cover${m.title === "Metadrob" ? " object-[70%_50%]" : ""}`}
                   />
                 ) : (
                   <CoverPlaceholder title={m.title} light />
                 )}
               </div>
             </div>
-            <p className="mt-4 text-[15px] leading-[1.5] text-neutral-600">
-              <span className="font-semibold text-[#111]">{m.title}.</span> {m.tag}
+            <p className="mt-4 flex items-center gap-1.5 text-[15px] font-medium leading-[1.4] text-[#111]">
+              {m.title}
+              <ArrowUpRight
+                className="h-4 w-4 -translate-x-1 translate-y-0.5 text-neutral-500 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+                aria-hidden
+              />
             </p>
+            <p className="mt-1 text-[15px] leading-[1.5] text-neutral-600">{m.tag}</p>
           </Link>
         ))}
       </div>
@@ -184,23 +207,19 @@ export function ProjectDetail() {
       <StorySections sections={story.sections} />
       {story.closing && <StoryClosing closing={story.closing} />}
 
-      <section className={`${CONTAINER} py-20 md:py-32`}>
+      <section className={`${CONTAINER} py-10 md:py-14`}>
         <MoreWorksCarousel items={more} />
       </section>
 
-      <section className={`${CONTAINER} pb-28 pt-8 text-center md:pb-40`}>
+      <section className={`${CONTAINER} pb-24 pt-10 text-center md:pb-32 md:pt-14`}>
         <Reveal>
-          <h2 className="text-[clamp(32px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#111]">
-            Have a messy problem
-            <br />
-            to solve?
-          </h2>
+          <SplitHeading text="Have a messy problem to solve?" className="mx-auto max-w-[620px] text-[clamp(32px,4vw,52px)] font-medium leading-[1.08] tracking-[-0.03em] text-[#111]" />
           <a
             href="mailto:abhinesh.productdesign@gmail.com"
-            className="mt-8 inline-flex items-center gap-1.5 rounded-full bg-[#111] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
+            className="group mt-8 inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-[#111] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-neutral-700 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
           >
             Let&apos;s talk
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </a>
         </Reveal>
       </section>
