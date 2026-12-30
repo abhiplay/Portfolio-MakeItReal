@@ -411,7 +411,7 @@ const STORIES: Record<string, Story> = {
         label: "Outcome",
         heading: "One experience across web and Android.",
         text: "The web and Android apps now share one consistent design.",
-        chips: ["~2M+ users (mentioned)", "Students across India", "Holistic education", "Built for Sri Aurobindo Society"],
+        chips: ["~2M+ users", "Students across India", "Holistic education", "Built for Sri Aurobindo Society"],
         image: P + "auroscholar-dashboard.webp",
         imageAlt: "AuroScholar on a laptop and phone",
       },
