@@ -16,7 +16,9 @@ export function BackToTop() {
       raf = 0;
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setVisible(y > window.innerHeight * 0.9);
+      // a full-screen walk has its own controls along the bottom, so stay out of its way
+      const walk = document.querySelector("[data-header-clear]")?.getBoundingClientRect();
+      setVisible(y > window.innerHeight * 0.9 && !(walk && walk.bottom > window.innerHeight * 0.9));
       if (ringRef.current) ringRef.current.style.strokeDashoffset = String(C * (1 - (max > 0 ? Math.min(1, y / max) : 0)));
     };
     const onScroll = () => {

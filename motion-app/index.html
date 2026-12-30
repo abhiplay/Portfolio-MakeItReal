@@ -10,12 +10,33 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Hanken+Grotesk:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Start fetching the Lab section's Rive file with the page, so it is ready before the section is reached. -->
-    <!-- the loading screen's cat: fetched first, so it is ready the moment the loader shows -->
-    <link rel="preload" href="/art/cat-sprite.webp" as="image" type="image/webp" fetchpriority="high" />
-    <link rel="preload" href="/rive/look.riv" as="fetch" type="application/octet-stream" crossorigin />
-    <!-- The Rive runtime, served from the site instead of the unpkg CDN, so it starts with the page. -->
-    <link rel="preload" href="/rive/rive.wasm" as="fetch" type="application/wasm" crossorigin />
+    <!-- Start fetching what the first screen needs, ahead of the app itself.
+         The Metadrob page: its opening picture. Any other page: the loading screen's cat, so it is ready the moment
+         the loader shows, then the Lab section's Rive file and the Rive runtime (served from the site, not the unpkg CDN). -->
+    <script>
+      (function () {
+        var metadrob = /^\/work\/metadrob\/?$/.test(location.pathname);
+        if (metadrob) document.documentElement.classList.add("cl-skip", "at-metadrob");
+        function preload(href, as, type, high) {
+          var l = document.createElement("link");
+          l.rel = "preload"; l.href = href; l.as = as; l.type = type;
+          if (high) l.fetchPriority = "high";
+          if (as === "fetch") l.crossOrigin = "anonymous";
+          document.head.appendChild(l);
+        }
+        if (metadrob) {
+          var still = "/projects/metadrob/walk/still-0";
+          var tall = matchMedia("(max-aspect-ratio: 9/10)").matches;
+          var src = still + (tall ? "-tall.webp" : ".webp");
+          preload(src, "image", "image/webp", true);
+          window.__still = src;
+          return;
+        }
+        preload("/art/cat-sprite.webp", "image", "image/webp", true);
+        preload("/rive/look.riv", "fetch", "application/octet-stream");
+        preload("/rive/rive.wasm", "fetch", "application/wasm");
+      })();
+    </script>
     <title>Abhinesh — Product Designer</title>
     <!-- Cat loader: a cream screen from the first paint, until React's loader takes over. Skipped once seen this session. -->
     <script>
@@ -25,11 +46,19 @@
       #boot { position: fixed; inset: 0; z-index: 300; background: #FEF7EE; display: grid; place-items: center; }
       #boot i { width: 22px; height: 22px; border-radius: 50%; background: #E0484E; animation: boot-pulse 1s ease-in-out infinite alternate; }
       .cl-skip #boot { display: none; }
+      /* The Metadrob page opens on its first picture, in the place where the page will draw it. */
+      .at-metadrob #boot { display: block; background: #F6F0E6; }
+      .at-metadrob #boot i { display: none; }
+      #boot img { display: none; }
+      .at-metadrob #boot img { display: block; width: 100%; height: 100vh; height: 100svh; object-fit: cover; }
       @keyframes boot-pulse { from { transform: scale(0.8); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
     </style>
   </head>
   <body>
     <div id="boot" aria-hidden="true"><i></i></div>
+    <script>
+      if (window.__still) { var pic = new Image(); pic.alt = ""; pic.src = window.__still; document.getElementById("boot").appendChild(pic); }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

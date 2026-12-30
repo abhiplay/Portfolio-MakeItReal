@@ -7,6 +7,7 @@ import { slugOf } from "@/lib/slug";
 import { storyFor } from "@/data/case-studies";
 import { CONTAINER, PAGE_BG, PillLink, Reveal, StoryClosing, StorySections, type Story } from "@/components/ui/case-study-layout";
 import { DriftImage, RevealItem, SplitHeading } from "@/components/ui/case-study-motion";
+import { MetadrobPage, WRAP } from "@/components/metadrob/metadrob-page";
 import "@/components/ui/cover-transition.css";
 
 /* ---------------- /work/:slug ----------------
@@ -178,6 +179,30 @@ function MoreWorksCarousel({ items }: { items: WorkItem[] }) {
   );
 }
 
+/* Every project page ends the same way: the other projects, then a way to get in touch. */
+function Ending({ items, wrap = CONTAINER }: { items: WorkItem[]; wrap?: string }) {
+  return (
+    <>
+      <section className={`${wrap} py-10 md:py-14`}>
+        <MoreWorksCarousel items={items} />
+      </section>
+
+      <section className={`${wrap} pb-24 pt-10 text-center md:pb-32 md:pt-14`}>
+        <Reveal>
+          <SplitHeading text="Have a messy problem to solve?" className="mx-auto max-w-[620px] text-[clamp(32px,4vw,52px)] font-medium leading-[1.08] tracking-[-0.03em] text-[#111]" />
+          <a
+            href="mailto:abhinesh.productdesign@gmail.com"
+            className="group mt-8 inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-[#111] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-neutral-700 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
+          >
+            Let&apos;s talk
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+          </a>
+        </Reveal>
+      </section>
+    </>
+  );
+}
+
 export function ProjectDetail() {
   const { slug } = useParams();
   // The page a card morph is taking the reader to reports that its hero is on screen.
@@ -201,28 +226,22 @@ export function ProjectDetail() {
   const story = storyFor(slugOf(p.title), p);
   const more = WORK.filter((_, i) => i !== index);
 
+  // Metadrob has its own page: a walk through a 3D shop in three rooms, then the story.
+  if (slug === "metadrob") {
+    return (
+      <MetadrobPage story={story} name={p.title} morph={isMorphDestination(slug)}>
+        <Ending items={more} wrap={WRAP} />
+      </MetadrobPage>
+    );
+  }
+
   return (
     <main className="text-[#111]" style={{ backgroundColor: PAGE_BG }}>
       <Hero p={p} story={story} />
       <StorySections sections={story.sections} />
       {story.closing && <StoryClosing closing={story.closing} />}
 
-      <section className={`${CONTAINER} py-10 md:py-14`}>
-        <MoreWorksCarousel items={more} />
-      </section>
-
-      <section className={`${CONTAINER} pb-24 pt-10 text-center md:pb-32 md:pt-14`}>
-        <Reveal>
-          <SplitHeading text="Have a messy problem to solve?" className="mx-auto max-w-[620px] text-[clamp(32px,4vw,52px)] font-medium leading-[1.08] tracking-[-0.03em] text-[#111]" />
-          <a
-            href="mailto:abhinesh.productdesign@gmail.com"
-            className="group mt-8 inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-[#111] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-neutral-700 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
-          >
-            Let&apos;s talk
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-          </a>
-        </Reveal>
-      </section>
+      <Ending items={more} />
     </main>
   );
 }

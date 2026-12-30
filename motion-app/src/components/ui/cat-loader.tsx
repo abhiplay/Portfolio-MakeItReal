@@ -22,8 +22,12 @@ const seenThisSession = () => {
   }
 };
 
+/* Someone who lands on the Metadrob page sees it straight away: it has its own opening picture, and needs none
+   of the home page files this loader waits for. index.html makes the same check. */
+const landedOnMetadrob = () => /^\/work\/metadrob\/?$/.test(window.location.pathname);
+
 /* --- "is the loader out of the way?" store, so the hero can hold its build-in --- */
-let loaderDone = typeof window === "undefined" || seenThisSession();
+let loaderDone = typeof window === "undefined" || seenThisSession() || landedOnMetadrob();
 const listeners = new Set<() => void>();
 const markDone = () => {
   if (loaderDone) return;
