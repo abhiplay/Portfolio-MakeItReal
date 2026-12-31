@@ -6,7 +6,7 @@
 const HOLD = 0.45;
 
 /** `q` is how far the page has been scrolled along the walk, `p` the moment in walk-timeline.ts. Both 0 to 1. */
-type Stretch = { q: [number, number]; p: [number, number]; seconds?: number };
+export type Stretch = { q: [number, number]; p: [number, number]; seconds?: number };
 const STRETCHES: Stretch[] = [
   { q: [0, 0.11], p: [0, 0.112] },
   { q: [0.11, 0.3], p: [0.112, 0.4], seconds: 11.6 },
@@ -15,12 +15,11 @@ const STRETCHES: Stretch[] = [
   { q: [0.66, 1], p: [0.62, 1] },
 ];
 
-const stretchAt = (q: number) => Math.max(0, STRETCHES.findIndex((s) => q <= s.q[1]));
 const along = (v: number, a: [number, number], b: [number, number]) => b[0] + ((v - a[0]) / (a[1] - a[0])) * (b[1] - b[0]);
 
 /** Where to scroll to for a moment. For one that plays by itself: just after its start. */
-export function scrollFor(p: number): number {
-  const s = STRETCHES.find((x) => p <= x.p[1]) ?? STRETCHES[STRETCHES.length - 1];
+export function scrollFor(p: number, stretches = STRETCHES): number {
+  const s = stretches.find((x) => p <= x.p[1]) ?? stretches[stretches.length - 1];
   return s.seconds ? s.q[0] + (s.q[1] - s.q[0]) * 0.3 : along(p, s.p, s.q);
 }
 
@@ -34,11 +33,12 @@ export interface Moment {
   back: boolean;
 }
 
-export function createStory(q: number) {
+export function createStory(q: number, stretches = STRETCHES) {
+  const stretchAt = (v: number) => Math.max(0, stretches.findIndex((s) => v <= s.q[1]));
   let at = stretchAt(q);
   // for each room that plays by itself: where the way on starts, which is where the visitor was when it finished
-  let from = STRETCHES.map((s) => s.q[1]);
-  let story = STRETCHES[at].seconds ? STRETCHES[at].p[0] : 0;
+  let from = stretches.map((s) => s.q[1]);
+  let story = stretches[at].seconds ? stretches[at].p[0] : 0;
   // what is left of a jump, so skipping a room is quick but never a cut
   let slack = 0;
   let last = -1;
@@ -53,18 +53,18 @@ export function createStory(q: number) {
   let rested = -1;
   let hold = 0;
 
-  const plays = (i: number) => !!STRETCHES[i].seconds;
-  const finished = (i: number) => plays(i) && story >= STRETCHES[i].p[1];
+  const plays = (i: number) => !!stretches[i].seconds;
+  const finished = (i: number) => plays(i) && story >= stretches[i].p[1];
   const goal = () => {
-    const s = STRETCHES[at];
+    const s = stretches[at];
     if (!plays(at)) return along(q, [at ? from[at - 1] : 0, s.q[1]], s.p);
     if (!finished(at)) return Math.max(s.p[0], story);
-    const next = STRETCHES[at + 1];
+    const next = stretches[at + 1];
     return q <= from[at] ? along(q, [s.q[0], from[at]], s.p) : along(q, [from[at], next.q[1]], next.p);
   };
   const resetTo = (p: number) => {
     story = p;
-    from = STRETCHES.map((s, i) => (finished(i) ? from[i] : s.q[1]));
+    from = stretches.map((s, i) => (finished(i) ? from[i] : s.q[1]));
     slack = 0;
   };
   story = Math.max(story, goal());
@@ -80,17 +80,17 @@ export function createStory(q: number) {
       }
       const next = stretchAt(q);
       // finished rooms simply follow the scroll, one that is not finished makes a jump
-      const jump = next !== at && STRETCHES.some((_, i) => plays(i) && !finished(i) && i >= Math.min(at, next) && i <= Math.max(at, next));
+      const jump = next !== at && stretches.some((_, i) => plays(i) && !finished(i) && i >= Math.min(at, next) && i <= Math.max(at, next));
       at = next;
       // a room that is well behind us gets its full length back, for an even walk through it
-      from = from.map((v, i) => (at > i + 1 ? STRETCHES[i].q[1] : v));
+      from = from.map((v, i) => (at > i + 1 ? stretches[i].q[1] : v));
       if (jump || Math.abs(goal() - before) > 0.03) slack += before - goal();
     },
     /** Asks for a chapter. If it has played already, it plays again on arrival. */
     restart(p: number) {
-      aim = scrollFor(p);
+      aim = scrollFor(p, stretches);
       const i = stretchAt(aim);
-      again = plays(i) && (finished(i) || (i === at && story > STRETCHES[i].p[0])) ? i : -1;
+      again = plays(i) && (finished(i) || (i === at && story > stretches[i].p[0])) ? i : -1;
     },
     /** The visitor scrolls by hand again. */
     release() {
@@ -106,12 +106,12 @@ export function createStory(q: number) {
         back = false;
         turn = q;
       }
-      if (at === again && Math.abs(q - scrollFor(STRETCHES[at].p[1])) < 0.004) {
+      if (at === again && Math.abs(q - scrollFor(stretches[at].p[1], stretches)) < 0.004) {
         again = -1;
         cut = true;
-        resetTo(STRETCHES[at].p[0]);
+        resetTo(stretches[at].p[0]);
       }
-      STRETCHES.forEach(({ q: [start], p: [a, b], seconds }, i) => {
+      stretches.forEach(({ q: [start], p: [a, b], seconds }, i) => {
         if (!seconds || finished(i)) return;
         if (i === at && Math.abs(slack) < 0.004) {
           story = Math.min(b, Math.max(a, story) + (dt / seconds) * (b - a));

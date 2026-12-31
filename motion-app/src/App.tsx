@@ -41,6 +41,8 @@ export interface WorkItem {
   heroImg?: string;
   /** Metadrob-page hero background, the clean store scene. Falls back to heroImg. */
   heroScreen?: string;
+  /** Keep the top of the cover when a wide frame crops it. */
+  imgTop?: boolean;
   /** Keep off the home page's Selected Works grid; the project stays on /allprojects. */
   hideFromHome?: boolean;
   /** Show on the home Selected Works grid even without a cover image (shows a placeholder). */
@@ -154,7 +156,8 @@ export const WORK: WorkItem[] = [
     summary: "One place for teachers and specialists to keep every student's notes, assessments and sessions in sync.",
     tag: "EdTech · Special education · Admin SaaS",
     question: "Role-based platform concept for a Centre of Excellence.",
-    img: "/projects/mothers-grace-plate.webp",
+    img: "/projects/mothers-grace-cover.webp",
+    imgTop: true,
     showOnHome: true,
     context: "A platform for student and specialist operations: intake, parent details, plans, specialist assignment, scheduling, assessments, session logs and admin oversight.",
     outcome: "Connected interfaces for managing student operations across roles.",

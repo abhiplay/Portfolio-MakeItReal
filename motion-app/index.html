@@ -11,8 +11,8 @@
       rel="stylesheet"
     />
     <!-- Start fetching what the first screen needs, ahead of the app itself.
-         The Metadrob page: its opening picture. Any other page: the loading screen's cat, so it is ready the moment
-         the loader shows, then the Lab section's Rive file and the Rive runtime (served from the site, not the unpkg CDN). -->
+         The Metadrob page: its opening picture, then the loading screen's cat. Any other page: the cat, so it is ready
+         the moment the loader shows. The home page: also the Lab section's Rive file and the Rive runtime (served from the site, not the unpkg CDN). -->
     <script>
       (function () {
         var metadrob = /^\/work\/metadrob\/?$/.test(location.pathname);
@@ -30,9 +30,11 @@
           var src = still + (tall ? "-tall.webp" : ".webp");
           preload(src, "image", "image/webp", true);
           window.__still = src;
+          preload("/art/cat-sprite.webp", "image", "image/webp");
           return;
         }
         preload("/art/cat-sprite.webp", "image", "image/webp", true);
+        if (location.pathname !== "/") return;
         preload("/rive/look.riv", "fetch", "application/octet-stream");
         preload("/rive/rive.wasm", "fetch", "application/wasm");
       })();

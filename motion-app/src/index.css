@@ -466,6 +466,9 @@ body::-webkit-scrollbar,
 /* ---------- Cat loader (first visit per session) ---------- */
 .cat-loader { transition: opacity 0.35s ease; }
 .cat-loader[data-phase="fade"] { opacity: 0; pointer-events: none; }
+/* coming in over a page that is already there */
+.cl-late { animation: cl-come-in 0.3s ease; }
+@keyframes cl-come-in { from { opacity: 0; } }
 .cl-track { position: relative; width: min(640px, 88vw); height: 120px; }
 .cl-thread {
   position: absolute; left: 170px; bottom: 2px; height: 3px; border-radius: 3px;

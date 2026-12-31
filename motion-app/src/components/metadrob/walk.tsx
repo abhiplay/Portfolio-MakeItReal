@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { watchBack } from "@/lib/glide-back";
 import { getLenis } from "@/lib/lenis";
+import { holdPage } from "@/lib/page-load";
 import { COPY_NAME, COVER_NAME } from "@/lib/project-morph";
 import { CHAPTERS, chapterAt, copyOpacity, smooth } from "./walk-timeline";
 import { WalkDemo, type WalkDemoHandle } from "./walk-demo";
@@ -20,8 +22,6 @@ const LINE = "mt-3 max-w-[36ch] text-[16px] leading-[1.55] text-[#4A3C31] md:tex
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3C31]";
 // Text over the shops always sits on its own cream card, so it reads the same whatever is behind it.
 const CARD = "rounded-[20px] bg-[#FBF7F0] p-6 shadow-[0_18px_50px_-24px_rgba(42,32,25,0.45)] md:p-8";
-/** This much scrolling up, in pixels, takes the visitor all the way back to the bag. */
-const BACK_AFTER = 180;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 interface Props {
@@ -72,6 +72,7 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
     if (!track || !canvas) return;
     let gone = false;
     let onScreen = true;
+    const release = holdPage();
     let scene: WalkScene | null = null;
 
     const show = (el: HTMLElement | null, o: number) => {
@@ -120,66 +121,11 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
     };
     apply(story.now());
     gsap.ticker.add(tick);
-    // scrolling up inside the walk goes straight back to the bag; scrolling down stops that
-    let up = 0;
-    let gliding = false;
-    let finger = 0;
-    let lifted = 0;
-    const inside = () => {
-      const { top, bottom } = track.getBoundingClientRect();
-      return top < -8 && bottom >= window.innerHeight - 8;
-    };
-    const glideBack = () => {
-      const lenis = getLenis();
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      const far = (window.scrollY - top) / (track.offsetHeight - window.innerHeight);
-      up = 0;
-      if (!lenis) return;
-      gliding = true;
-      lenis.scrollTo(top, { duration: 1.3 + 2.4 * far, easing: (t) => (1 - Math.cos(Math.PI * t)) / 2, onComplete: () => (gliding = false) });
-    };
-    const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey) return;
-      if (gliding && e.deltaY <= 0) {
-        // already on the way: more scrolling up must not interrupt it
-        e.preventDefault();
-        e.stopPropagation();
-        return;
-      }
-      gliding = false;
-      story.release();
-      up = e.deltaY < 0 && inside() ? up - e.deltaY * (e.deltaMode === 1 ? 33 : 1) : 0;
-      if (up < BACK_AFTER) return;
-      e.preventDefault();
-      e.stopPropagation();
-      glideBack();
-    };
-    const onTouchStart = (e: TouchEvent) => {
-      clearTimeout(lifted);
-      gliding = false;
-      up = 0;
-      finger = e.touches[0].clientY;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      story.release();
-      const y = e.touches[0].clientY;
-      up = y >= finger ? up + y - finger : 0;
-      finger = y;
-    };
-    const onTouchEnd = () => {
-      if (up <= BACK_AFTER / 2 || !inside()) return;
-      // Lenis stops its own movement on the same event, so start after it
-      clearTimeout(lifted);
-      lifted = window.setTimeout(glideBack, 40);
-    };
-    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: true });
-    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    const unwatch = watchBack(track, () => story.release());
 
     const lite = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
     import("./walk-scene")
-      .then(({ createWalkScene }) => createWalkScene({ canvas, lite, tray: (i) => demoRef.current?.tray(i) ?? null, onFrame: (v) => demoRef.current?.update(v), cancelled: () => gone, onReady: () => !gone && setReady(true) }))
+      .then(({ createWalkScene }) => createWalkScene({ canvas, lite, tray: (i) => demoRef.current?.tray(i) ?? null, onFrame: (v) => demoRef.current?.update(v), cancelled: () => gone, onReady: () => (release(), !gone && setReady(true)) }))
       .then((s) => {
         if (!s) return;
         if (gone) return s.dispose();
@@ -203,15 +149,12 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
 
     return () => {
       gone = true;
+      release();
       canvas.removeEventListener("webglcontextlost", lost);
       io.disconnect();
       ro.disconnect();
       gsap.ticker.remove(tick);
-      clearTimeout(lifted);
-      window.removeEventListener("wheel", onWheel, { capture: true });
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("touchend", onTouchEnd);
+      unwatch();
       st.kill();
       scene?.dispose();
     };

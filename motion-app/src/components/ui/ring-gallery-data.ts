@@ -10,6 +10,8 @@ export interface RingCard {
   line: string;
   /** Image path under /public. Without it the card shows a name card. */
   img?: string;
+  /** Keep the top of the image when the card crops it. */
+  imgTop?: boolean;
   /** Where "Open project" goes. Without it the viewer shows no link. */
   href?: string;
   /** Small print at the bottom of a name card. */
@@ -41,7 +43,7 @@ const PROJECTS: RingCard[] = [
   card("Metadrob", "Enterprise SaaS · 3D commerce", "/projects/metadrob-cover.webp"),
   card("CBL CBA", "EdTech · Workflow design · Education", "/projects/cbl-cba/cover.webp"),
   card("Auroscholar", "EdTech · Learning platform", "/projects/auroscholar-hero.webp"),
-  card("Mother's Grace", "EdTech · Special education · Admin SaaS", "/projects/mothers-grace-plate.webp"),
+  { ...card("Mother's Grace", "EdTech · Special education · Admin SaaS", "/projects/mothers-grace-cover.webp"), imgTop: true },
   card("Exploring Protopie", "Product design", "/projects/exploring-protopie.png"),
   card("FlowAI", "AI product design · Concept/MVP"),
   card("Project Inclusion", "Inclusive education · EdTech"),

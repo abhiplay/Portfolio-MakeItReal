@@ -7,7 +7,9 @@ import { slugOf } from "@/lib/slug";
 import { storyFor } from "@/data/case-studies";
 import { CONTAINER, PAGE_BG, PillLink, Reveal, StoryClosing, StorySections, type Story } from "@/components/ui/case-study-layout";
 import { DriftImage, RevealItem, SplitHeading } from "@/components/ui/case-study-motion";
+import { CblCbaPage } from "@/components/cbl-cba/cbl-cba-page";
 import { MetadrobPage, WRAP } from "@/components/metadrob/metadrob-page";
+import { MothersGracePage } from "@/components/mothers-grace/mothers-grace-page";
 import "@/components/ui/cover-transition.css";
 
 /* ---------------- /work/:slug ----------------
@@ -69,7 +71,7 @@ function Hero({ p, story }: { p: WorkItem; story: Story }) {
           style={morph ? { viewTransitionName: COVER_NAME } : undefined}
         >
           {p.img ? (
-            <DriftImage src={p.img} alt={p.title} className="h-full w-full object-cover" />
+            <DriftImage src={p.img} alt={p.title} className={`h-full w-full object-cover${p.imgTop ? " object-top" : ""}`} />
           ) : (
             <CoverPlaceholder title={p.title} light />
           )}
@@ -232,6 +234,24 @@ export function ProjectDetail() {
       <MetadrobPage story={story} name={p.title} morph={isMorphDestination(slug)}>
         <Ending items={more} wrap={WRAP} button="rounded-full bg-[#2A2019] hover:bg-[#46372C]" />
       </MetadrobPage>
+    );
+  }
+
+  // Mother's Grace too: a room full of paper that becomes the app.
+  if (slug === "mothers-grace") {
+    return (
+      <MothersGracePage story={story} name={p.title} morph={isMorphDestination(slug)}>
+        <Ending items={more} wrap={WRAP} button="rounded-full bg-[#3A1D14] hover:bg-[#5E3A2C]" />
+      </MothersGracePage>
+    );
+  }
+
+  // And CBL CBA: one lesson plan on its way to a library for every teacher.
+  if (slug === "cbl-cba") {
+    return (
+      <CblCbaPage story={story} name={p.title} morph={isMorphDestination(slug)}>
+        <Ending items={more} wrap={WRAP} button="rounded-full bg-[#33281F] hover:bg-[#5F4F42]" />
+      </CblCbaPage>
     );
   }
 

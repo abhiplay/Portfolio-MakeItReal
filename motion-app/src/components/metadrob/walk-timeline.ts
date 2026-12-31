@@ -28,7 +28,7 @@ export const CHAPTERS: Chapter[] = [
 /** The opening headline is gone by this point. */
 export const OPENING_END = 0.075;
 
-type Key = { p: number; pos: [number, number, number]; look: [number, number, number] };
+export type Key = { p: number; pos: [number, number, number]; look: [number, number, number] };
 
 // Always backwards: each room stays in view through the door of the next one.
 const KEYS: Key[] = [
@@ -52,11 +52,11 @@ export const smooth = (a: number, b: number, v: number) => {
 };
 
 /** Monotone cubic through the keys, so the camera never overshoots or turns back between them. */
-function curve(p: number, pick: (k: Key) => number) {
-  const n = KEYS.length;
+function curve(keys: Key[], p: number, pick: (k: Key) => number) {
+  const n = keys.length;
   let i = 0;
-  while (i < n - 2 && p > KEYS[i + 1].p) i++;
-  const slope = (a: number) => (pick(KEYS[a + 1]) - pick(KEYS[a])) / (KEYS[a + 1].p - KEYS[a].p);
+  while (i < n - 2 && p > keys[i + 1].p) i++;
+  const slope = (a: number) => (pick(keys[a + 1]) - pick(keys[a])) / (keys[a + 1].p - keys[a].p);
   const tangent = (a: number) => {
     if (a === 0) return slope(0);
     if (a === n - 1) return slope(n - 2) * 0.4;
@@ -64,15 +64,15 @@ function curve(p: number, pick: (k: Key) => number) {
     const s1 = slope(a);
     return s0 * s1 <= 0 ? 0 : (2 * s0 * s1) / (s0 + s1);
   };
-  const h = KEYS[i + 1].p - KEYS[i].p;
-  const t = clamp((p - KEYS[i].p) / h);
+  const h = keys[i + 1].p - keys[i].p;
+  const t = clamp((p - keys[i].p) / h);
   const t2 = t * t;
   const t3 = t2 * t;
-  return (2 * t3 - 3 * t2 + 1) * pick(KEYS[i]) + (t3 - 2 * t2 + t) * h * tangent(i) + (3 * t2 - 2 * t3) * pick(KEYS[i + 1]) + (t3 - t2) * h * tangent(i + 1);
+  return (2 * t3 - 3 * t2 + 1) * pick(keys[i]) + (t3 - 2 * t2 + t) * h * tangent(i) + (3 * t2 - 2 * t3) * pick(keys[i + 1]) + (t3 - t2) * h * tangent(i + 1);
 }
 
-export function cameraAt(p: number) {
-  const at = (key: "pos" | "look") => [0, 1, 2].map((a) => curve(clamp(p), (k) => k[key][a])) as [number, number, number];
+export function cameraAt(p: number, keys = KEYS) {
+  const at = (key: "pos" | "look") => [0, 1, 2].map((a) => curve(keys, clamp(p), (k) => k[key][a])) as [number, number, number];
   return { pos: at("pos"), look: at("look") };
 }
 

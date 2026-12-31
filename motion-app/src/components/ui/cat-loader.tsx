@@ -1,16 +1,23 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLocation } from "react-router";
 import { FONT_HREF, IMG_BASE } from "@/components/ui/cloud-ledge-hero";
 import { MODEL_URL, RING_CARDS } from "@/components/ui/ring-gallery-data";
 import { TOPICS } from "@/components/ui/lab";
 import { getLenis } from "@/lib/lenis";
+import { stillLoading } from "@/lib/page-load";
 import { fetchOnce } from "@/lib/preload";
 
-/* First visit per browser session: an orange tabby chases a ball of yarn while the
-   site's heavy parts load behind it. The unwound thread is the progress line. */
+/* An orange tabby chases a ball of yarn while a page loads behind it. The unwound thread
+   is the progress line. The first page of a browser session opens with it; after that it
+   comes back on any page that is still not ready after a moment, and never on a fast one. */
 
 const SEEN_KEY = "cat-loader-seen";
 const MIN_MS = 600; // never flash
+const LATE_MIN_MS = 1100; // when the cat comes in over a page, it stays long enough to be seen
+const GRACE_MS = 500; // a page that is ready sooner than this never shows the cat
+const LOOK_MS = 80;
 const MAX_MS = 15000; // never hold the site hostage, even on a slow line (the avatar alone is ~2 MB)
+const PAGE_MAX_MS = 8000; // other pages open sooner: their pictures and words are there while a 3D scene is still being made ready
 const POUNCE_MS = 450; // the fade starts mid-pounce; the pounce finishes as it fades
 const FADE_MS = 350; // matches the .cat-loader opacity transition
 
@@ -22,8 +29,8 @@ const seenThisSession = () => {
   }
 };
 
-/* Someone who lands on the Metadrob page sees it straight away: it has its own opening picture, and needs none
-   of the home page files this loader waits for. index.html makes the same check. */
+/* Someone who lands on the Metadrob page sees its opening picture first, and the cat only if the rest is slow.
+   index.html makes the same check. */
 const landedOnMetadrob = () => /^\/work\/metadrob\/?$/.test(window.location.pathname);
 
 /* --- "is the loader out of the way?" store, so the hero can hold its build-in --- */
@@ -116,6 +123,50 @@ const preloadTasks = (): Task[] => {
   return tasks;
 };
 
+/* The home page's own files, fetched once and shared by every visit to it. */
+const homeLoad = { started: false, share: 0 };
+const loadHome = () => {
+  if (homeLoad.started) return;
+  homeLoad.started = true;
+  // each task's share of the total, by size; progress is the weighted sum
+  const tasks = preloadTasks();
+  const total = tasks.reduce((s, t) => s + t.kb, 0);
+  const frac = tasks.map(() => 0);
+  const recount = () => (homeLoad.share = frac.every((f) => f === 1) ? 1 : Math.min(0.99, tasks.reduce((s, t, i) => s + t.kb * frac[i], 0) / total));
+  const t0 = performance.now();
+  tasks.forEach((t, i) => {
+    Promise.resolve()
+      .then(() => t.run((f) => ((frac[i] = Math.max(frac[i], Math.min(0.99, f))), recount())))
+      .catch(() => {})
+      .finally(() => {
+        frac[i] = 1;
+        recount();
+        if (import.meta.env.DEV) console.debug(`[loader] ${t.name}: ${Math.round(performance.now() - t0)}ms`);
+      });
+  });
+};
+
+/** How far a page has loaded, 0 to 1. Asked again and again while it loads. */
+const watchPage = (path: string): (() => number) => {
+  if (path === "/") {
+    loadHome();
+    return () => homeLoad.share;
+  }
+  const start = performance.now();
+  let most = 0;
+  let clear = 0;
+  return () => {
+    const left = stillLoading();
+    most = Math.max(most, left);
+    // twice in a row, so the gap between a page appearing and its files being asked for is not taken for the end
+    clear = left ? 0 : clear + 1;
+    if (clear > 1 && performance.now() - start > LOOK_MS * 2) return 1;
+    // what has arrived counts, and the thread keeps creeping while the last piece is on its way
+    const creep = 0.92 * (1 - Math.exp(-(performance.now() - start) / 3500));
+    return Math.min(0.95, Math.max(creep, most ? 0.9 * (1 - left / most) : 0));
+  };
+};
+
 type Phase = "chase" | "pounce" | "fade";
 
 // what the cat is up to, in order, as the percentage climbs
@@ -129,6 +180,7 @@ const LINES = [
   "chasing project pictures…",
   "wiggling for the pounce…",
 ];
+const PAGE_LINES = ["stretching…", "sniffing the fonts…", "chasing the pictures…", "batting at the corners…", "putting things in place…", "wiggling for the pounce…"];
 // where along the trail the paw prints sit (0 to 1)
 const PRINTS = [0.08, 0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.92];
 // background fluff: position (%), size (px), delay and duration (s)
@@ -142,7 +194,15 @@ const FLUFF = [
 ];
 
 export function CatLoader() {
-  const [show] = useState(() => !loaderDone);
+  const { pathname } = useLocation();
+  // a new page starts afresh
+  return <PageCat key={pathname} path={pathname} />;
+}
+
+function PageCat({ path }: { path: string }) {
+  // the first page of the session opens with the cat, others only when they are slow
+  const [first] = useState(() => !loaderDone);
+  const [show, setShow] = useState(first);
   const [gone, setGone] = useState(false);
   const [phase, setPhase] = useState<Phase>("chase");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -156,36 +216,39 @@ export function CatLoader() {
   }, []);
 
   useEffect(() => {
+    if (show) return;
+    const progress = watchPage(path);
+    const start = performance.now();
+    const timer = window.setInterval(() => {
+      const ready = progress() >= 1;
+      if (ready) window.clearInterval(timer);
+      else if (performance.now() - start >= GRACE_MS) {
+        window.clearInterval(timer);
+        setShow(true);
+      }
+    }, LOOK_MS);
+    return () => window.clearInterval(timer);
+  }, [show, path]);
+
+  useEffect(() => {
     if (!show) return;
+    const lines = path === "/" ? LINES : PAGE_LINES;
+    const most = path === "/" ? MAX_MS : PAGE_MAX_MS;
+    const least = first ? MIN_MS : LATE_MIN_MS;
     const root = rootRef.current!;
     const html = document.documentElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     html.setAttribute("aria-busy", "true");
 
-    // each task's share of the total, by size; progress is the weighted sum
-    const tasks = preloadTasks();
-    const total = tasks.reduce((s, t) => s + t.kb, 0);
-    const frac = tasks.map(() => 0);
-    let loaded = 0;
-    const recount = () => (loaded = tasks.reduce((s, t, i) => s + t.kb * frac[i], 0) / total);
-    const t0 = performance.now();
-    tasks.forEach((t, i) => {
-      Promise.resolve()
-        .then(() => t.run((f) => ((frac[i] = Math.max(frac[i], f)), recount())))
-        .catch(() => {})
-        .finally(() => {
-          frac[i] = 1;
-          recount();
-          if (import.meta.env.DEV) console.debug(`[loader] ${t.name}: ${Math.round(performance.now() - t0)}ms`);
-        });
-    });
-
+    const progress = watchPage(path);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now();
     let shown = 0;
     let lastPct = -1;
     let raf = 0;
+    let loaded = 0;
+    let looked = -LOOK_MS;
     let finished = false;
     const timers: number[] = [];
     let released = false;
@@ -227,7 +290,11 @@ export function CatLoader() {
       const elapsed = now - start;
       // Lenis is created by App after this effect runs: stop it once it exists
       getLenis()?.stop();
-      const target = elapsed >= MAX_MS ? 1 : Math.min(loaded, elapsed / MIN_MS);
+      if (elapsed - looked >= LOOK_MS) {
+        looked = elapsed;
+        loaded = progress();
+      }
+      const target = elapsed >= most ? 1 : Math.min(loaded, elapsed / least);
       shown = Math.max(shown, shown + (target - shown) * 0.16);
       if (target >= 1 && shown > 0.97) shown = 1;
       root.style.setProperty("--p", shown.toFixed(4));
@@ -240,7 +307,7 @@ export function CatLoader() {
             easing: "cubic-bezier(.2,1.4,.4,1)",
           });
         }
-        const line = LINES[Math.min(LINES.length - 1, Math.floor((pct / 100) * LINES.length))];
+        const line = lines[Math.min(lines.length - 1, Math.floor((pct / 100) * lines.length))];
         if (lineRef.current && lineRef.current.textContent !== line) {
           lineRef.current.textContent = line;
           if (!reduced) lineRef.current.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 300 });
@@ -258,14 +325,14 @@ export function CatLoader() {
       timers.forEach(clearTimeout);
       release();
     };
-  }, [show]);
+  }, [show, first, path]);
 
   if (!show || gone) return null;
 
   return (
     <div
       ref={rootRef}
-      className="cat-loader fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#FEF7EE] text-[#3A2A20]"
+      className={`cat-loader ${first ? "" : "cl-late"} fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#FEF7EE] text-[#3A2A20]`}
       data-phase={phase}
       style={{ ["--p" as string]: "0" }}
     >
@@ -301,7 +368,7 @@ export function CatLoader() {
       </div>
 
       <p role="status" aria-live="polite" className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-[#3A2A20]/70">
-        <span className="sr-only">Loading the site, </span>
+        <span className="sr-only">Loading the page, </span>
         <span ref={pctRef} className="cl-pct inline-block">
           0%
         </span>

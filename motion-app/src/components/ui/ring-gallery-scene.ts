@@ -246,7 +246,7 @@ export function createRingScene(opts: SceneOptions): SceneController {
             t.offset.set((1 - aspect / ia) / 2, 0);
           } else {
             t.repeat.set(1, ia / aspect);
-            t.offset.set(0, (1 - ia / aspect) / 2);
+            t.offset.set(0, (1 - ia / aspect) / (card.imgTop ? 1 : 2));
           }
           t.colorSpace = THREE.SRGBColorSpace;
           t.anisotropy = 4;
