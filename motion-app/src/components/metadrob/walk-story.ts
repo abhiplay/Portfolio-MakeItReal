@@ -1,6 +1,9 @@
 /* Scrolling moves the camera between the rooms. The story (what is built, published, coloured in) only goes forward:
    rooms one and two play by themselves on arrival, once, and stay finished when the visitor walks back.
-   Back at the opening, with only the bag in view, everything is reset and can be built again. */
+   At the opening the finished shop stays as it is. The next scroll down resets it, and it is built again. */
+
+/** Seconds the camera waits by the bag while the reset dissolves. */
+const HOLD = 0.45;
 
 /** `q` is how far the page has been scrolled along the walk, `p` the moment in walk-timeline.ts. Both 0 to 1. */
 type Stretch = { q: [number, number]; p: [number, number]; seconds?: number };
@@ -27,6 +30,8 @@ export interface Moment {
   story: number;
   /** The story was just set back. Hide the change with a dissolve. */
   cut: boolean;
+  /** The visitor is on the way back: nothing is drawn over the shop. */
+  back: boolean;
 }
 
 export function createStory(q: number) {
@@ -39,6 +44,14 @@ export function createStory(q: number) {
   let last = -1;
   // the room that was asked for again, and plays from its start on arrival
   let again = -1;
+  // the furthest point since the last turn, to tell the way back from a small wobble
+  let turn = q;
+  let back = false;
+  // where a chapter button is taking us
+  let aim = -1;
+  // back at the bag, with the shop still finished: where the page was then
+  let rested = -1;
+  let hold = 0;
 
   const plays = (i: number) => !!STRETCHES[i].seconds;
   const finished = (i: number) => plays(i) && story >= STRETCHES[i].p[1];
@@ -60,6 +73,11 @@ export function createStory(q: number) {
     scroll(to: number) {
       const before = goal();
       q = Math.min(1, Math.max(0, to));
+      if (back ? q < turn : q > turn) turn = q;
+      else if (Math.abs(q - turn) > 0.003) {
+        back = !back;
+        turn = q;
+      }
       const next = stretchAt(q);
       // finished rooms simply follow the scroll, one that is not finished makes a jump
       const jump = next !== at && STRETCHES.some((_, i) => plays(i) && !finished(i) && i >= Math.min(at, next) && i <= Math.max(at, next));
@@ -70,17 +88,24 @@ export function createStory(q: number) {
     },
     /** Asks for a chapter. If it has played already, it plays again on arrival. */
     restart(p: number) {
-      const i = stretchAt(scrollFor(p));
+      aim = scrollFor(p);
+      const i = stretchAt(aim);
       again = plays(i) && (finished(i) || (i === at && story > STRETCHES[i].p[0])) ? i : -1;
     },
     /** The visitor scrolls by hand again. */
     release() {
       again = -1;
+      aim = -1;
     },
     /** Moves on by `dt` seconds. */
     step(dt: number): Moment {
       slack = Math.abs(slack) < 0.0005 ? 0 : slack * Math.exp(-dt / 0.32);
       let cut = false;
+      if (aim >= 0 && Math.abs(q - aim) < 0.004) {
+        aim = -1;
+        back = false;
+        turn = q;
+      }
       if (at === again && Math.abs(q - scrollFor(STRETCHES[at].p[1])) < 0.004) {
         again = -1;
         cut = true;
@@ -96,18 +121,25 @@ export function createStory(q: number) {
           story = Math.min(b, story + (dt / 1.2) * (b - a));
         }
       });
-      const p = goal() + slack;
-      // once the camera rests on the bag, so the bag itself does not move in the dissolve
-      const still = Math.abs(p - last) < 0.0001;
-      last = p;
-      if (p < 0.012 && still && story > 0.05) {
+      let p = goal() + slack;
+      if (rested >= 0 && q > rested + 0.0008) {
+        // the first scroll down from the bag: set everything back, with the camera still until that has dissolved
         cut = true;
-        resetTo(p);
+        resetTo(last);
+        rested = -1;
+        again = -1;
+        hold = HOLD;
+      } else if (story > 0.05 && !hold && p < 0.012 && Math.abs(p - last) < 0.0001) rested = rested < 0 ? q : Math.min(rested, q);
+      if (hold) {
+        hold = Math.max(0, hold - dt);
+        p = last;
+        slack = p - goal();
       }
+      last = p;
       story = Math.max(story, p);
-      return { p, story, cut };
+      return { p, story, cut, back };
     },
-    now: (): Moment => ({ p: goal() + slack, story, cut: false }),
+    now: (): Moment => ({ p: goal() + slack, story, cut: false, back }),
     /** The room has played and nothing moves until the visitor scrolls. */
     waiting: () => finished(at) && !slack && q > from[at] - 0.015 && q <= from[at] + 0.002,
   };

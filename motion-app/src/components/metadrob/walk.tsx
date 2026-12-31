@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getLenis } from "@/lib/lenis";
 import { COPY_NAME, COVER_NAME } from "@/lib/project-morph";
-import { CHAPTERS, chapterAt, copyOpacity } from "./walk-timeline";
+import { CHAPTERS, chapterAt, copyOpacity, smooth } from "./walk-timeline";
 import { WalkDemo, type WalkDemoHandle } from "./walk-demo";
 import type { WalkScene } from "./walk-scene";
 import { createStory, scrollFor, type Moment } from "./walk-story";
@@ -20,6 +20,8 @@ const LINE = "mt-3 max-w-[36ch] text-[16px] leading-[1.55] text-[#4A3C31] md:tex
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A3C31]";
 // Text over the shops always sits on its own cream card, so it reads the same whatever is behind it.
 const CARD = "rounded-[20px] bg-[#FBF7F0] p-6 shadow-[0_18px_50px_-24px_rgba(42,32,25,0.45)] md:p-8";
+/** This much scrolling up, in pixels, takes the visitor all the way back to the bag. */
+const BACK_AFTER = 180;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 interface Props {
@@ -58,6 +60,8 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
   const [clear, setClear] = useState(false);
   // the room has finished playing: say how to go on
   const [waiting, setWaiting] = useState(false);
+  // on the way back to the bag: nothing is drawn over the shop
+  const [back, setBack] = useState(false);
   // the still behind the canvas: the opening, then one per chapter, so the walk makes sense before the 3D is ready
   const [pic, setPic] = useState(0);
   const fail = useRef(onFail);
@@ -88,10 +92,12 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
       ghost.getContext("2d")?.drawImage(canvas, 0, 0);
       ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "ease-in-out" });
     };
-    const apply = ({ p, story: s, cut }: Moment) => {
+    const apply = ({ p, story: s, cut, back: b }: Moment) => {
       if (cut) dissolve();
       scene?.setProgress(p, s);
-      show(openingRef.current, copyOpacity(-1, p));
+      setBack(b);
+      // on the way back the title waits until the bag has arrived
+      show(openingRef.current, b ? 1 - smooth(0.002, 0.03, p) : copyOpacity(-1, p));
       copyRefs.current.forEach((el, i) => show(el, copyOpacity(i, p)));
       if (lineRef.current) lineRef.current.style.transform = `scaleX(${p})`;
       setChapter(chapterAt(p));
@@ -102,21 +108,74 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
     gsap.registerPlugin(ScrollTrigger);
     const st = ScrollTrigger.create({ trigger: track, start: "top top", end: "bottom bottom", onUpdate: (s) => storyRef.current?.scroll(s.progress), onRefresh: (s) => storyRef.current?.scroll(s.progress) });
     const story = (storyRef.current = createStory(st.progress));
-    let shown: Moment = { p: -1, story: -1, cut: false };
+    let shown: Moment = { p: -1, story: -1, cut: false, back: false };
     const tick = (_: number, ms: number) => {
       if (!onScreen) return;
       // the rooms start to play once they can be seen in 3D
       const m = scene ? story.step(Math.min(ms, 100) / 1000) : story.now();
       setWaiting(story.waiting());
-      if (!m.cut && m.p === shown.p && m.story === shown.story) return;
+      if (!m.cut && m.p === shown.p && m.story === shown.story && m.back === shown.back) return;
       shown = m;
       apply(m);
     };
     apply(story.now());
     gsap.ticker.add(tick);
-    const byHand = () => story.release();
-    window.addEventListener("wheel", byHand, { passive: true });
-    window.addEventListener("touchmove", byHand, { passive: true });
+    // scrolling up inside the walk goes straight back to the bag; scrolling down stops that
+    let up = 0;
+    let gliding = false;
+    let finger = 0;
+    let lifted = 0;
+    const inside = () => {
+      const { top, bottom } = track.getBoundingClientRect();
+      return top < -8 && bottom >= window.innerHeight - 8;
+    };
+    const glideBack = () => {
+      const lenis = getLenis();
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const far = (window.scrollY - top) / (track.offsetHeight - window.innerHeight);
+      up = 0;
+      if (!lenis) return;
+      gliding = true;
+      lenis.scrollTo(top, { duration: 1.3 + 2.4 * far, easing: (t) => (1 - Math.cos(Math.PI * t)) / 2, onComplete: () => (gliding = false) });
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return;
+      if (gliding && e.deltaY <= 0) {
+        // already on the way: more scrolling up must not interrupt it
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      gliding = false;
+      story.release();
+      up = e.deltaY < 0 && inside() ? up - e.deltaY * (e.deltaMode === 1 ? 33 : 1) : 0;
+      if (up < BACK_AFTER) return;
+      e.preventDefault();
+      e.stopPropagation();
+      glideBack();
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      clearTimeout(lifted);
+      gliding = false;
+      up = 0;
+      finger = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      story.release();
+      const y = e.touches[0].clientY;
+      up = y >= finger ? up + y - finger : 0;
+      finger = y;
+    };
+    const onTouchEnd = () => {
+      if (up <= BACK_AFTER / 2 || !inside()) return;
+      // Lenis stops its own movement on the same event, so start after it
+      clearTimeout(lifted);
+      lifted = window.setTimeout(glideBack, 40);
+    };
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
 
     const lite = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
     import("./walk-scene")
@@ -148,8 +207,11 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
       io.disconnect();
       ro.disconnect();
       gsap.ticker.remove(tick);
-      window.removeEventListener("wheel", byHand);
-      window.removeEventListener("touchmove", byHand);
+      clearTimeout(lifted);
+      window.removeEventListener("wheel", onWheel, { capture: true });
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       st.kill();
       scene?.dispose();
     };
@@ -179,7 +241,7 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
         </div>
         <canvas ref={canvasRef} aria-hidden className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`} />
         <canvas ref={ghostRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-0" />
-        <WalkDemo ref={demoRef} ready={ready} />
+        <WalkDemo ref={demoRef} shown={ready && !back} />
 
         <div className="absolute inset-x-4 top-20 md:inset-x-[60px] md:top-32">
           <div className="relative">
@@ -199,24 +261,26 @@ function LiveWalk({ name, headline, lead, morph, onFail }: Props & { onFail: () 
                 </a>
               </div>
             </div>
-            {CHAPTERS.map((c, i) => (
-              <div
-                key={c.name}
-                ref={(el) => {
-                  copyRefs.current[i] = el;
-                }}
-                className={`absolute left-0 top-0 w-full max-w-[385px] ${CARD}`}
-                style={{ opacity: 0, visibility: "hidden" }}
-              >
-                <h2 className={TITLE}>{c.headline}</h2>
-                <p className={LINE}>{c.line}</p>
-              </div>
+            <div className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${back ? "opacity-0" : "opacity-100"}`}>
+              {CHAPTERS.map((c, i) => (
+                <div
+                  key={c.name}
+                  ref={(el) => {
+                    copyRefs.current[i] = el;
+                  }}
+                  className={`absolute left-0 top-0 w-full max-w-[385px] ${CARD}`}
+                  style={{ opacity: 0, visibility: "hidden" }}
+                >
+                  <h2 className={TITLE}>{c.headline}</h2>
+                  <p className={LINE}>{c.line}</p>
+                </div>
             ))}
+            </div>
           </div>
         </div>
 
         {chapter < CHAPTERS.length - 1 && (
-          <div className={`pointer-events-none absolute inset-x-0 flex justify-center transition-[opacity,transform,visibility] duration-500 md:bottom-[136px] ${chapter === 1 ? "bottom-[246px]" : "bottom-[124px]"} ${waiting ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"}`}>
+          <div className={`pointer-events-none absolute inset-x-0 flex justify-center transition-[opacity,transform,visibility] duration-500 md:bottom-[136px] ${chapter === 1 ? "bottom-[246px]" : "bottom-[124px]"} ${waiting && !back ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"}`}>
             <button type="button" onClick={() => goTo(CHAPTERS[chapter + 1].at)} className={`pointer-events-auto inline-flex h-12 items-center gap-2.5 rounded-full bg-[#2A2019] pl-6 pr-5 text-[16px] font-medium text-[#F6F0E6] shadow-[0_18px_44px_-16px_rgba(20,12,6,0.7)] transition-colors duration-150 hover:bg-[#46372C] ${FOCUS}`}>
               {chapter === 0 ? "Scroll to publish the shop" : "Scroll to meet the customers"}
               <ArrowDown className="h-[18px] w-[18px] animate-bounce" aria-hidden />

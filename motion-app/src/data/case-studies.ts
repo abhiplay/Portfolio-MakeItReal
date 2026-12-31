@@ -54,9 +54,9 @@ const STORIES: Record<string, Story> = {
         heading: "One platform, two experiences.",
         text: "Merchants build and publish. Customers explore and buy.",
         cards: [
-          { chip: "Create", title: "Build your virtual store", text: "A no-code 3D editor to design and brand a store.", image: M + "metadrob-studio-hd.webp" },
-          { chip: "Publish", title: "Go live and share", text: "Preview, then share by link, QR code or embed.", image: M + "publish-modal-hd.webp" },
-          { chip: "Explore", title: "Walk in and shop", text: "Customers walk the store and buy products.", image: M + "virtual-store.webp" },
+          { chip: "Create", title: "Build your virtual store", text: "A no-code 3D editor to design and brand a store.", image: M + "real-create.webp" },
+          { chip: "Publish", title: "Go live and share", text: "Preview, then share by link, QR code or embed.", image: M + "real-publish.webp" },
+          { chip: "Explore", title: "Walk in and shop", text: "Customers walk the store and buy products.", image: M + "real-explore.webp" },
         ],
       },
       {
@@ -98,7 +98,7 @@ const STORIES: Record<string, Story> = {
         label: "Conclusion",
         heading: "Making commerce simple in 3D.",
         text: "The Store Creator turned a complex 3D process into a no-code one. Brands build and launch immersive stores faster.",
-        image: M + "metadrob-studio-hd.webp",
+        image: M + "real-create.webp",
         imageAlt: "The Metadrob store editor",
       },
       {

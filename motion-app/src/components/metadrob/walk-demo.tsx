@@ -44,7 +44,7 @@ function ShareRow({ icon, title, text }: { icon: ReactNode; title: string; text:
   );
 }
 
-export function WalkDemo({ ref, ready }: { ref: Ref<WalkDemoHandle>; ready: boolean }) {
+export function WalkDemo({ ref, shown }: { ref: Ref<WalkDemoHandle>; shown: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const trayRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -136,7 +136,7 @@ export function WalkDemo({ ref, ready }: { ref: Ref<WalkDemoHandle>; ready: bool
 
   const hidden = { opacity: 0, visibility: "hidden" } as const;
   return (
-    <div ref={stageRef} aria-hidden className={`pointer-events-none absolute inset-0 select-none overflow-hidden transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
+    <div ref={stageRef} aria-hidden className={`pointer-events-none absolute inset-0 select-none overflow-hidden transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`}>
       <div ref={trayRef} style={hidden} className={`${PANEL} inset-x-4 bottom-[112px] p-3 md:inset-x-auto md:bottom-[136px] md:left-1/2 md:w-[480px] md:-translate-x-1/2 md:p-3.5`}>
         <div className="mb-2.5 flex items-center justify-between px-0.5">
           <p className="text-[14px] font-medium">Products</p>

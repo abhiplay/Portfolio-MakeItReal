@@ -1,17 +1,27 @@
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
-import { CountUp, DrawLine, Reveal, RevealItem, SettleImage, SplitHeading } from "@/components/ui/case-study-motion";
+import { CountUp, Reveal, RevealItem, SplitHeading } from "@/components/ui/case-study-motion";
 import type { Section, Story } from "@/components/ui/case-study-layout";
+import { ProcessPicture } from "./process-pictures";
+import { TwoSides } from "./two-sides";
 import { Walk } from "./walk";
 
-/* The Metadrob case study: the 3D walk, then the story on the same cream
-   ground. All copy comes from data/case-studies.ts, looked up by section label. */
+/* The Metadrob case study: the 3D walk, then the story as further rooms of the same shop. Sections have the shop's
+   wall colours, and most pictures come from the walk itself.
+   All copy comes from data/case-studies.ts, looked up by section label. */
 
+const SHOP = "/projects/metadrob/walk/";
 export const WRAP = "mx-auto w-full max-w-[1320px] px-6 md:px-[60px]";
-const H2 = "text-[clamp(30px,3.6vw,50px)] font-medium leading-[1.08] tracking-[-0.03em] text-[#2A2019] [text-wrap:balance]";
-const BODY = "text-[16px] leading-[1.65] text-[#6E5F52] md:text-[17px]";
-const TITLE = "text-[17px] font-medium text-[#2A2019]";
-const PANEL = "overflow-hidden rounded-[14px] bg-[#EADFD0]";
+const H2 = "text-[clamp(32px,3.9vw,56px)] font-medium leading-[1.05] tracking-[-0.035em] text-[#2A2019] [text-wrap:balance]";
+const BODY = "text-[16px] leading-[1.6] text-[#4A3C31] md:text-[18px]";
+const TITLE = "text-[18px] font-medium leading-snug text-[#2A2019]";
+const SMALL = "mt-1 text-[15px] leading-[1.55] text-[#4A3C31]";
+// the same cards and dark panels as in the walk
+const CARD = "rounded-[20px] bg-[#FBF7F0] shadow-[0_18px_50px_-24px_rgba(42,32,25,0.45)]";
+const PANEL = "rounded-[18px] bg-[#1F1813] text-[#F6F0E6] shadow-[0_22px_60px_-22px_rgba(20,12,6,0.7)]";
+/** The shop's walls, with the shadows of its roof beams across them. */
+const WALLS = { sage: "#CFD3BA", clay: "#E8C6A8" };
+const BEAMS = "linear-gradient(114deg, transparent 22%, rgba(84,58,28,0.075) 22.4% 29%, transparent 29.6% 58%, rgba(84,58,28,0.075) 58.4% 65%, transparent 65.6%)";
 
 type Kind = Section["kind"];
 function find<K extends Kind>(story: Story, kind: K, label: string) {
@@ -23,7 +33,7 @@ function Head({ heading, text, className = "" }: { heading?: string; text?: stri
     <div className={className}>
       {heading && <SplitHeading text={heading} className={`${H2} max-w-[17em]`} />}
       {text && (
-        <RevealItem as="p" className={`${BODY} mt-5 max-w-[60ch]`}>
+        <RevealItem as="p" className={`${BODY} mt-5 max-w-[52ch]`}>
           {text}
         </RevealItem>
       )}
@@ -31,17 +41,18 @@ function Head({ heading, text, className = "" }: { heading?: string; text?: stri
   );
 }
 
-const Block = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <Reveal className={`${WRAP} py-16 md:py-24 ${className}`}>{children}</Reveal>
+const Block = ({ children, className = "" }: { children: ReactNode; className?: string }) => <Reveal className={`${WRAP} py-20 md:py-28 ${className}`}>{children}</Reveal>;
+
+/** A full-width painted wall. */
+const Wall = ({ colour, children }: { colour: keyof typeof WALLS; children: ReactNode }) => (
+  <section className="overflow-hidden" style={{ backgroundColor: WALLS[colour], backgroundImage: BEAMS }}>
+    {children}
+  </section>
 );
 
-function Shot({ src, alt, ratio }: { src: string; alt: string; ratio: string }) {
-  return (
-    <div className={`${PANEL} ${ratio}`}>
-      <SettleImage src={src} alt={alt} className="h-full w-full object-cover object-top" />
-    </div>
-  );
-}
+const Shot = ({ src, alt }: { src: string; alt: string }) => (
+  <img src={src} alt={alt} loading="lazy" className="block h-auto w-full rounded-[16px] bg-[#FBF7F0] shadow-[0_24px_60px_-28px_rgba(42,32,25,0.45)]" />
+);
 
 export function MetadrobPage({ story, name, morph, children }: { story: Story; name: string; morph: boolean; children: ReactNode }) {
   const overview = find(story, "split", "Overview");
@@ -59,27 +70,27 @@ export function MetadrobPage({ story, name, morph, children }: { story: Story; n
 
       <div id="case-study" className="scroll-mt-16">
         {overview && (
-          <Block className="md:pt-32">
-            <div className="grid gap-10 md:grid-cols-12 md:gap-16">
+          <Block>
+            <div className="grid items-end gap-10 md:grid-cols-12 md:gap-16">
               <Head heading={overview.heading} text={overview.text} className="md:col-span-7" />
-              <RevealItem className="md:col-span-5 md:pt-2">
-                <ul className="grid gap-4">
+              {/* what guided the editor, ticked off like the products in the walk's tray */}
+              <RevealItem className="md:col-span-5">
+                <ul className={`${PANEL} grid gap-4 p-6 md:p-7`}>
                   {overview.bullets?.map((b) => (
-                    <li key={b} className="flex gap-3 text-[16px] leading-[1.55]">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#6E5F52]" aria-hidden />
+                    <li key={b} className="flex gap-3.5 text-[16px] leading-[1.5]">
+                      <Check className="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-[#A9B08E] p-1 text-[#1F1813]" strokeWidth={3.5} aria-hidden />
                       {b}
                     </li>
                   ))}
                 </ul>
               </RevealItem>
             </div>
-            <DrawLine className="mt-14 !bg-[#6E5F52]/25" />
             <RevealItem>
-              <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
+              <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 md:mt-20 md:grid-cols-4">
                 {story.hero.meta?.map((m) => (
                   <div key={m.label}>
                     <dt className="text-[14px] text-[#6E5F52]">{m.label}</dt>
-                    <dd className="mt-1 text-[16px] font-medium text-[#2A2019]">{m.value}</dd>
+                    <dd className="mt-1 text-[17px] font-medium text-[#2A2019]">{m.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -87,88 +98,114 @@ export function MetadrobPage({ story, name, morph, children }: { story: Story; n
           </Block>
         )}
 
+        {/* the flat page is just a picture, the virtual store is a doorway you could walk through */}
         {chance && (
-          <Block>
-            <Head heading={chance.heading} text={chance.text} className="mb-12" />
-            <div className="grid items-start gap-6 md:grid-cols-12">
-              {chance.cards.map((c, i) => (
-                <RevealItem key={c.title} className={i === 0 ? "md:col-span-4" : "md:col-span-8"}>
-                  {/* the flat page is small, the store is wide: the same height side by side */}
-                  <div className={`${PANEL} aspect-[4/3] md:aspect-auto md:h-[clamp(300px,34vw,420px)]`}>
-                    <SettleImage src={c.image ?? ""} alt={c.title} className={`h-full w-full object-cover ${i === 0 ? "object-top opacity-80 saturate-50" : ""}`} />
+          <Wall colour="sage">
+            <Block className="!pb-0">
+              <div className="grid gap-14 md:grid-cols-12 md:gap-16">
+                <div className="md:col-span-5 md:pb-28">
+                  <Head heading={chance.heading} text={chance.text} />
+                  <RevealItem className="mt-12 max-w-[360px]">
+                    <Shot src={chance.cards[0].image ?? ""} alt="A flat online store with a grid of handbags" />
+                    <h3 className={`${TITLE} mt-6`}>{chance.cards[0].title}</h3>
+                    <p className={SMALL}>{chance.cards[0].text}</p>
+                  </RevealItem>
+                </div>
+                <RevealItem className="relative self-end md:col-span-7">
+                  <div className="rounded-t-full bg-[#F3E9D6] p-[7px] pb-0 shadow-[0_0_0_1px_rgba(110,84,50,0.18),18px_10px_50px_-10px_rgba(70,54,30,0.4)] md:p-[10px] md:pb-0">
+                    <div className="rounded-t-full bg-[#DCCBAC] p-[4px] pb-0 md:p-[6px] md:pb-0">
+                      <div className="rounded-t-full bg-[#F3E9D6] p-[7px] pb-0 md:p-[10px] md:pb-0">
+                        <img src={`${SHOP}still-3.webp`} alt="Looking through a doorway into the 3D shop" loading="lazy" className="block aspect-[5/9] w-full rounded-t-full object-cover md:aspect-[1/1.06]" />
+                      </div>
+                    </div>
                   </div>
-                  <h3 className={`${TITLE} mt-5`}>{c.title}</h3>
-                  <p className="mt-1.5 max-w-[46ch] text-[15px] leading-[1.55] text-[#6E5F52]">{c.text}</p>
+                  <div className={`${CARD} absolute inset-x-5 bottom-5 p-4 md:inset-x-auto md:bottom-9 md:left-9 md:max-w-[340px] md:p-6`}>
+                    <h3 className={TITLE}>{chance.cards[1].title}</h3>
+                    <p className={SMALL}>{chance.cards[1].text}</p>
+                  </div>
                 </RevealItem>
-              ))}
-            </div>
-          </Block>
+              </div>
+            </Block>
+          </Wall>
         )}
 
+        {/* one shop, two sides: first the shop itself, then who does what in it, in order */}
         {product && create && publish && explore && (
           <Block>
-            <Head heading={product.heading} text={product.text} className="mb-12" />
-            <div className="grid gap-x-6 gap-y-12 md:grid-cols-12">
+            <Head heading={product.heading} text={product.text} className="mb-10 md:mb-14" />
+            <RevealItem>
+              <TwoSides />
+            </RevealItem>
+            <div className="mt-14 grid gap-14 md:mt-20 md:grid-cols-3 md:gap-6">
               {[
-                { c: create, span: "md:col-span-7", ratio: "aspect-[3/2]" },
-                { c: publish, span: "md:col-span-5 md:self-end", ratio: "aspect-[3/2] md:aspect-[5/4]" },
-                { c: explore, span: "md:col-span-12", ratio: "aspect-[16/9]" },
-              ].map(({ c, span, ratio }) => (
-                <RevealItem key={c.title} className={span}>
-                  <Shot src={c.image ?? ""} alt={c.title} ratio={ratio} />
-                  <h3 className={`${TITLE} mt-5`}>{c.title}</h3>
-                  <p className="mt-1.5 max-w-[52ch] text-[15px] leading-[1.55] text-[#6E5F52]">{c.text}</p>
-                </RevealItem>
+                { who: "For merchants", steps: [create, publish], span: "md:col-span-2", inner: "md:grid-cols-2" },
+                { who: "For customers", steps: [explore], span: "", inner: "" },
+              ].map(({ who, steps, span, inner }) => (
+                <div key={who} className={span}>
+                  <h3 className="border-b-2 border-[#6B4226] pb-3 text-[18px] font-medium text-[#6B4226]">{who}</h3>
+                  <div className={`mt-6 grid gap-x-6 gap-y-12 ${inner}`}>
+                    {steps.map((c) => (
+                      <RevealItem key={c.title}>
+                        <img src={c.image} alt={`${c.chip}: ${c.title}`} loading="lazy" className="block aspect-video w-full rounded-[16px] object-cover shadow-[0_24px_60px_-28px_rgba(42,32,25,0.45)]" />
+                        <h4 className="mt-6 text-[clamp(28px,2.6vw,38px)] font-medium leading-none tracking-[-0.03em] text-[#2A2019]">{c.chip}</h4>
+                        <p className={`${TITLE} mt-3`}>{c.title}</p>
+                        <p className={`${SMALL} max-w-[34ch]`}>{c.text}</p>
+                      </RevealItem>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </Block>
         )}
 
         {process && (
-          <Block>
-            <div className="grid gap-12 md:grid-cols-12 md:gap-16">
-              <div className="md:col-span-5">
-                <Head heading={process.heading} text={process.text} className="md:sticky md:top-28" />
-              </div>
-              <ol className="md:col-span-7">
+          <div className="bg-[#EBE1D4]">
+            <Block>
+              <Head heading={process.heading} text={process.text} className="mb-12 md:mb-16" />
+              <ol className="grid gap-x-6 gap-y-12 md:grid-cols-6 md:gap-y-14">
                 {process.steps.map((s, i) => (
-                  <RevealItem as="li" key={s.title}>
-                    <DrawLine className="!bg-[#6E5F52]/25" />
-                    <div className="grid grid-cols-[2.5rem_1fr] py-6 md:grid-cols-[3.5rem_9rem_1fr]">
-                      <span className="text-[15px] tabular-nums text-[#6E5F52]">{i + 1}</span>
-                      <h3 className={TITLE}>{s.title}</h3>
-                      <p className="col-start-2 mt-1 text-[16px] leading-[1.55] text-[#6E5F52] md:col-start-3 md:mt-0">{s.text}</p>
-                    </div>
+                  <RevealItem as="li" key={s.title} className={i < 3 ? "md:col-span-2" : "md:col-span-3"}>
+                    <ProcessPicture step={i} />
+                    <h3 className={`${TITLE} mt-5`}>
+                      <span className="mr-2 tabular-nums text-[#6E5F52]">{i + 1}</span>
+                      {s.title}
+                    </h3>
+                    <p className={SMALL}>{s.text}</p>
                   </RevealItem>
                 ))}
               </ol>
-            </div>
-          </Block>
+            </Block>
+          </div>
         )}
 
-        {impact && (
-          <Block>
-            <div className="grid items-end gap-10 md:grid-cols-12 md:gap-16">
-              <RevealItem className="md:col-span-7">
-                <CountUp value={impact.stats[0].value} className="block text-[clamp(88px,17vw,236px)] font-medium tabular-nums leading-[0.86] tracking-[-0.06em] text-[#2A2019]" />
-              </RevealItem>
-              <Head heading={impact.heading} text={impact.text} className="md:col-span-5" />
-            </div>
-          </Block>
-        )}
+        <Wall colour="clay">
+          {impact && (
+            <Block className="md:!pb-20">
+              <div className="grid items-end gap-8 md:grid-cols-12 md:gap-16">
+                {/* lettered on the wall, like the shop's name */}
+                <RevealItem className="md:col-span-7">
+                  <CountUp value={impact.stats[0].value} className="block text-[clamp(96px,17.5vw,248px)] font-semibold tabular-nums leading-[0.86] tracking-[-0.06em] text-[#6B4226]" />
+                </RevealItem>
+                <Head heading={impact.heading} text={impact.text} className="md:col-span-5" />
+              </div>
+            </Block>
+          )}
+          {end && (
+            <Block className="!pt-0">
+              <div className="grid items-end gap-12 md:grid-cols-12 md:gap-16">
+                <Head heading={end.heading} text={end.text} className="md:col-span-6" />
+                {quote && (
+                  <RevealItem className="md:col-span-6">
+                    <blockquote className={`${CARD} p-7 text-[clamp(21px,2vw,28px)] font-medium leading-[1.32] tracking-[-0.02em] text-[#2A2019] md:p-10`}>{quote.text}</blockquote>
+                  </RevealItem>
+                )}
+              </div>
+            </Block>
+          )}
+        </Wall>
 
-        {end && (
-          <Block className="pb-20 md:pb-32">
-            <Head heading={end.heading} text={end.text} />
-            {quote && (
-              <RevealItem>
-                <blockquote className="mt-14 max-w-[26em] border-t border-[#6E5F52]/25 pt-10 text-[clamp(22px,2.4vw,32px)] font-medium leading-[1.32] tracking-[-0.02em] text-[#4A3C31]">{quote.text}</blockquote>
-              </RevealItem>
-            )}
-          </Block>
-        )}
-
-        <p className={`${WRAP} pb-10 text-[13px] leading-[1.6] text-[#6E5F52]`}>
+        <p className={`${WRAP} pb-4 pt-8 text-[13px] leading-[1.6] text-[#6E5F52]`}>
           3D models adapted from Poly Haven and Mint.
         </p>
       </div>

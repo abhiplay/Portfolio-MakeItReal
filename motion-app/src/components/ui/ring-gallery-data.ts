@@ -39,7 +39,7 @@ export const CARD_TOTAL = RING_COUNTS.reduce((a, b) => a + b, 0);
 
 const PROJECTS: RingCard[] = [
   card("Metadrob", "Enterprise SaaS · 3D commerce", "/projects/metadrob-cover.webp"),
-  card("CBL CBA", "EdTech · Workflow design · Education", "/projects/cbl-cba/hero-devices.webp"),
+  card("CBL CBA", "EdTech · Workflow design · Education", "/projects/cbl-cba/cover.webp"),
   card("Auroscholar", "EdTech · Learning platform", "/projects/auroscholar-hero.webp"),
   card("Mother's Grace", "EdTech · Special education · Admin SaaS", "/projects/mothers-grace-plate.webp"),
   card("Exploring Protopie", "Product design", "/projects/exploring-protopie.png"),

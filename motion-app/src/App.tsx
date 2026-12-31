@@ -106,7 +106,7 @@ export const WORK: WorkItem[] = [
     cardOutcome: "Turned a fragmented assessment process into one role-based digital workflow.",
     tag: "EdTech · Workflow design · Education",
     question: "Full case study on my Framer portfolio.",
-    img: "/projects/cbl-cba/hero-devices.webp",
+    img: "/projects/cbl-cba/cover.webp",
     isNew: true,
     year: "2025",
     services: "UI UX Design | Product Design | Usability Testing",

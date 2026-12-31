@@ -180,7 +180,7 @@ function MoreWorksCarousel({ items }: { items: WorkItem[] }) {
 }
 
 /* Every project page ends the same way: the other projects, then a way to get in touch. */
-function Ending({ items, wrap = CONTAINER }: { items: WorkItem[]; wrap?: string }) {
+function Ending({ items, wrap = CONTAINER, button = "rounded-[10px] bg-[#111] hover:bg-neutral-700" }: { items: WorkItem[]; wrap?: string; button?: string }) {
   return (
     <>
       <section className={`${wrap} py-10 md:py-14`}>
@@ -192,7 +192,7 @@ function Ending({ items, wrap = CONTAINER }: { items: WorkItem[]; wrap?: string 
           <SplitHeading text="Have a messy problem to solve?" className="mx-auto max-w-[620px] text-[clamp(32px,4vw,52px)] font-medium leading-[1.08] tracking-[-0.03em] text-[#111]" />
           <a
             href="mailto:abhinesh.productdesign@gmail.com"
-            className="group mt-8 inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-[#111] px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-neutral-700 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
+            className={`group mt-8 inline-flex h-11 items-center gap-1.5 px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] ${button}`}
           >
             Let&apos;s talk
             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
@@ -230,7 +230,7 @@ export function ProjectDetail() {
   if (slug === "metadrob") {
     return (
       <MetadrobPage story={story} name={p.title} morph={isMorphDestination(slug)}>
-        <Ending items={more} wrap={WRAP} />
+        <Ending items={more} wrap={WRAP} button="rounded-full bg-[#2A2019] hover:bg-[#46372C]" />
       </MetadrobPage>
     );
   }
