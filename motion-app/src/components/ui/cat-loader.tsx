@@ -296,7 +296,8 @@ function PageCat({ path }: { path: string }) {
       }
       const target = elapsed >= most ? 1 : Math.min(loaded, elapsed / least);
       shown = Math.max(shown, shown + (target - shown) * 0.16);
-      if (target >= 1 && shown > 0.97) shown = 1;
+      // out of time: open now, however few frames a busy computer manages to draw
+      if (elapsed >= most || (target >= 1 && shown > 0.97)) shown = 1;
       root.style.setProperty("--p", shown.toFixed(4));
       const pct = Math.floor(shown * 100);
       if (pct !== lastPct && pctRef.current) {
