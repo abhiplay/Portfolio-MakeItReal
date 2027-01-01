@@ -6,7 +6,8 @@ import { useNavigate } from "react-router";
 import { WordsPullUp } from "@/components/ui/prisma-hero";
 
 // The Rive runtime and the file load on demand, so they stay out of the main bundle.
-const RiveEmbed = lazy(() => import("@/components/ui/rive-embed"));
+// If it cannot be loaded, the lab goes without it: an error here would take the whole page down.
+const RiveEmbed = lazy(() => import("@/components/ui/rive-embed").catch(() => ({ default: () => <></> })));
 
 /* ---------------- Chapter 05 — The lab ----------------
    Reference layout: numbered label, headline + copy left, explore link
